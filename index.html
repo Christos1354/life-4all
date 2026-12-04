@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ready for Life</title>
+<meta name="theme-color" content="#5d7fa8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Life 4all">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="icon-192.png">
+<!-- Ready for Life · Έτοιμος για τη Ζωή · έκδοση 2 · 3-12-2026 · © Christos S Magides, all rights reserved -->
+<style>
+:root{--bg:#f7f5f0;--ink:#2d3a4a;--muted:#66717f;--main:#5d7fa8}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:20px;line-height:1.55;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#5d7fa8,#86ab9f);color:#fff;padding:14px 16px 16px;padding-top:max(14px,env(safe-area-inset-top))}
+.top{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.brand img{width:50px;height:50px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+h1{font-size:25px;margin:0;line-height:1.2}
+.lang{display:flex;gap:6px}
+.lang button{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.75);border-radius:10px;font-size:18px;font-weight:800;padding:6px 12px;cursor:pointer}
+.lang button.on{background:#fff;color:#5d7fa8}
+main{max-width:720px;margin:0 auto;padding:16px}
+h2{font-size:24px;margin:4px 0 10px}
+h3{font-size:22px;margin:4px 0 10px}
+.panel{background:#fff;border-radius:20px;padding:18px;box-shadow:0 3px 14px rgba(70,80,100,.07);margin-bottom:14px}
+.panel.soft{background:#eef2f6}
+.lead{font-size:22px;font-weight:600;margin:0 0 8px}
+.small{font-size:17px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.tool{position:relative;border:2px solid #ddd;border-radius:20px;padding:16px;text-align:left;color:var(--ink);font-family:inherit;font-size:17px;cursor:pointer;line-height:1.4;display:block;width:100%}
+.tool .ic{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;font-size:34px}
+.tool b{display:block;font-size:22px;margin:8px 0 2px}
+.badge{position:absolute;top:12px;right:12px;color:#fff;font-style:normal;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px}
+.stages{display:grid;gap:10px}
+.stg{font-family:inherit;font-size:20px;padding:14px;border-radius:14px;border:3px solid #dde3ea;background:#fff;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
+.stg.on{border-color:#5d7fa8;background:#e9f0f7}
+.back{background:none;border:none;font-family:inherit;font-size:21px;color:#5d7fa8;font-weight:800;padding:6px 0;cursor:pointer}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;font-size:20px;padding:12px;border:2px solid #dde3ea;border-radius:12px;font-family:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#5d7fa8}
+.btn{display:inline-block;border:none;border-radius:14px;padding:14px 20px;font-family:inherit;font-size:20px;font-weight:800;color:#fff;background:#5d7fa8;cursor:pointer;margin:8px 8px 4px 0;text-decoration:none}
+.btn.red{background:#c4625f}.btn.green{background:#4f9a72}.btn.pink{background:#b06283}.btn.grey{background:#7b8794}.btn.orange{background:#c27d4c}.btn.sky{background:#4f82b3}.btn.violet{background:#7d65ab}.btn.gold{background:#b8902a}
+.btn.sm{font-size:17px;padding:10px 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .btn{margin:8px 0 0;width:100%}
+.big{font-size:32px;font-weight:800;margin:2px 0 10px}
+.big2{font-size:23px;font-weight:800;margin:10px 0}
+.bar{height:22px;border-radius:11px;background:#e9edf2;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;border-radius:11px;transition:width .4s}
+.row{margin:12px 0}
+.tip{background:#fbf6e9;border-radius:12px;padding:12px;margin:12px 0 0}
+.q{font-size:24px;font-weight:700;color:#6a55a0;margin:0 0 6px}
+.timer{font-size:56px;font-weight:800;text-align:center;margin:0;color:#4f82b3}
+.timer.end{color:#c4625f;font-size:40px}
+.dot{color:#c4625f;font-weight:800;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.3}}
+.star li{margin:6px 0}
+.msg{background:#f2f4f7;border-left:6px solid #9aa6b5;padding:14px;border-radius:12px;margin:10px 0}
+.verdict{font-weight:800;font-size:25px;margin:12px 0 4px}.verdict.ok{color:#3f8462}.verdict.no{color:#b55f5d}
+.center{text-align:center}
+.chal{font-size:26px;font-weight:700;color:#b06283;margin:10px 0 16px}
+.crit{border:2px solid #e9edf2;border-radius:14px;padding:10px;margin:10px 0}
+.sels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;font-size:16px;font-weight:700;text-align:center}
+.sels select{padding:8px;text-align:center}
+.env{background:#fbf3ea;border:2px dashed #c27d4c;border-radius:12px;padding:12px;margin:8px 0}
+.opened{border-top:2px solid #f1f1f1;padding-top:10px;margin-top:10px}
+.ltxt{white-space:pre-wrap;background:#fbf6e9;border-radius:12px;padding:12px}
+.cur{max-width:140px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:inherit;font-size:18px;font-weight:700;padding:10px 14px;border-radius:999px;border:2px solid #dde3ea;background:#fff;color:var(--ink);cursor:pointer}
+.chip.on{background:#fff3d1;border-color:#b8902a;color:#6f5512}
+.idea{border-radius:16px;background:#fffaf0;border:2px solid #f1e2b8;padding:14px;margin:10px 0}
+.idea p{margin:0 0 6px;font-weight:600}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;border:2px solid #e9edf2;margin:8px 0;cursor:pointer;font-weight:500}
+.chk input{width:28px;height:28px;flex:0 0 28px;margin-top:2px;accent-color:#4f9a72}
+.chk.done{background:#eef6f0;border-color:#b9d9c5;color:#557064}
+footer{text-align:center;font-size:15px;color:var(--muted);padding:20px 10px 40px}
+footer a{color:#5d7fa8;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand" onclick="go('home')"><img src="icon-192.png" alt=""><h1 id="ttl">Ready for Life</h1></div>
+<div class="lang"><button data-l="en" onclick="setLang('en')">EN</button><button data-l="el" onclick="setLang('el')">ΕΛ</button></div></div></header>
+<main id="main"></main>
+<footer>© Christos S Magides · <a href="#" id="wm" onclick="writeMe(event)"></a><br><span>v2 · 3-12-2026</span></footer>
+
+<script>
+/* ===================== ΚΕΙΜΕΝΑ / TEXTS ===================== */
+const T={
+en:{
+title:"Ready for Life",
+tag:"Practical tools for ages 15 to 40 — the things school never taught you.",
+privacy:"🔒 Everything stays on your phone. No account, no ads.",
+stageQ:"Which stage of life are you in?",
+st_a:"15–20 · Starting out",st_b:"20–30 · Building my life",st_c:"30–40 · Growing and changing",
+forYou:"For you",back:"← Back",write:"✏ Write to me",greet:"Hello Christos,",cur:"Currency",
+hours_t:"Hours of your life",hours_d:"What does a purchase really cost you in hours of work?",
+budget_t:"My monthly budget",budget_d:"The 50 / 30 / 20 rule with your own numbers.",
+cushion_t:"Safety cushion",cushion_d:"How much you need for hard times — and when you will get there.",
+interview_t:"Interview rehearsal",interview_d:"Answer out loud, record yourself, listen back.",
+scam_t:"Scam or not?",scam_d:"Train your eye to spot the traps of the internet.",
+challenge_t:"Challenge of the week",challenge_d:"One small step towards real people.",
+decide_t:"Decision scales",decide_d:"Weigh two choices calmly, with numbers.",
+letter_t:"Letter to my future self",letter_d:"Write today, open it months from now.",
+h_pay:"Your monthly take-home pay",h_hrs:"Hours you work per week",h_price:"Price of the thing you want",
+h_fill:"Fill in your pay and your weekly hours.",h_rate:"You earn per hour",h_cost:"This costs you",
+h_hm:(h,m)=>`${h} h ${m} min of work`,h_days:d=>`≈ ${d} working days (of 8 hours)`,
+h_tip:"Before buying, ask yourself: is it worth these hours of my life?",
+b_inc:"Monthly take-home income",b_fill:"Write your monthly income to see your plan.",
+b_needs:"Needs 50%",b_needs_d:"rent, food, bills, transport",
+b_wants:"Wants 30%",b_wants_d:"going out, clothes, hobbies",
+b_save:"Savings and debts 20%",b_save_d:"savings, paying off debts",
+b_your:"What you spend now (optional)",b_ok:"✓ within the target",b_over:"⚠ above the target",b_under:"⚠ below the target",
+b_note:"The 50/30/20 rule is a simple starting point, not a law. In expensive cities needs are often more — then try to protect at least a little saving every month.",
+c_exp:"Your basic monthly expenses (rent, food, bills)",c_months:"How many months of cover",c_have:"Savings you already have",c_add:"How much you can put aside each month",
+c_fill:"Write your basic monthly expenses.",c_target:"Your target",c_left:"Still needed",
+c_time:m=>`You will get there in about ${m} ${m===1?"month":"months"}`,c_done:"🎉 Your cushion is complete!",
+c_noadd:"Write a monthly amount to see when you will reach your target.",
+c_note:"Most financial guides suggest 3 to 6 months of basic expenses, kept in a separate account that you do not touch.",
+mon:n=>`${n} months`,
+i_new:"🎲 New question",i_timer:"⏱ Start 2 minutes",i_time:"Time is up!",i_rec:"🎙 Record my answer",i_stop:"⏹ Stop",i_recording:"● Recording…",
+i_listen:"Listen to yourself:",i_nomic:"Recording is not possible in this browser — answer out loud anyway, it still helps.",
+i_star:"How to answer well — the STAR method",
+star:["<b>S</b> — Situation: where and when it happened","<b>T</b> — Task: what had to be done","<b>A</b> — Action: what you yourself did","<b>R</b> — Result: what happened in the end, with a number if possible"],
+i_check:"While listening, ask yourself: Did I speak slowly? Did I give a real example? Did I finish in under 2 minutes?",
+s_scam:"🚩 Scam",s_safe:"✅ Safe",s_right:"Correct!",s_wrong:"Not quite.",s_next:"Next →",
+s_score:(a,b)=>`Score: ${a} / ${b}`,s_end:"Golden rules",s_again:"Play again",
+rules:["Nobody gives you a prize or a job in exchange for money.","Hurry and fear are the scammer's tools — pause.","Check another way: call the person, or open the official app yourself.","Never share codes, passwords or card details by message or phone."],
+ch_week:n=>`Week ${n}`,ch_done:"✓ I did it!",ch_did:"🎉 Done this week!",ch_other:"🔄 Give me another",
+ch_streak:n=>`Weeks completed: ${n}`,
+ch_why:"Loneliness touches people of every age. Small real contacts, repeated every week, rebuild connection.",
+d_a:"Option A",d_b:"Option B",d_crit:"What matters to you",d_hint:"Give each option a score from 1 (bad) to 5 (very good), and say how important each thing is.",
+d_imp:"Importance",d_la:"A",d_lb:"B",d_add:"+ Add something that matters",d_reset:"Start again",d_res:"Result",
+d_win:n=>`${n} weighs more`,d_tie:"They are equal — listen to your heart too.",
+d_note:"Numbers help you think; the final choice is yours.",
+d_def:["Money","Free time","Learning and growth"],
+d_101:"The 10-10-10 question",d_101q:["How will I feel about this choice in 10 minutes?","…in 10 months?","…in 10 years?"],
+l_write:"Write to the person you will become",l_ph:"Dear me, today I am… I hope that…",l_when:"Open it in",
+l_m:n=>n===1?"1 month":`${n} months`,l_seal:"✉ Seal the letter",l_sealed:"Sealed letters",
+l_opens:(d,n)=>`Opens on ${d} (in ${n} ${n===1?"day":"days"})`,l_open:"Opened letters",l_del:"Delete",
+l_delq:"Delete this letter for good?",l_written:d=>`Written on ${d}`,
+l_note:"The letter is kept only on this phone, in this browser. If you clear the browser's data, it is lost."
+},
+el:{
+title:"Έτοιμος για τη Ζωή",
+tag:"Πρακτικά εργαλεία για ηλικίες 15 έως 40 — όσα δεν μας έμαθε το σχολείο.",
+privacy:"🔒 Όλα μένουν στο κινητό σου. Χωρίς λογαριασμό, χωρίς διαφημίσεις.",
+stageQ:"Σε ποια φάση της ζωής σου βρίσκεσαι;",
+st_a:"15–20 · Τα πρώτα βήματα",st_b:"20–30 · Χτίζω τη ζωή μου",st_c:"30–40 · Μεγαλώνω και αλλάζω",
+forYou:"Για σένα",back:"← Πίσω",write:"✏ Γράψε μου",greet:"Γεια σας κ. Χρίστο,",cur:"Νόμισμα",
+hours_t:"Ώρες της ζωής σου",hours_d:"Πόσες ώρες δουλειάς σού κοστίζει στ' αλήθεια μια αγορά;",
+budget_t:"Ο μηνιαίος μου προϋπολογισμός",budget_d:"Ο κανόνας 50 / 30 / 20 με τα δικά σου νούμερα.",
+cushion_t:"Μαξιλάρι ασφαλείας",cushion_d:"Πόσα χρειάζεσαι για τις δύσκολες ώρες — και πότε θα τα έχεις.",
+interview_t:"Πρόβα συνέντευξης",interview_d:"Απάντησε φωναχτά, ηχογραφήσου, άκου τον εαυτό σου.",
+scam_t:"Απάτη ή όχι;",scam_d:"Μάθε το μάτι σου να βλέπει τις παγίδες του διαδικτύου.",
+challenge_t:"Η πρόκληση της εβδομάδας",challenge_d:"Ένα μικρό βήμα προς αληθινούς ανθρώπους.",
+decide_t:"Ζυγαριά αποφάσεων",decide_d:"Ζύγισε δύο επιλογές ήρεμα, με αριθμούς.",
+letter_t:"Γράμμα στον μελλοντικό μου εαυτό",letter_d:"Γράψε σήμερα, άνοιξέ το σε μερικούς μήνες.",
+h_pay:"Ο καθαρός μηνιαίος μισθός σου",h_hrs:"Ώρες δουλειάς την εβδομάδα",h_price:"Η τιμή αυτού που θέλεις",
+h_fill:"Συμπλήρωσε τον μισθό και τις ώρες της εβδομάδας.",h_rate:"Κερδίζεις την ώρα",h_cost:"Αυτό σού κοστίζει",
+h_hm:(h,m)=>`${h} ώρες και ${m} λεπτά δουλειάς`,h_days:d=>`≈ ${d} εργάσιμες μέρες (των 8 ωρών)`,
+h_tip:"Πριν αγοράσεις, ρώτα τον εαυτό σου: αξίζει αυτές τις ώρες της ζωής μου;",
+b_inc:"Καθαρό μηνιαίο εισόδημα",b_fill:"Γράψε το μηνιαίο εισόδημά σου για να δεις το σχέδιό σου.",
+b_needs:"Ανάγκες 50%",b_needs_d:"ενοίκιο, φαγητό, λογαριασμοί, μετακινήσεις",
+b_wants:"Επιθυμίες 30%",b_wants_d:"έξοδοι, ρούχα, χόμπι",
+b_save:"Αποταμίευση και χρέη 20%",b_save_d:"οικονομίες, αποπληρωμή χρεών",
+b_your:"Τι ξοδεύεις τώρα (αν θέλεις)",b_ok:"✓ μέσα στον στόχο",b_over:"⚠ πάνω από τον στόχο",b_under:"⚠ κάτω από τον στόχο",
+b_note:"Ο κανόνας 50/30/20 είναι ένα απλό σημείο εκκίνησης, όχι νόμος. Στις ακριβές πόλεις οι ανάγκες είναι συχνά περισσότερες — τότε προσπάθησε να κρατάς έστω λίγη αποταμίευση κάθε μήνα.",
+c_exp:"Τα βασικά μηνιαία σου έξοδα (ενοίκιο, φαγητό, λογαριασμοί)",c_months:"Για πόσους μήνες κάλυψη",c_have:"Οικονομίες που έχεις ήδη",c_add:"Πόσα μπορείς να βάζεις στην άκρη κάθε μήνα",
+c_fill:"Γράψε τα βασικά μηνιαία σου έξοδα.",c_target:"Ο στόχος σου",c_left:"Χρειάζεσαι ακόμα",
+c_time:m=>`Θα φτάσεις εκεί σε περίπου ${m} ${m===1?"μήνα":"μήνες"}`,c_done:"🎉 Το μαξιλάρι σου είναι έτοιμο!",
+c_noadd:"Γράψε ένα μηνιαίο ποσό για να δεις πότε θα φτάσεις στον στόχο.",
+c_note:"Οι περισσότεροι οικονομικοί οδηγοί προτείνουν 3 έως 6 μήνες βασικών εξόδων, σε χωριστό λογαριασμό που δεν τον αγγίζεις.",
+mon:n=>`${n} μήνες`,
+i_new:"🎲 Νέα ερώτηση",i_timer:"⏱ Ξεκίνα 2 λεπτά",i_time:"Τέλος χρόνου!",i_rec:"🎙 Ηχογράφησε την απάντησή μου",i_stop:"⏹ Σταμάτα",i_recording:"● Ηχογραφεί…",
+i_listen:"Άκου τον εαυτό σου:",i_nomic:"Η ηχογράφηση δεν γίνεται σε αυτό το πρόγραμμα περιήγησης — απάντησε όμως φωναχτά, βοηθάει κι έτσι.",
+i_star:"Πώς απαντάς σωστά — η μέθοδος STAR",
+star:["<b>S</b> — Κατάσταση: πού και πότε έγινε","<b>T</b> — Καθήκον: τι έπρεπε να γίνει","<b>A</b> — Ενέργεια: τι έκανες εσύ ο ίδιος","<b>R</b> — Αποτέλεσμα: τι έγινε στο τέλος, με αριθμό αν γίνεται"],
+i_check:"Καθώς ακούς, ρώτα τον εαυτό σου: Μίλησα αργά; Έδωσα αληθινό παράδειγμα; Τελείωσα σε λιγότερο από 2 λεπτά;",
+s_scam:"🚩 Απάτη",s_safe:"✅ Ασφαλές",s_right:"Σωστά!",s_wrong:"Όχι ακριβώς.",s_next:"Επόμενο →",
+s_score:(a,b)=>`Βαθμολογία: ${a} / ${b}`,s_end:"Χρυσοί κανόνες",s_again:"Παίξε ξανά",
+rules:["Κανείς δεν σου δίνει δώρο ή δουλειά με αντάλλαγμα χρήματα.","Η βιασύνη και ο φόβος είναι τα εργαλεία του απατεώνα — κάνε μια παύση.","Έλεγξε με άλλο τρόπο: τηλεφώνησε στο πρόσωπο ή άνοιξε μόνος σου την επίσημη εφαρμογή.","Ποτέ μη δίνεις κωδικούς, συνθηματικά ή στοιχεία κάρτας με μήνυμα ή στο τηλέφωνο."],
+ch_week:n=>`Εβδομάδα ${n}`,ch_done:"✓ Το έκανα!",ch_did:"🎉 Έγινε αυτή την εβδομάδα!",ch_other:"🔄 Δώσε μου άλλη",
+ch_streak:n=>`Εβδομάδες που ολοκλήρωσες: ${n}`,
+ch_why:"Η μοναξιά αγγίζει ανθρώπους κάθε ηλικίας. Μικρές αληθινές επαφές, κάθε εβδομάδα, ξαναχτίζουν τη σύνδεση.",
+d_a:"Επιλογή Α",d_b:"Επιλογή Β",d_crit:"Τι μετράει για σένα",d_hint:"Βαθμολόγησε κάθε επιλογή από 1 (κακό) έως 5 (πολύ καλό) και πες πόση σημασία έχει το καθένα.",
+d_imp:"Σημασία",d_la:"Α",d_lb:"Β",d_add:"+ Πρόσθεσε κάτι που μετράει",d_reset:"Από την αρχή",d_res:"Αποτέλεσμα",
+d_win:n=>`Βαραίνει περισσότερο: ${n}`,d_tie:"Είναι ίσες — άκου και την καρδιά σου.",
+d_note:"Οι αριθμοί σε βοηθούν να σκεφτείς· η τελική επιλογή είναι δική σου.",
+d_def:["Χρήματα","Ελεύθερος χρόνος","Μάθηση και εξέλιξη"],
+d_101:"Η ερώτηση 10-10-10",d_101q:["Πώς θα νιώθω για αυτή την επιλογή σε 10 λεπτά;","…σε 10 μήνες;","…σε 10 χρόνια;"],
+l_write:"Γράψε στον άνθρωπο που θα γίνεις",l_ph:"Αγαπητέ μου εαυτέ, σήμερα είμαι… Ελπίζω ότι…",l_when:"Άνοιξέ το σε",
+l_m:n=>n===1?"1 μήνα":`${n} μήνες`,l_seal:"✉ Σφράγισε το γράμμα",l_sealed:"Σφραγισμένα γράμματα",
+l_opens:(d,n)=>`Ανοίγει στις ${d} (σε ${n} ${n===1?"μέρα":"μέρες"})`,l_open:"Γράμματα που άνοιξαν",l_del:"Διαγραφή",
+l_delq:"Να διαγραφεί οριστικά αυτό το γράμμα;",l_written:d=>`Γράφτηκε στις ${d}`,
+l_note:"Το γράμμα φυλάγεται μόνο σε αυτό το κινητό, σε αυτό το πρόγραμμα περιήγησης. Αν σβήσεις τα δεδομένα του, χάνεται."
+}};
+
+/* ===================== ΠΕΡΙΕΧΟΜΕΝΟ / CONTENT ===================== */
+const DATA={
+en:{
+iq:{common:["Tell me about yourself.","Why do you want this job?","What is your greatest strength?","Tell me about a mistake you made and what you learned from it.","Where do you see yourself in five years?","Describe a time you worked in a team.","How do you handle stress and pressure?","Do you have any questions for us?"],
+a:["Tell me about a school project you are proud of.","Why should we choose you, without work experience?","How do you divide your time between study and work?"],
+b:["Describe a difficult problem you solved at work.","What salary do you expect?","Tell me about a disagreement with a colleague and how you handled it."],
+c:["Why are you changing job or career at this point in your life?","How do you balance work and family duties?","Tell me about a time you guided or trained other people."]},
+scams:[
+{m:"📦 SMS: “Your parcel is on hold. Pay a $1.99 fee here: bit.ly/xx-post”",s:true,w:"Scam. A small amount, a short link and a hurry. Couriers do not ask for payment through unknown links — the goal is your card details."},
+{m:"💬 “Hi Mum, I dropped my phone, this is my new number. Can you send me money for the rent today?”",s:true,w:"Scam. Call your child's old number, or ask something only they would know."},
+{m:"💼 Job ad: “Work from home, $300 a day, no experience needed. You only pay $50 for the training pack.”",s:true,w:"Scam. You never pay to get a job."},
+{m:"🏦 Email from your bank: “Your November statement is ready. You can see it in the bank's app, as usual.” (no link)",s:false,w:"Safe. No link, no hurry, and it sends you to the official app you already have."},
+{m:"🎁 Message on social media: “Congratulations! You won an iPhone. Send your card details for the delivery costs.”",s:true,w:"Scam. You never entered a contest, and no real prize asks for card details."},
+{m:"🏠 Flat for rent: “Lovely flat, very cheap. I am abroad — send the deposit by bank transfer and I will post you the keys.”",s:true,w:"Scam. Never pay before you see the home and sign a contract. Very low price + owner “abroad” = danger signal."},
+{m:"🛒 Notification inside the app of a shop where you really ordered: “Your order #4821 has been shipped.”",s:false,w:"Safe. It came through the official app and matches something you bought. It asks nothing from you."},
+{m:"📈 “Double your money in 30 days with crypto. Guaranteed profit!”",s:true,w:"Scam. No real investment guarantees big profit. The word “guaranteed” is the first danger signal."},
+{m:"📞 Phone call: “We are calling from your bank. For your safety, tell us the code you just received by SMS.”",s:true,w:"Scam. A bank never asks for your codes. Hang up and call the number printed on your card yourself."},
+{m:"☕ A friend writes from his usual number: “Coffee on Saturday at 11?”",s:false,w:"Safe. A known number, and no request for money or personal details."}],
+ch:["Call a friend instead of texting.","Eat one meal this week with no phone at the table.","Ask an older relative about a hard time in their life and how they got through it.","Greet a neighbour by name (if you don't know it, ask).","Write a thank-you message to someone who helped you.","Invite someone for a walk.","Visit a group: sport, choir, volunteering or a club.","Spend one evening without social media.","Cook something and share it with someone.","Say a sincere kind word to a colleague or classmate.","Get back in touch with someone you haven't spoken to for over a year.","Help someone with a small task without being asked.","Learn the name of someone you see often (cashier, guard, driver).","Have a ten-minute conversation with no screen at all.","Go to a library, a park or a market and talk with one person.","Tell a family member something you value in them.","Teach someone something you know.","Go to a free event in your neighbourhood.","Leave your phone in another room for one hour before sleep, for three nights.","Ask a friend “How are you, really?” — and listen."]
+},
+el:{
+iq:{common:["Πες μου λίγα λόγια για τον εαυτό σου.","Γιατί θέλεις αυτή τη δουλειά;","Ποιο είναι το μεγαλύτερο δυνατό σου σημείο;","Πες μου για ένα λάθος που έκανες και τι έμαθες από αυτό.","Πού βλέπεις τον εαυτό σου σε πέντε χρόνια;","Περίγραψε μια φορά που δούλεψες σε ομάδα.","Πώς χειρίζεσαι το άγχος και την πίεση;","Έχεις κάποια ερώτηση για εμάς;"],
+a:["Πες μου για μια σχολική εργασία που σε κάνει περήφανο.","Γιατί να διαλέξουμε εσένα, χωρίς προϋπηρεσία;","Πώς μοιράζεις τον χρόνο σου ανάμεσα σε διάβασμα και δουλειά;"],
+b:["Περίγραψε ένα δύσκολο πρόβλημα που έλυσες στη δουλειά.","Τι μισθό περιμένεις;","Πες μου για μια διαφωνία με συνάδελφο και πώς τη χειρίστηκες."],
+c:["Γιατί αλλάζεις δουλειά ή καριέρα σε αυτό το σημείο της ζωής σου;","Πώς ισορροπείς τη δουλειά με τις οικογενειακές υποχρεώσεις;","Πες μου για μια φορά που καθοδήγησες ή εκπαίδευσες άλλους."]},
+scams:[
+{m:"📦 SMS: «Το δέμα σας κρατείται. Πληρώστε τέλος 1,99 € εδώ: bit.ly/xx-post»",s:true,w:"Απάτη. Μικρό ποσό, σύντομος σύνδεσμος και βιασύνη. Οι εταιρείες ταχυμεταφορών δεν ζητούν πληρωμή μέσα από άγνωστους συνδέσμους — ο στόχος είναι τα στοιχεία της κάρτας σου."},
+{m:"💬 «Γεια σου μαμά, μου έπεσε το κινητό, αυτός είναι ο καινούργιος μου αριθμός. Μπορείς να μου στείλεις λεφτά για το ενοίκιο σήμερα;»",s:true,w:"Απάτη. Τηλεφώνησε στον παλιό αριθμό του παιδιού σου ή ρώτα κάτι που μόνο εκείνο ξέρει."},
+{m:"💼 Αγγελία: «Δουλειά από το σπίτι, 300 € τη μέρα, χωρίς εμπειρία. Πληρώνεις μόνο 50 € για το πακέτο εκπαίδευσης.»",s:true,w:"Απάτη. Ποτέ δεν πληρώνεις για να πάρεις δουλειά."},
+{m:"🏦 Email από την τράπεζά σου: «Η κατάσταση λογαριασμού Νοεμβρίου είναι έτοιμη. Μπορείτε να τη δείτε στην εφαρμογή της τράπεζας, όπως πάντα.» (χωρίς σύνδεσμο)",s:false,w:"Ασφαλές. Δεν έχει σύνδεσμο, δεν βιάζεται, και σε στέλνει στην επίσημη εφαρμογή που ήδη έχεις."},
+{m:"🎁 Μήνυμα στα κοινωνικά δίκτυα: «Συγχαρητήρια! Κέρδισες ένα iPhone. Στείλε τα στοιχεία της κάρτας σου για τα έξοδα αποστολής.»",s:true,w:"Απάτη. Δεν έλαβες μέρος σε κανέναν διαγωνισμό, και κανένα αληθινό δώρο δεν ζητά στοιχεία κάρτας."},
+{m:"🏠 Αγγελία ενοικίασης: «Ωραίο διαμέρισμα, πολύ φτηνό. Είμαι στο εξωτερικό — στείλε την προκαταβολή με έμβασμα και σου ταχυδρομώ τα κλειδιά.»",s:true,w:"Απάτη. Ποτέ μην πληρώνεις πριν δεις το σπίτι και υπογράψεις συμβόλαιο. Πολύ χαμηλή τιμή και ιδιοκτήτης «στο εξωτερικό» σημαίνουν κίνδυνο."},
+{m:"🛒 Ειδοποίηση μέσα από την εφαρμογή καταστήματος όπου όντως παρήγγειλες: «Η παραγγελία σου #4821 στάλθηκε.»",s:false,w:"Ασφαλές. Ήρθε μέσα από την επίσημη εφαρμογή και ταιριάζει με αγορά που έκανες. Δεν σου ζητά τίποτα."},
+{m:"📈 «Διπλασίασε τα χρήματά σου σε 30 μέρες με κρυπτονομίσματα. Εγγυημένο κέρδος!»",s:true,w:"Απάτη. Καμία αληθινή επένδυση δεν εγγυάται μεγάλο κέρδος. Η λέξη «εγγυημένο» είναι το πρώτο σήμα κινδύνου."},
+{m:"📞 Τηλεφώνημα: «Σας καλούμε από την τράπεζά σας. Για την ασφάλειά σας, πείτε μας τον κωδικό που μόλις λάβατε με SMS.»",s:true,w:"Απάτη. Η τράπεζα δεν ζητά ποτέ τους κωδικούς σου. Κλείσε και πάρε εσύ τον αριθμό που είναι τυπωμένος στην κάρτα σου."},
+{m:"☕ Ένας φίλος σου γράφει από τον γνωστό του αριθμό: «Καφέ το Σάββατο στις 11;»",s:false,w:"Ασφαλές. Γνωστός αριθμός, και κανένα αίτημα για χρήματα ή προσωπικά στοιχεία."}],
+ch:["Τηλεφώνησε σε έναν φίλο αντί να του γράψεις μήνυμα.","Φάε ένα γεύμα αυτή την εβδομάδα χωρίς κινητό στο τραπέζι.","Ρώτα έναν μεγαλύτερο συγγενή για μια δύσκολη περίοδο της ζωής του και πώς την ξεπέρασε.","Πες καλημέρα σε έναν γείτονα με το όνομά του (αν δεν το ξέρεις, ρώτα το).","Γράψε ένα μήνυμα ευχαριστίας σε κάποιον που σε βοήθησε.","Κάλεσε κάποιον για έναν περίπατο.","Πήγαινε σε μια ομάδα: άθληση, χορωδία, εθελοντισμό ή σύλλογο.","Πέρασε ένα βράδυ χωρίς κοινωνικά δίκτυα.","Μαγείρεψε κάτι και μοιράσου το με κάποιον.","Πες έναν ειλικρινή καλό λόγο σε συνάδελφο ή συμμαθητή.","Ξαναβρές κάποιον με τον οποίο δεν έχεις μιλήσει πάνω από χρόνο.","Βοήθησε κάποιον σε μια μικρή δουλειά χωρίς να σου το ζητήσει.","Μάθε το όνομα κάποιου που βλέπεις συχνά (ταμία, φύλακα, οδηγό).","Κάνε μια κουβέντα δέκα λεπτών χωρίς καμία οθόνη.","Πήγαινε σε μια βιβλιοθήκη, ένα πάρκο ή μια λαϊκή αγορά και μίλησε με έναν άνθρωπο.","Πες σε ένα μέλος της οικογένειάς σου κάτι που εκτιμάς σε αυτό.","Μάθε σε κάποιον κάτι που ξέρεις.","Πήγαινε σε μια δωρεάν εκδήλωση της γειτονιάς σου.","Άφησε το κινητό σε άλλο δωμάτιο μία ώρα πριν τον ύπνο, για τρία βράδια.","Ρώτα έναν φίλο «Πώς είσαι στ' αλήθεια;» — και άκουσε."]
+}};
+
+const TOOLS=[
+{id:"fun",ic:"🎈",bg:"#fff6dc",ac:"#b8902a"},
+{id:"hours",ic:"⏳",bg:"#fdf0e3",ac:"#c9824b"},
+{id:"budget",ic:"📊",bg:"#e8f3ec",ac:"#4f8e6a"},
+{id:"cushion",ic:"🛟",bg:"#e6f0f8",ac:"#4f82b3"},
+{id:"debt",ic:"💳",bg:"#f3ece6",ac:"#94704f"},
+{id:"interview",ic:"🎤",bg:"#efeaf7",ac:"#7d65ab"},
+{id:"job",ic:"📝",bg:"#e9ecf6",ac:"#5d72a8"},
+{id:"house",ic:"🏠",bg:"#eaf0e4",ac:"#6d8a4c"},
+{id:"scam",ic:"🕵️",bg:"#fbe9e9",ac:"#b55f5d"},
+{id:"challenge",ic:"🤝",bg:"#f9e8ef",ac:"#b06283"},
+{id:"decide",ic:"⚖️",bg:"#e5f2f1",ac:"#44908b"},
+{id:"letter",ic:"✉️",bg:"#fbeee2",ac:"#b97a47"}];
+const REC={a:["fun","scam","interview","job","hours"],b:["fun","budget","house","debt","cushion"],c:["fun","decide","cushion","debt","letter"]};
+const CURS=["€","$","£","₹","₦","R$","¥","₱","₺","zł","kr","CHF","AED","₩","₽","₴","KSh","ZAR"];
+
+/* ===================== ΒΟΗΘΗΤΙΚΑ / HELPERS ===================== */
+const S={get(k,d){try{const v=localStorage.getItem("rfl_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+set(k,v){try{localStorage.setItem("rfl_"+k,JSON.stringify(v))}catch(e){}}};
+let L=S.get("lang",(navigator.language||"").toLowerCase().startsWith("el")?"el":"en");
+let view="home",timerId=null,DEC=null,lastQ="";
+let recState={rec:null,url:null};
+let scamState={order:[],i:0,score:0,ans:null};
+const t=k=>T[L][k];
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)&&n>0?n:0};
+const fmt=n=>new Intl.NumberFormat(L==="el"?"el-GR":"en-US",{maximumFractionDigits:n<100?2:0}).format(n);
+const cur=()=>S.get("cur",L==="el"?"€":"$");
+const money=n=>L==="el"?`${fmt(n)} ${cur()}`:`${cur()} ${fmt(n)}`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dt=ms=>new Date(ms).toLocaleDateString(L==="el"?"el-GR":"en-GB",{day:"numeric",month:"long",year:"numeric"});
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const field=(id,lab,val)=>`<label for="${id}">${lab}</label><input id="${id}" type="number" inputmode="decimal" min="0" value="${esc(val)}" oninput="calc()">`;
+const curSel=()=>`<label for="cur">${t("cur")}</label><select id="cur" class="cur" onchange="S.set('cur',this.value);calc()">${CURS.map(c=>`<option ${c===cur()?"selected":""}>${c}</option>`).join("")}</select>`;
+const head=id=>{const o=TOOLS.find(x=>x.id===id);return `<button class="back" onclick="history.length>1?history.back():go('home')">${t("back")}</button><h2 style="color:${o.ac}">${o.ic} ${t(id+"_t")}</h2><p class="small">${t(id+"_d")}</p>`};
+const bar=(w,c)=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,w))}%;background:${c}"></i></div>`;
+
+/* ===================== ΟΘΟΝΕΣ / VIEWS ===================== */
+const V={},calcs={},AFTER={};
+
+V.home=()=>{const st=S.get("stage",null);const rec=st?REC[st]:[];
+let h=`<div class="panel"><p class="lead">${t("tag")}</p><p class="small">${t("privacy")}</p></div>`;
+h+=`<div class="panel"><h2>${t("stageQ")}</h2><div class="stages">${["a","b","c"].map(k=>`<button class="stg ${st===k?"on":""}" onclick="setStage('${k}')">${t("st_"+k)}</button>`).join("")}</div></div>`;
+const list=[...TOOLS].sort((x,y)=>rec.includes(y.id)-rec.includes(x.id));
+h+=`<div class="grid">${list.map(o=>`<button class="tool" style="background:${o.bg};border-color:${o.ac}55" onclick="go('${o.id}')">${rec.includes(o.id)?`<em class="badge" style="background:${o.ac}">⭐ ${t("forYou")}</em>`:""}<span class="ic" style="background:${o.ac}22">${o.ic}</span><b style="color:${o.ac}">${t(o.id+"_t")}</b><span>${t(o.id+"_d")}</span></button>`).join("")}</div>`;
+h+=installPanel()+`<div class="panel soft"><h3>${t("bk_t")}</h3><p class="small">${t("bk_d")}</p><button class="btn sm" onclick="backupSave()">${t("bk_save")}</button><button class="btn grey sm" onclick="$('bkf').click()">${t("bk_load")}</button><input type="file" id="bkf" accept=".json,application/json" style="display:none" onchange="backupLoad(this)"><p id="bkmsg" class="big2"></p></div>`;
+return h};
+AFTER.home=()=>{};
+
+/* 1. Ώρες ζωής */
+V.hours=()=>{const d=S.get("hours",{pay:"",hrs:"40",price:""});
+return head("hours")+`<div class="panel">${field("pay",t("h_pay"),d.pay)}${field("hrs",t("h_hrs"),d.hrs)}${field("price",t("h_price"),d.price)}${curSel()}</div><div class="panel" id="out"></div>`};
+calcs.hours=()=>{const p=$("pay").value,h=$("hrs").value,pr=$("price").value;S.set("hours",{pay:p,hrs:h,price:pr});
+const pay=num(p),hrs=num(h),price=num(pr);
+if(!pay||!hrs){$("out").innerHTML=`<p class="small">${t("h_fill")}</p>`;return}
+const rate=pay/(hrs*52/12);let o=`<p>${t("h_rate")}</p><p class="big">${money(rate)}</p>`;
+if(price){const tot=Math.round(price/rate*60);o+=`<p>${t("h_cost")}</p><p class="big">${t("h_hm")(Math.floor(tot/60),tot%60)}</p><p>${t("h_days")(fmt(Math.round(tot/60/8*10)/10))}</p>`}
+o+=`<p class="tip">💡 ${t("h_tip")}</p>`;$("out").innerHTML=o};
+
+/* 2. Προϋπολογισμός */
+V.budget=()=>{const d=S.get("budget",{inc:"",n:"",w:"",s:""});
+return head("budget")+`<div class="panel">${field("inc",t("b_inc"),d.inc)}${curSel()}</div>
+<div class="panel"><h3>${t("b_your")}</h3>${field("an",t("b_needs")+" — "+t("b_needs_d"),d.n)}${field("aw",t("b_wants")+" — "+t("b_wants_d"),d.w)}${field("as",t("b_save")+" — "+t("b_save_d"),d.s)}</div>
+<div class="panel" id="out"></div>`};
+calcs.budget=()=>{const a={n:$("an").value,w:$("aw").value,s:$("as").value},inc=num($("inc").value);
+S.set("budget",{inc:$("inc").value,...a});
+if(!inc){$("out").innerHTML=`<p class="small">${t("b_fill")}</p>`;return}
+const rows=[["n",.5,"b_needs","#5f9e7a"],["w",.3,"b_wants","#d9a24b"],["s",.2,"b_save","#5b8fbf"]];
+$("out").innerHTML=rows.map(([k,p,lab,c])=>{const tg=inc*p,has=a[k]!=="",act=num(a[k]);
+const good=k==="s"?act>=tg:act<=tg;const st=has?(good?t("b_ok"):(k==="s"?t("b_under"):t("b_over"))):"";
+return `<div class="row"><b>${t(lab)}</b><div class="small">${t(lab+"_d")}</div><div class="big2">${money(tg)}</div>${has?bar(act/tg*100,good?c:"#c4625f")+`<div>${money(act)} — ${st}</div>`:""}</div>`}).join("")+`<p class="tip">💡 ${t("b_note")}</p>`};
+
+/* 3. Μαξιλάρι ασφαλείας */
+V.cushion=()=>{const d=S.get("cushion",{exp:"",mon:"6",have:"",add:""});
+return head("cushion")+`<div class="panel">${field("exp",t("c_exp"),d.exp)}
+<label for="mon">${t("c_months")}</label><select id="mon" onchange="calc()">${[3,4,5,6].map(n=>`<option value="${n}" ${String(n)===String(d.mon)?"selected":""}>${t("mon")(n)}</option>`).join("")}</select>
+${field("have",t("c_have"),d.have)}${field("add",t("c_add"),d.add)}${curSel()}</div><div class="panel" id="out"></div>`};
+calcs.cushion=()=>{const v={exp:$("exp").value,mon:$("mon").value,have:$("have").value,add:$("add").value};S.set("cushion",v);
+const exp=num(v.exp),m=num(v.mon),have=num(v.have),add=num(v.add);
+if(!exp){$("out").innerHTML=`<p class="small">${t("c_fill")}</p>`;return}
+const tg=exp*m,left=Math.max(0,tg-have),pct=Math.min(100,have/tg*100);
+let o=`<p>${t("c_target")}</p><p class="big">${money(tg)}</p>${bar(pct,"#5b8fbf")}<p class="big2">${Math.round(pct)}%</p>`;
+if(left<=0)o+=`<p class="big2">${t("c_done")}</p>`;
+else{o+=`<p>${t("c_left")}: <b>${money(left)}</b></p>`;o+=add>0?`<p class="big2">${t("c_time")(Math.ceil(left/add))}</p>`:`<p class="small">${t("c_noadd")}</p>`}
+o+=`<p class="tip">💡 ${t("c_note")}</p>`;$("out").innerHTML=o};
+
+/* 4. Πρόβα συνέντευξης */
+V.interview=()=>head("interview")+`<div class="panel"><p class="q" id="q"></p><button class="btn violet" onclick="newQ()">${t("i_new")}</button></div>
+<div class="panel center"><p class="timer" id="tm">2:00</p><button class="btn sky" onclick="startTimer()">${t("i_timer")}</button><div id="recbox"></div></div>
+<div class="panel"><h3>${t("i_star")}</h3><ul class="star">${t("star").map(s=>`<li>${s}</li>`).join("")}</ul><p class="tip">🎧 ${t("i_check")}</p></div>`;
+AFTER.interview=()=>{newQ();drawRec()};
+function newQ(){const st=S.get("stage","b"),D=DATA[L].iq,pool=[...D.common,...(D[st]||[])];let q;
+do{q=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&q===lastQ);lastQ=q;$("q").textContent="“"+q+"”"}
+function startTimer(){clearInterval(timerId);let s=120;const tm=$("tm");tm.classList.remove("end");
+const tick=()=>{if(!$("tm"))return clearInterval(timerId);if(s<=0){clearInterval(timerId);tm.textContent=t("i_time");tm.classList.add("end");try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}return}
+tm.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");s--};tick();timerId=setInterval(tick,1000)}
+function drawRec(){const box=$("recbox");if(!box)return;
+if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){box.innerHTML=`<p class="small">${t("i_nomic")}</p>`;return}
+const r=recState.rec&&recState.rec.state==="recording";
+box.innerHTML=(r?`<button class="btn red" onclick="stopRec()">${t("i_stop")}</button><p class="dot">${t("i_recording")}</p>`:`<button class="btn violet" onclick="startRec()">${t("i_rec")}</button>`)
++(recState.url&&!r?`<p>${t("i_listen")}</p><audio controls src="${recState.url}" style="width:100%"></audio>`:"")}
+async function startRec(){try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const chunks=[];const r=new MediaRecorder(st);
+r.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+r.onstop=()=>{if(recState.url)URL.revokeObjectURL(recState.url);recState.url=URL.createObjectURL(new Blob(chunks,{type:r.mimeType||"audio/mp4"}));st.getTracks().forEach(x=>x.stop());drawRec()};
+recState.rec=r;r.start();drawRec()}catch(e){const b=$("recbox");if(b)b.innerHTML=`<p class="small">${t("i_nomic")}</p>`}}
+function stopRec(){if(recState.rec&&recState.rec.state==="recording")recState.rec.stop()}
+
+/* 5. Απάτη ή όχι */
+V.scam=()=>{if(!scamState.order.length)resetScam(false);return head("scam")+`<div id="sc"></div>`};
+AFTER.scam=()=>drawScam();
+function resetScam(draw=true){scamState={order:shuffle([...Array(DATA.en.scams.length).keys()]),i:0,score:0,ans:null};if(draw)drawScam()}
+function drawScam(){const s=scamState,box=$("sc");if(!box)return;
+if(s.i>=s.order.length){box.innerHTML=`<div class="panel"><p class="big">${t("s_score")(s.score,s.order.length)}</p><h3>${t("s_end")}</h3><ul>${t("rules").map(r=>`<li>${r}</li>`).join("")}</ul><button class="btn" onclick="resetScam()">${t("s_again")}</button></div>`;return}
+const it=DATA[L].scams[s.order[s.i]];
+let h=`<div class="panel"><p class="small">${s.i+1} / ${s.order.length} · ${t("s_score")(s.score,s.i+(s.ans===null?0:1))}</p><div class="msg">${esc(it.m)}</div>`;
+if(s.ans===null)h+=`<div class="two"><button class="btn red" onclick="ansScam(true)">${t("s_scam")}</button><button class="btn green" onclick="ansScam(false)">${t("s_safe")}</button></div>`;
+else{const ok=s.ans===it.s;h+=`<p class="verdict ${ok?"ok":"no"}">${ok?t("s_right"):t("s_wrong")}</p><p>${esc(it.w)}</p><button class="btn" onclick="nextScam()">${t("s_next")}</button>`}
+box.innerHTML=h+"</div>"}
+function ansScam(v){const s=scamState;if(s.ans!==null)return;s.ans=v;if(v===DATA[L].scams[s.order[s.i]].s)s.score++;drawScam()}
+function nextScam(){scamState.i++;scamState.ans=null;drawScam();window.scrollTo(0,0)}
+
+/* 6. Πρόκληση της εβδομάδας */
+function isoWeek(d=new Date()){const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-day);
+const y0=new Date(Date.UTC(x.getUTCFullYear(),0,1));return{y:x.getUTCFullYear(),w:Math.ceil(((x-y0)/864e5+1)/7)}}
+V.challenge=()=>{const{y,w}=isoWeek(),key=y+"-"+w,off=S.get("choff",{})[key]||0,list=DATA[L].ch,done=S.get("chdone",[]),did=done.includes(key);
+return head("challenge")+`<div class="panel center"><p class="small">${t("ch_week")(w)}</p><p class="chal">${list[(w+off)%list.length]}</p>
+${did?`<p class="big2">${t("ch_did")}</p>`:`<button class="btn pink" onclick="chDone('${key}')">${t("ch_done")}</button><button class="btn grey" onclick="chOther('${key}')">${t("ch_other")}</button>`}
+<p class="big2">${t("ch_streak")(done.length)}</p></div><div class="panel"><p class="tip">💡 ${t("ch_why")}</p></div>`};
+AFTER.challenge=()=>{};
+function chDone(k){const d=S.get("chdone",[]);if(!d.includes(k))d.push(k);S.set("chdone",d);render()}
+function chOther(k){const o=S.get("choff",{});o[k]=(o[k]||0)+1;S.set("choff",o);render()}
+
+/* 7. Ζυγαριά αποφάσεων */
+const decDefault=()=>({a:"",b:"",rows:t("d_def").map(n=>({n,i:3,a:3,b:3}))});
+const getDec=()=>DEC||(DEC=S.get("decide",null)||decDefault());
+const setDec=d=>{DEC=d;S.set("decide",d)};
+const sel=(id,v)=>`<select id="${id}" onchange="decSave()">${[1,2,3,4,5].map(n=>`<option ${n==v?"selected":""}>${n}</option>`).join("")}</select>`;
+V.decide=()=>{const d=getDec();
+let h=head("decide")+`<div class="panel"><label for="oa">${t("d_a")}</label><input id="oa" value="${esc(d.a)}" oninput="decSave()"><label for="ob">${t("d_b")}</label><input id="ob" value="${esc(d.b)}" oninput="decSave()"></div>
+<div class="panel"><h3>${t("d_crit")}</h3><p class="small">${t("d_hint")}</p>`;
+d.rows.forEach((r,i)=>{h+=`<div class="crit"><input id="n${i}" value="${esc(r.n)}" oninput="decSave()"><div class="sels"><span>${t("d_imp")}<br>${sel("i"+i,r.i)}</span><span>${t("d_la")}<br>${sel("a"+i,r.a)}</span><span>${t("d_lb")}<br>${sel("b"+i,r.b)}</span></div></div>`});
+if(d.rows.length<7)h+=`<button class="btn sm" onclick="decAdd()">${t("d_add")}</button>`;
+h+=`<button class="btn grey sm" onclick="decReset()">${t("d_reset")}</button></div><div class="panel" id="out"></div>
+<div class="panel"><h3>${t("d_101")}</h3><ul>${t("d_101q").map(q=>`<li>${q}</li>`).join("")}</ul></div>`;return h};
+function decRead(){const d=getDec();return{a:$("oa").value,b:$("ob").value,rows:d.rows.map((r,i)=>({n:$("n"+i).value,i:+$("i"+i).value,a:+$("a"+i).value,b:+$("b"+i).value}))}}
+function decSave(){setDec(decRead());calc()}
+function decAdd(){const d=decRead();d.rows.push({n:"",i:3,a:3,b:3});setDec(d);render();const el=$("n"+(d.rows.length-1));if(el)el.focus()}
+function decReset(){setDec(decDefault());render()}
+calcs.decide=()=>{const d=decRead();let A=0,B=0,M=0;d.rows.forEach(r=>{A+=r.i*r.a;B+=r.i*r.b;M+=r.i*5});
+const na=d.a.trim()||t("d_a"),nb=d.b.trim()||t("d_b");
+$("out").innerHTML=`<h3>${t("d_res")}</h3><div class="row"><b>${esc(na)}</b> — ${A} / ${M}${bar(M?A/M*100:0,"#4f9a95")}</div><div class="row"><b>${esc(nb)}</b> — ${B} / ${M}${bar(M?B/M*100:0,"#8a72b8")}</div>
+<p class="big2">${A===B?t("d_tie"):t("d_win")(esc(A>B?na:nb))}</p><p class="small">${t("d_note")}</p>`};
+
+/* 8. Γράμμα στον μελλοντικό εαυτό */
+V.letter=()=>{const ls=S.get("letters",[]),now=Date.now(),sealed=ls.filter(x=>x.open>now),opened=ls.filter(x=>x.open<=now);
+let h=head("letter")+`<div class="panel"><label for="lt">${t("l_write")}</label><textarea id="lt" rows="7" placeholder="${t("l_ph")}"></textarea>
+<label for="lm">${t("l_when")}</label><select id="lm">${[1,3,6,12].map(n=>`<option value="${n}" ${n===6?"selected":""}>${t("l_m")(n)}</option>`).join("")}</select>
+<button class="btn orange" onclick="seal()">${t("l_seal")}</button><p class="small">${t("l_note")}</p></div>`;
+if(sealed.length)h+=`<div class="panel"><h3>${t("l_sealed")}</h3>${sealed.map(x=>`<div class="env">✉️ ${t("l_opens")(dt(x.open),Math.ceil((x.open-now)/864e5))}</div>`).join("")}</div>`;
+if(opened.length)h+=`<div class="panel"><h3>${t("l_open")}</h3>${opened.map(x=>`<div class="opened"><p class="small">${t("l_written")(dt(x.created))}</p><p class="ltxt">${esc(x.text)}</p><button class="btn grey sm" onclick="delL(${x.created})">${t("l_del")}</button></div>`).join("")}</div>`;
+return h};
+AFTER.letter=()=>{};
+function seal(){const tx=$("lt").value.trim();if(!tx){$("lt").focus();return}
+const d=new Date();d.setMonth(d.getMonth()+(+$("lm").value));const ls=S.get("letters",[]);ls.push({text:tx,created:Date.now(),open:d.getTime()});S.set("letters",ls);render()}
+function delL(c){if(!confirm(t("l_delq")))return;S.set("letters",S.get("letters",[]).filter(x=>x.created!==c));render()}
+
+/* ===================== ΕΚΔΟΣΗ 2: ΝΕΑ ΚΕΙΜΕΝΑ / V2 TEXTS ===================== */
+Object.assign(T.en,{
+fun_t:"Free time ideas",fun_d:"Fun and good times for your age, your place and your company.",
+house_t:"My first home",house_d:"What to check before you rent and sign.",
+job_t:"New job",job_d:"What to check before you start and in your first days.",
+debt_t:"The true cost of a loan",debt_d:"Instalments, interest — and how many hours of work they cost.",
+f_where:"Where do you live?",f_c:"🏙 Big city",f_t:"🏘 Small town",f_v:"🌳 Village or countryside",f_sea:"🌊 Near the sea",
+f_with:"With whom?",f_a:"🙂 Alone",f_f:"👫 Friends",f_p:"💑 As a couple",f_k:"👨‍👩‍👧 Family with children",
+f_cost:"Money",f_0:"Free",f_1:"A little",f_2:"Doesn't matter",
+f_more:"🔄 More ideas",f_near:"📍 Find near me",f_nearq:"near me",f_events:"🗓 Events near me this weekend",f_evq:"events this weekend near me",
+f_none:"No ideas match these choices — try another one.",f_tip:"The map opens with places close to you, wherever you are in the world.",
+f_stage:"Ideas are chosen for your age stage, which you set on the home page.",
+k_done:(n,m)=>`${n} of ${m} checked`,k_reset:"Clear the ticks",
+house_note:"Never pay a deposit before you have seen the home in person and hold a written contract.",
+job_note:"If something is not in writing, it practically does not exist. Ask politely — it is your right.",
+db_amt:"Amount you borrow",db_rate:"Yearly interest rate (%)",db_n:"Number of monthly instalments",
+db_fill:"Fill in the amount, the interest rate and the number of instalments.",
+db_pay:"Monthly instalment",db_int:"Interest you pay in total",db_tot:"You pay back in total",
+db_hrs:h=>`The interest alone costs ${h} hours of your work`,db_hrs2:"(based on your pay in “Hours of your life”)",
+db_tip:"Credit cards and “buy now, pay later” offers often carry high interest. Paying only the minimum can keep you in debt for years. If you can, save first and buy later.",
+bk_t:"💾 Backup copy",bk_d:"Save all your data in a small file, so you do not lose it if you change phone.",
+bk_save:"⬇ Save a copy",bk_load:"⬆ Restore from file",bk_ok:"✓ Your data is back!",bk_bad:"This file is not a life-4all copy.",
+in_t:"📲 Put it on your home screen",in_d:"It then opens like an app, even without internet.",in_btn:"Install",
+in_ios:"On iPhone: tap Share ⬆ and then “Add to Home Screen”.",
+in_and:"On Android: open the browser menu ⋮ and choose “Install app” or “Add to Home screen”."
+});
+Object.assign(T.el,{
+fun_t:"Ιδέες για ελεύθερο χρόνο",fun_d:"Ψυχαγωγία και όμορφες στιγμές ανάλογα με την ηλικία, τον τόπο και την παρέα σου.",
+house_t:"Το πρώτο μου σπίτι",house_d:"Τι ελέγχεις πριν νοικιάσεις και υπογράψεις.",
+job_t:"Νέα δουλειά",job_d:"Τι ελέγχεις πριν ξεκινήσεις και τις πρώτες μέρες.",
+debt_t:"Το αληθινό κόστος ενός δανείου",debt_d:"Δόσεις, τόκοι — και πόσες ώρες δουλειάς κοστίζουν.",
+f_where:"Πού ζεις;",f_c:"🏙 Μεγάλη πόλη",f_t:"🏘 Μικρή πόλη",f_v:"🌳 Χωριό ή ύπαιθρος",f_sea:"🌊 Κοντά στη θάλασσα",
+f_with:"Με ποιον;",f_a:"🙂 Μόνος μου",f_f:"👫 Με φίλους",f_p:"💑 Ως ζευγάρι",f_k:"👨‍👩‍👧 Οικογένεια με παιδιά",
+f_cost:"Χρήματα",f_0:"Δωρεάν",f_1:"Λίγα",f_2:"Δεν πειράζει",
+f_more:"🔄 Κι άλλες ιδέες",f_near:"📍 Βρες κοντά μου",f_nearq:"κοντά μου",f_events:"🗓 Εκδηλώσεις κοντά μου αυτό το Σαββατοκύριακο",f_evq:"εκδηλώσεις αυτό το Σαββατοκύριακο κοντά μου",
+f_none:"Καμία ιδέα δεν ταιριάζει με αυτές τις επιλογές — δοκίμασε κάποια άλλη.",f_tip:"Ο χάρτης ανοίγει με μέρη κοντά σου, όπου κι αν βρίσκεσαι στον κόσμο.",
+f_stage:"Οι ιδέες διαλέγονται για τη φάση της ζωής σου, που ορίζεις στην αρχική σελίδα.",
+k_done:(n,m)=>`${n} από ${m} έτοιμα`,k_reset:"Καθάρισε τα σημάδια",
+house_note:"Ποτέ μην πληρώνεις προκαταβολή πριν δεις το σπίτι από κοντά και έχεις γραπτό συμβόλαιο.",
+job_note:"Ό,τι δεν είναι γραμμένο, στην πράξη δεν υπάρχει. Ρώτα ευγενικά — είναι δικαίωμά σου.",
+db_amt:"Ποσό που δανείζεσαι",db_rate:"Ετήσιο επιτόκιο (%)",db_n:"Αριθμός μηνιαίων δόσεων",
+db_fill:"Συμπλήρωσε το ποσό, το επιτόκιο και τον αριθμό των δόσεων.",
+db_pay:"Μηνιαία δόση",db_int:"Τόκοι που πληρώνεις συνολικά",db_tot:"Επιστρέφεις συνολικά",
+db_hrs:h=>`Μόνο οι τόκοι κοστίζουν ${h} ώρες της δουλειάς σου`,db_hrs2:"(με βάση τον μισθό σου στις «Ώρες της ζωής σου»)",
+db_tip:"Οι πιστωτικές κάρτες και οι αγορές «τώρα, πληρώνεις αργότερα» έχουν συχνά υψηλό τόκο. Αν πληρώνεις μόνο το ελάχιστο, μπορεί να μείνεις χρεωμένος για χρόνια. Αν γίνεται, μάζεψε πρώτα και αγόρασε μετά.",
+bk_t:"💾 Αντίγραφο ασφαλείας",bk_d:"Φύλαξε όλα σου τα δεδομένα σε ένα μικρό αρχείο, για να μην τα χάσεις αν αλλάξεις κινητό.",
+bk_save:"⬇ Φύλαξε αντίγραφο",bk_load:"⬆ Επαναφορά από αρχείο",bk_ok:"✓ Τα δεδομένα σου επέστρεψαν!",bk_bad:"Αυτό το αρχείο δεν είναι αντίγραφο του life-4all.",
+in_t:"📲 Βάλ' το στην αρχική οθόνη",in_d:"Θα ανοίγει σαν εφαρμογή, ακόμα και χωρίς ίντερνετ.",in_btn:"Εγκατάσταση",
+in_ios:"Στο iPhone: πάτα Κοινοποίηση ⬆ και μετά «Προσθήκη στην οθόνη Αφετηρίας».",
+in_and:"Στο Android: άνοιξε το μενού ⋮ του προγράμματος περιήγησης και διάλεξε «Εγκατάσταση εφαρμογής» ή «Προσθήκη στην αρχική οθόνη»."
+});
+
+/* Ιδέες ψυχαγωγίας: [αγγλικά, ελληνικά, αναζήτηση EN, αναζήτηση ΕΛ, τόποι c/t/v, χρειάζεται θάλασσα, παρέα a/f/p/k, κόστος 0-2, ηλικίες a/b/c] */
+const FUN=[
+["Sunset walk by the sea","Βόλτα στο ηλιοβασίλεμα δίπλα στη θάλασσα","beach","παραλία","ctv",1,"afpk",0,"abc"],
+["Early morning swim — the sea is calm and empty","Πρωινό κολύμπι — η θάλασσα είναι ήρεμη κι άδεια","beach","παραλία","ctv",1,"afp",0,"abc"],
+["Snorkelling: discover the world under the water","Κολύμπι με μάσκα: ανακάλυψε τον κόσμο κάτω από το νερό","snorkeling","κατάδυση με μάσκα","ctv",1,"afp",1,"abc"],
+["Fishing from the shore at dawn","Ψάρεμα από την ακτή με το χάραμα","fishing spot","ψάρεμα","tv",1,"af",0,"abc"],
+["Hike a nature trail","Πεζοπορία σε μονοπάτι της φύσης","hiking trail","μονοπάτι πεζοπορίας","ctv",0,"afpk",0,"abc"],
+["Picnic in a park, with simple food from home","Πικνίκ σε πάρκο, με απλό φαγητό από το σπίτι","park","πάρκο","ctv",0,"fpk",0,"abc"],
+["Watch the sunrise from a hill","Δες την ανατολή του ήλιου από έναν λόφο","viewpoint","θέα","ctv",0,"afp",0,"abc"],
+["Stargazing far from the city lights","Κοίτα τα αστέρια μακριά από τα φώτα της πόλης","stargazing","παρατήρηση αστεριών","tv",0,"afpk",0,"abc"],
+["Bike ride on a quiet road or path","Βόλτα με ποδήλατο σε ήσυχο δρόμο ή μονοπάτι","bike rental","ενοικίαση ποδηλάτων","ctv",0,"afpk",1,"abc"],
+["A local festival or village fair","Ένα τοπικό πανηγύρι ή γιορτή","festival","πανηγύρι","tv",0,"afpk",0,"abc"],
+["A morning at the farmers' market — taste and talk","Ένα πρωινό στη λαϊκή αγορά — δοκίμασε και κουβέντιασε","farmers market","λαϊκή αγορά","ctv",0,"afpk",0,"abc"],
+["Help one morning at an animal shelter","Βοήθησε ένα πρωινό σε καταφύγιο ζώων","animal shelter","καταφύγιο ζώων","ctv",0,"afpk",0,"abc"],
+["Visit a museum on a free-entry day","Επισκέψου ένα μουσείο σε μέρα δωρεάν εισόδου","museum","μουσείο","ct",0,"afpk",0,"abc"],
+["Library event or book club","Εκδήλωση βιβλιοθήκης ή λέσχη ανάγνωσης","library","βιβλιοθήκη","ctv",0,"af",0,"abc"],
+["A free workshop at the community centre","Ένα δωρεάν εργαστήρι στο πνευματικό κέντρο","community center","πνευματικό κέντρο","ctv",0,"af",0,"abc"],
+["Board games evening at a café","Βραδιά επιτραπέζιων παιχνιδιών σε καφέ","board game cafe","καφέ με επιτραπέζια","ct",0,"fp",1,"abc"],
+["Open-air cinema under the stars","Υπαίθριος κινηματογράφος κάτω από τα αστέρια","outdoor cinema","θερινός κινηματογράφος","ct",0,"fp",1,"abc"],
+["Live music in a small venue","Ζωντανή μουσική σε μικρό χώρο","live music","ζωντανή μουσική","ct",0,"afp",1,"abc"],
+["Theatre — ask for student or young-person tickets","Θέατρο — ρώτα για φοιτητικά ή νεανικά εισιτήρια","theatre","θέατρο","ct",0,"afp",1,"abc"],
+["A dance class: salsa, swing or traditional dances","Μάθημα χορού: σάλσα, σουίνγκ ή παραδοσιακοί χοροί","dance class","μαθήματα χορού","ct",0,"afp",1,"abc"],
+["Indoor climbing — strength and courage","Αναρρίχηση σε κλειστό χώρο — δύναμη και θάρρος","climbing gym","αναρρίχηση","c",0,"afp",1,"abc"],
+["Escape room with your friends","Δωμάτιο απόδρασης με την παρέα σου","escape room","δωμάτιο απόδρασης","c",0,"fp",2,"ab"],
+["Comedy night","Βραδιά κωμωδίας","comedy show","παράσταση κωμωδίας","c",0,"fp",1,"bc"],
+["Pottery or painting workshop","Εργαστήρι κεραμικής ή ζωγραφικής","pottery workshop","εργαστήρι κεραμικής","ct",0,"afp",2,"bc"],
+["Visit a winery and its vineyards","Επίσκεψη σε οινοποιείο και στα αμπέλια του","winery","οινοποιείο","tv",0,"fp",2,"bc"],
+["Team game in the park: football, volleyball, frisbee","Ομαδικό παιχνίδι στο πάρκο: ποδόσφαιρο, βόλεϊ, φρίσμπι","sports field","γήπεδο","ctv",0,"fk",0,"abc"],
+["Playground and ice cream with the children","Παιδική χαρά και παγωτό με τα παιδιά","playground","παιδική χαρά","ctv",0,"k",0,"bc"],
+["Visit a farm — animals, fresh air, muddy shoes","Επίσκεψη σε φάρμα — ζώα, καθαρός αέρας, λασπωμένα παπούτσια","farm","φάρμα","ctv",0,"kp",1,"bc"],
+["Photo walk: find 10 beautiful details in your neighbourhood","Φωτογραφική βόλτα: βρες 10 όμορφες λεπτομέρειες στη γειτονιά σου","","","ctv",0,"af",0,"abc"],
+["Cook a dish from another country with friends","Μαγειρέψτε με φίλους ένα φαγητό από άλλη χώρα","","","ctv",0,"fpk",1,"abc"],
+["Games night at home — cards, quizzes, charades","Βραδιά παιχνιδιών στο σπίτι — χαρτιά, κουίζ, παντομίμα","","","ctv",0,"fk",0,"abc"],
+["Evening for two: cook together and dance in the living room","Βραδιά για δύο: μαγειρέψτε μαζί και χορέψτε στο σαλόνι","","","ctv",0,"p",0,"bc"],
+["Learn a song on guitar or ukulele from free lessons","Μάθε ένα τραγούδι σε κιθάρα ή γιουκαλίλι με δωρεάν μαθήματα","","","ctv",0,"a",0,"abc"],
+["Plant something: herbs on the balcony or a small garden","Φύτεψε κάτι: μυρωδικά στο μπαλκόνι ή ένα μικρό περιβόλι","garden center","φυτώριο","ctv",0,"apk",1,"abc"]];
+
+/* Λίστες ελέγχου / Checklists */
+const CHECK={
+house:{en:["Visit the home in person — never rent without seeing it.","Ask for the owner's ID and proof that the home is theirs.","Look for damp and mould: corners, ceilings, behind furniture.","Open the taps, flush the toilet, test the hot water.","Test the sockets, lights, windows and locks.","Ask what the bills usually cost (electricity, water, heating, shared costs).","Read the whole contract: rent, duration, deposit, who repairs what.","Take dated photos of every room on the day you move in.","Pay through the bank and keep every receipt.","Visit the area at night too — noise, lighting, safety.","Rent should not be much more than a third of your income."],
+el:["Δες το σπίτι από κοντά — ποτέ μη νοικιάζεις χωρίς να το δεις.","Ζήτα την ταυτότητα του ιδιοκτήτη και απόδειξη ότι το σπίτι είναι δικό του.","Ψάξε για υγρασία και μούχλα: γωνίες, ταβάνια, πίσω από έπιπλα.","Άνοιξε τις βρύσες, τράβηξε το καζανάκι, δοκίμασε το ζεστό νερό.","Δοκίμασε πρίζες, φώτα, παράθυρα και κλειδαριές.","Ρώτα πόσο κοστίζουν συνήθως οι λογαριασμοί (ρεύμα, νερό, θέρμανση, κοινόχρηστα).","Διάβασε όλο το συμβόλαιο: ενοίκιο, διάρκεια, εγγύηση, ποιος επισκευάζει τι.","Βγάλε φωτογραφίες με ημερομηνία από κάθε δωμάτιο τη μέρα που μπαίνεις.","Πλήρωνε μέσω τράπεζας και κράτα κάθε απόδειξη.","Πήγαινε στη γειτονιά και βράδυ — θόρυβος, φωτισμός, ασφάλεια.","Το ενοίκιο καλό είναι να μην ξεπερνά πολύ το ένα τρίτο του εισοδήματός σου."]},
+job:{en:["Get a written contract before your first day.","Check the gross and net salary, and the pay day.","Check the working hours, overtime and how overtime is paid.","Ask about paid holidays and sick leave.","Make sure you are registered for social insurance from day one.","Ask about the trial period and the notice period.","Never pay money to get a job.","Keep copies of your contract and your payslips.","In the first week, learn names and ask questions — it shows interest.","Write down every day what you learned.","After a month, ask your manager: “How am I doing?”"],
+el:["Πάρε γραπτό συμβόλαιο πριν την πρώτη μέρα.","Έλεγξε τον μικτό και τον καθαρό μισθό, και ποια μέρα πληρώνεσαι.","Έλεγξε το ωράριο, τις υπερωρίες και πώς πληρώνονται.","Ρώτα για την άδεια μετ' αποδοχών και την άδεια ασθενείας.","Βεβαιώσου ότι είσαι ασφαλισμένος από την πρώτη μέρα.","Ρώτα για τη δοκιμαστική περίοδο και την προειδοποίηση πριν από απόλυση.","Ποτέ μην πληρώνεις χρήματα για να πάρεις δουλειά.","Κράτα αντίγραφα του συμβολαίου και των εκκαθαριστικών σου.","Την πρώτη εβδομάδα, μάθε ονόματα και κάνε ερωτήσεις — δείχνει ενδιαφέρον.","Γράφε κάθε μέρα τι έμαθες.","Μετά από έναν μήνα, ρώτα τον προϊστάμενό σου: «Πώς τα πάω;»"]}};
+
+/* 9. Ιδέες για ελεύθερο χρόνο */
+let funSeed=0;
+const funGet=()=>S.get("fun",{pl:"c",sea:false,w:"f",c:"1"});
+const chip=(grp,val,lab,on)=>`<button class="chip ${on?"on":""}" onclick="funSet('${grp}','${val}')">${lab}</button>`;
+V.fun=()=>{const f=funGet();
+return head("fun")+`<div class="panel"><label>${t("f_where")}</label><div class="chips">${["c","t","v"].map(k=>chip("pl",k,t("f_"+k),f.pl===k)).join("")}${chip("sea","x",t("f_sea"),f.sea)}</div>
+<label>${t("f_with")}</label><div class="chips">${["a","f","p","k"].map(k=>chip("w",k,t("f_"+k),f.w===k)).join("")}</div>
+<label>${t("f_cost")}</label><div class="chips">${["0","1","2"].map(k=>chip("c",k,t("f_"+k),f.c===k)).join("")}</div>
+<p class="small">${t("f_stage")}</p></div><div class="panel" id="out"></div>`};
+function funSet(g,v){const f=funGet();if(g==="sea")f.sea=!f.sea;else f[g]=v;S.set("fun",f);render()}
+const mapUrl=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+calcs.fun=()=>{const f=funGet(),st=S.get("stage","b"),el=L==="el";
+let list=FUN.filter(x=>x[4].includes(f.pl)&&(!x[5]||f.sea)&&x[6].includes(f.w)&&x[7]<=+f.c&&x[8].includes(st));
+if(f.sea)list.sort((a,b)=>b[5]-a[5]);
+const sea=list.filter(x=>x[5]),rest=shuffle(list.filter(x=>!x[5]));
+const pick=[...shuffle(sea).slice(0,2),...rest].slice(0,6);
+let o=pick.length?pick.map(x=>{const q=el?x[3]:x[2];return `<div class="idea"><p>${el?x[1]:x[0]}</p>${q?`<a class="btn gold sm" href="${mapUrl(q+" "+t("f_nearq"))}" target="_blank" rel="noopener">${t("f_near")}</a>`:""}</div>`}).join(""):`<p>${t("f_none")}</p>`;
+o+=`<button class="btn gold" onclick="calc();window.scrollTo(0,$('out').offsetTop-10)">${t("f_more")}</button><a class="btn sky" href="https://www.google.com/search?q=${encodeURIComponent(t("f_evq"))}" target="_blank" rel="noopener">${t("f_events")}</a><p class="tip">💡 ${t("f_tip")}</p>`;
+$("out").innerHTML=o};
+
+/* 10-11. Λίστες ελέγχου: σπίτι και δουλειά */
+const checkView=id=>{const items=CHECK[id][L],done=S.get("chk_"+id,[]);const n=done.filter(i=>i<items.length).length;
+return head(id)+`<div class="panel"><p class="big2">${t("k_done")(n,items.length)}</p>${bar(n/items.length*100,"#4f9a72")}
+${items.map((x,i)=>`<label class="chk ${done.includes(i)?"done":""}"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="chkToggle('${id}',${i})"><span>${x}</span></label>`).join("")}
+<button class="btn grey sm" onclick="S.set('chk_${id}',[]);render()">${t("k_reset")}</button><p class="tip">⚠️ ${t(id+"_note")}</p></div>`};
+V.house=()=>checkView("house");V.job=()=>checkView("job");
+function chkToggle(id,i){let d=S.get("chk_"+id,[]);d=d.includes(i)?d.filter(x=>x!==i):[...d,i];S.set("chk_"+id,d);const y=window.scrollY;render();window.scrollTo(0,y)}
+AFTER.job=()=>{};AFTER.house=()=>{};
+
+/* 12. Κόστος δανείου */
+V.debt=()=>{const d=S.get("debt",{amt:"",rate:"",n:"12"});
+return head("debt")+`<div class="panel">${field("amt",t("db_amt"),d.amt)}${field("rate",t("db_rate"),d.rate)}${field("dn",t("db_n"),d.n)}${curSel()}</div><div class="panel" id="out"></div>`};
+calcs.debt=()=>{const v={amt:$("amt").value,rate:$("rate").value,n:$("dn").value};S.set("debt",v);
+const P=num(v.amt),R=num(v.rate),N=Math.round(num(v.n));
+if(!P||!N){$("out").innerHTML=`<p class="small">${t("db_fill")}</p>`;return}
+const r=R/100/12,pay=r?P*r/(1-Math.pow(1+r,-N)):P/N,tot=pay*N,int=tot-P;
+let o=`<p>${t("db_pay")}</p><p class="big">${money(pay)}</p><p>${t("db_int")}</p><p class="big" style="color:#b55f5d">${money(int)}</p><p>${t("db_tot")}: <b>${money(tot)}</b></p>`;
+const hd=S.get("hours",null);if(hd&&num(hd.pay)&&num(hd.hrs)&&int>0){const rate=num(hd.pay)/(num(hd.hrs)*52/12);o+=`<p class="big2">⏳ ${t("db_hrs")(fmt(Math.round(int/rate)))}</p><p class="small">${t("db_hrs2")}</p>`}
+o+=`<p class="tip">💡 ${t("db_tip")}</p>`;$("out").innerHTML=o};
+
+/* Αντίγραφο ασφαλείας / Backup */
+function backupSave(){const data={app:"life-4all",v:2,date:new Date().toISOString(),items:{}};
+try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("rfl_"))data.items[k]=localStorage.getItem(k)}}catch(e){}
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));
+const d=new Date();a.download=`life-4all-${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}.json`;document.body.appendChild(a);a.click();a.remove()}
+function backupLoad(inp){const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();
+rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.app!=="life-4all"||!d.items)throw 0;Object.entries(d.items).forEach(([k,v])=>{if(k.startsWith("rfl_"))localStorage.setItem(k,v)});
+DEC=null;L=S.get("lang",L);render();$("bkmsg").textContent=t("bk_ok")}catch(e){$("bkmsg").textContent=t("bk_bad")}};rd.readAsText(f)}
+
+/* Εγκατάσταση / Install */
+let installEvt=null;
+const standalone=()=>window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;if(view==="home")render()});
+function installPanel(){if(standalone())return"";const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+return `<div class="panel soft"><h3>${t("in_t")}</h3><p class="small">${t("in_d")}</p>${installEvt?`<button class="btn" onclick="doInstall()">${t("in_btn")}</button>`:`<p>${ios?t("in_ios"):t("in_and")}</p>`}</div>`}
+async function doInstall(){if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;render()}
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+/* ===================== ΠΛΟΗΓΗΣΗ / NAVIGATION ===================== */
+function calc(){if(calcs[view])calcs[view]()}
+function render(){clearInterval(timerId);stopRec();
+document.documentElement.lang=L;document.title=t("title");$("ttl").textContent=t("title");$("wm").textContent=t("write");
+document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+$("main").innerHTML=V[view]();(AFTER[view]||calc)()}
+function go(v){if(!V[v])v="home";if(v===view){render();return}view=v;try{history.pushState({v},"","#"+v)}catch(e){}render();window.scrollTo(0,0)}
+function setLang(l){L=l;S.set("lang",l);render()}
+function setStage(k){S.set("stage",k);render()}
+function writeMe(e){e.preventDefault();const u="cyp11111",dm="gmail.com";
+location.href="mailto:"+u+"@"+dm+"?subject="+encodeURIComponent(t("title"))+"&body="+encodeURIComponent(t("greet")+"\n\n")}
+window.addEventListener("popstate",e=>{view=(e.state&&V[e.state.v])?e.state.v:"home";render();window.scrollTo(0,0)});
+(function(){const h=location.hash.slice(1);if(V[h]&&h!=="home"){try{history.replaceState({v:"home"},"","#home");history.pushState({v:h},"","#"+h)}catch(e){}view=h}else{try{history.replaceState({v:"home"},"","#home")}catch(e){}}render()})();
+</script>
+</body>
+</html>
