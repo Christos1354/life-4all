@@ -4,31 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ready for Life</title>
-<meta name="theme-color" content="#5d7fa8">
+<meta name="theme-color" content="#2b6cb0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Life 4all">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" href="icon-192.png">
-<!-- Ready for Life · Έτοιμος για τη Ζωή · έκδοση 2 · 3-12-2026 · © Christos S Magides, all rights reserved -->
+<!-- Ready for Life · Έτοιμος για τη Ζωή · έκδοση 3 · 23-12-2026 · © Χρίστος, all rights reserved -->
 <style>
-:root{--bg:#f7f5f0;--ink:#2d3a4a;--muted:#66717f;--main:#5d7fa8}
+:root{--bg:#e8f4ff;--ink:#14233a;--muted:#46566b;--main:#2b6cb0}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:20px;line-height:1.55;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(135deg,#5d7fa8,#86ab9f);color:#fff;padding:14px 16px 16px;padding-top:max(14px,env(safe-area-inset-top))}
+header{background:linear-gradient(120deg,#2f6fb5,#2f80a8);border-bottom:5px solid #ffd970;color:#fff;padding:14px 16px 16px;padding-top:max(14px,env(safe-area-inset-top))}
 .top{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:12px;cursor:pointer}
 .brand img{width:50px;height:50px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 h1{font-size:25px;margin:0;line-height:1.2}
 .lang{display:flex;gap:6px}
 .lang button{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.75);border-radius:10px;font-size:18px;font-weight:800;padding:6px 12px;cursor:pointer}
-.lang button.on{background:#fff;color:#5d7fa8}
+.lang button.on{background:#fff;color:#2b6cb0}
 main{max-width:720px;margin:0 auto;padding:16px}
 h2{font-size:24px;margin:4px 0 10px}
 h3{font-size:22px;margin:4px 0 10px}
 .panel{background:#fff;border-radius:20px;padding:18px;box-shadow:0 3px 14px rgba(70,80,100,.07);margin-bottom:14px}
-.panel.soft{background:#eef2f6}
+.panel.soft{background:#fff}
 .lead{font-size:22px;font-weight:600;margin:0 0 8px}
 .small{font-size:17px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
@@ -38,49 +38,62 @@ h3{font-size:22px;margin:4px 0 10px}
 .tool b{display:block;font-size:22px;margin:8px 0 2px}
 .badge{position:absolute;top:12px;right:12px;color:#fff;font-style:normal;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px}
 .stages{display:grid;gap:10px}
-.stg{font-family:inherit;font-size:20px;padding:14px;border-radius:14px;border:3px solid #dde3ea;background:#fff;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
-.stg.on{border-color:#5d7fa8;background:#e9f0f7}
-.back{background:none;border:none;font-family:inherit;font-size:21px;color:#5d7fa8;font-weight:800;padding:6px 0;cursor:pointer}
+.stg{font-family:inherit;font-size:20px;padding:14px;border-radius:14px;border:3px solid #a9cdf2;background:#fff;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
+.stg.on{border-color:#2b6cb0;background:#e9f0f7}
+.back{background:none;border:none;font-family:inherit;font-size:21px;color:#2b6cb0;font-weight:800;padding:6px 0;cursor:pointer}
 label{display:block;font-weight:700;margin:14px 0 6px}
-input,select,textarea{width:100%;font-size:20px;padding:12px;border:2px solid #dde3ea;border-radius:12px;font-family:inherit;background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#5d7fa8}
-.btn{display:inline-block;border:none;border-radius:14px;padding:14px 20px;font-family:inherit;font-size:20px;font-weight:800;color:#fff;background:#5d7fa8;cursor:pointer;margin:8px 8px 4px 0;text-decoration:none}
-.btn.red{background:#c4625f}.btn.green{background:#4f9a72}.btn.pink{background:#b06283}.btn.grey{background:#7b8794}.btn.orange{background:#c27d4c}.btn.sky{background:#4f82b3}.btn.violet{background:#7d65ab}.btn.gold{background:#b8902a}
+input,select,textarea{width:100%;font-size:20px;padding:12px;border:2px solid #a9cdf2;border-radius:12px;font-family:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2b6cb0}
+.btn{display:inline-block;border:none;border-radius:14px;padding:14px 20px;font-family:inherit;font-size:20px;font-weight:800;color:#fff;background:#2b6cb0;cursor:pointer;margin:8px 8px 4px 0;text-decoration:none}
+.btn.red{background:#c2474f}.btn.green{background:#2f7d55}.btn.pink{background:#ad3f83}.btn.grey{background:#4d5f78}.btn.orange{background:#b8561f}.btn.sky{background:#2b6cb0}.btn.violet{background:#7650b8}.btn.gold{background:#a86400}
 .btn.sm{font-size:17px;padding:10px 14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .btn{margin:8px 0 0;width:100%}
 .big{font-size:32px;font-weight:800;margin:2px 0 10px}
 .big2{font-size:23px;font-weight:800;margin:10px 0}
-.bar{height:22px;border-radius:11px;background:#e9edf2;overflow:hidden;margin:6px 0}
+.bar{height:22px;border-radius:11px;background:#d5e4f5;overflow:hidden;margin:6px 0}
 .bar i{display:block;height:100%;border-radius:11px;transition:width .4s}
 .row{margin:12px 0}
-.tip{background:#fbf6e9;border-radius:12px;padding:12px;margin:12px 0 0}
-.q{font-size:24px;font-weight:700;color:#6a55a0;margin:0 0 6px}
-.timer{font-size:56px;font-weight:800;text-align:center;margin:0;color:#4f82b3}
-.timer.end{color:#c4625f;font-size:40px}
-.dot{color:#c4625f;font-weight:800;animation:bl 1s infinite}
+.tip{background:#fff0b8;border-radius:12px;padding:12px;margin:12px 0 0}
+.q{font-size:24px;font-weight:700;color:#6a29d0;margin:0 0 6px}
+.timer{font-size:56px;font-weight:800;text-align:center;margin:0;color:#2b6cb0}
+.timer.end{color:#d62839;font-size:40px}
+.dot{color:#d62839;font-weight:800;animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.3}}
 .star li{margin:6px 0}
-.msg{background:#f2f4f7;border-left:6px solid #9aa6b5;padding:14px;border-radius:12px;margin:10px 0}
-.verdict{font-weight:800;font-size:25px;margin:12px 0 4px}.verdict.ok{color:#3f8462}.verdict.no{color:#b55f5d}
+.msg{background:#e3f1ff;border-left:6px solid #0a84ff;padding:14px;border-radius:12px;margin:10px 0}
+.verdict{font-weight:800;font-size:25px;margin:12px 0 4px}.verdict.ok{color:#0a8043}.verdict.no{color:#d62839}
 .center{text-align:center}
-.chal{font-size:26px;font-weight:700;color:#b06283;margin:10px 0 16px}
-.crit{border:2px solid #e9edf2;border-radius:14px;padding:10px;margin:10px 0}
+.chal{font-size:26px;font-weight:700;color:#c2188f;margin:10px 0 16px}
+.crit{border:2px solid #d5e4f5;border-radius:14px;padding:10px;margin:10px 0}
 .sels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;font-size:16px;font-weight:700;text-align:center}
 .sels select{padding:8px;text-align:center}
-.env{background:#fbf3ea;border:2px dashed #c27d4c;border-radius:12px;padding:12px;margin:8px 0}
+.env{background:#ffe9d6;border:2px dashed #d14600;border-radius:12px;padding:12px;margin:8px 0}
 .opened{border-top:2px solid #f1f1f1;padding-top:10px;margin-top:10px}
-.ltxt{white-space:pre-wrap;background:#fbf6e9;border-radius:12px;padding:12px}
+.ltxt{white-space:pre-wrap;background:#fff0b8;border-radius:12px;padding:12px}
 .cur{max-width:140px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-family:inherit;font-size:18px;font-weight:700;padding:10px 14px;border-radius:999px;border:2px solid #dde3ea;background:#fff;color:var(--ink);cursor:pointer}
-.chip.on{background:#fff3d1;border-color:#b8902a;color:#6f5512}
-.idea{border-radius:16px;background:#fffaf0;border:2px solid #f1e2b8;padding:14px;margin:10px 0}
+.chip{font-family:inherit;font-size:18px;font-weight:700;padding:10px 14px;border-radius:999px;border:2px solid #a9cdf2;background:#fff;color:var(--ink);cursor:pointer}
+.chip.on{background:#ffe08a;border-color:#a86400;color:#14233a}
+.idea{border-radius:16px;background:#fff6d6;border:2px solid #ffc61a;padding:14px;margin:10px 0}
 .idea p{margin:0 0 6px;font-weight:600}
-.chk{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;border:2px solid #e9edf2;margin:8px 0;cursor:pointer;font-weight:500}
-.chk input{width:28px;height:28px;flex:0 0 28px;margin-top:2px;accent-color:#4f9a72}
-.chk.done{background:#eef6f0;border-color:#b9d9c5;color:#557064}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;border:2px solid #d5e4f5;margin:8px 0;cursor:pointer;font-weight:500}
+.chk input{width:28px;height:28px;flex:0 0 28px;margin-top:2px;accent-color:#0a8043}
+.chk.done{background:#d3f8e0;border-color:#0fa958;color:#0b5c33}
 footer{text-align:center;font-size:15px;color:var(--muted);padding:20px 10px 40px}
-footer a{color:#5d7fa8;font-weight:700;text-decoration:none}
+footer a{color:#2b6cb0;font-weight:700;text-decoration:none}
+/* ζωντανά χρώματα · 23-12-2026 */
+.hero{background:linear-gradient(120deg,#ffe9a3,#ffd6a0)}.hero .small{color:#14233a;font-weight:600;margin-bottom:0}.hero .lead{font-size:24px;font-weight:800}
+.tool{font-weight:500;box-shadow:0 3px 10px rgba(20,35,58,.10);transition:transform .15s}
+.tool:active,.stg:active,.btn:active{transform:scale(.97)}
+.tool .ic,.hd .ic{background:#fff}
+.badge{background:#fff;color:#14233a}
+.stg.sa{background:#c2e4d0;border-color:#7cc09a}.stg.sb{background:#f8d3bd;border-color:#e8a27c}.stg.sc{background:#ddcdf7;border-color:#b694ec}
+.stg.on{background:#ffe08a;border-color:#14233a}.stg.on::before{content:"✓ "}
+.hd{display:flex;align-items:center;gap:14px;border:2px solid;color:var(--ink);border-radius:20px;padding:16px;margin:6px 0 14px}
+.hd .ic{flex:0 0 58px;height:58px;border-radius:16px;font-size:34px;display:flex;align-items:center;justify-content:center}
+.hd h2{margin:0;line-height:1.25}.hd p{margin:4px 0 0;font-size:17px;line-height:1.4}
+button:focus-visible,a:focus-visible{outline:4px solid #14233a;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- λουκέτο · 23-12-2026 --><script async src="https://cdn.jsdelivr.net/gh/Christos1354/ypografi@main/louketo.js?v=2" data-app="Έτοιμος για τη Ζωή"></script>
 </head>
@@ -88,7 +101,7 @@ footer a{color:#5d7fa8;font-weight:700;text-decoration:none}
 <header><div class="top"><div class="brand" onclick="go('home')"><img src="icon-192.png" alt=""><h1 id="ttl">Ready for Life</h1></div>
 <div class="lang"><button data-l="en" onclick="setLang('en')">EN</button><button data-l="el" onclick="setLang('el')">ΕΛ</button></div></div></header>
 <main id="main"></main>
-<footer>© Christos S Magides · <a href="#" id="wm" onclick="writeMe(event)"></a><br><span>v2 · 3-12-2026</span></footer>
+<footer>© Χρίστος · <a href="#" id="wm" onclick="writeMe(event)"></a><br><span>v3 · 23-12-2026</span></footer>
 
 <script>
 /* ===================== ΚΕΙΜΕΝΑ / TEXTS ===================== */
@@ -242,18 +255,18 @@ ch:["Τηλεφώνησε σε έναν φίλο αντί να του γράψε
 }};
 
 const TOOLS=[
-{id:"fun",ic:"🎈",bg:"#fff6dc",ac:"#b8902a"},
-{id:"hours",ic:"⏳",bg:"#fdf0e3",ac:"#c9824b"},
-{id:"budget",ic:"📊",bg:"#e8f3ec",ac:"#4f8e6a"},
-{id:"cushion",ic:"🛟",bg:"#e6f0f8",ac:"#4f82b3"},
-{id:"debt",ic:"💳",bg:"#f3ece6",ac:"#94704f"},
-{id:"interview",ic:"🎤",bg:"#efeaf7",ac:"#7d65ab"},
-{id:"job",ic:"📝",bg:"#e9ecf6",ac:"#5d72a8"},
-{id:"house",ic:"🏠",bg:"#eaf0e4",ac:"#6d8a4c"},
-{id:"scam",ic:"🕵️",bg:"#fbe9e9",ac:"#b55f5d"},
-{id:"challenge",ic:"🤝",bg:"#f9e8ef",ac:"#b06283"},
-{id:"decide",ic:"⚖️",bg:"#e5f2f1",ac:"#44908b"},
-{id:"letter",ic:"✉️",bg:"#fbeee2",ac:"#b97a47"}];
+{id:"fun",ic:"🎈",bg:"#f5c6d7",bd:"#ea82a8",ac:"#9d1d55"},
+{id:"hours",ic:"⏳",bg:"#deccf7",bd:"#b690ee",ac:"#5b30ae"},
+{id:"budget",ic:"📊",bg:"#c2dfd0",bd:"#78b998",ac:"#0d6440"},
+{id:"cushion",ic:"🛟",bg:"#bfd9f5",bd:"#73abe8",ac:"#0653a7"},
+{id:"debt",ic:"💳",bg:"#f4d1bf",bd:"#e69973",ac:"#983c11"},
+{id:"interview",ic:"🎤",bg:"#bfdfe3",bd:"#73b9c1",ac:"#066476"},
+{id:"job",ic:"📝",bg:"#d6cff5",bd:"#a595e8",ac:"#4637a7"},
+{id:"house",ic:"🏠",bg:"#cedfc3",bd:"#93b97c",ac:"#2f641d"},
+{id:"scam",ic:"🕵️",bg:"#f5c9ce",bd:"#e88992",ac:"#9c2639"},
+{id:"challenge",ic:"🤝",bg:"#edc7e7",bd:"#d884cb",ac:"#872081"},
+{id:"decide",ic:"⚖️",bg:"#bfdeda",bd:"#73b6ae",ac:"#06605d"},
+{id:"letter",ic:"✉️",bg:"#ecd6bf",bd:"#d5a473",ac:"#834911"}];
 const REC={a:["fun","scam","interview","job","hours"],b:["fun","budget","house","debt","cushion"],c:["fun","decide","cushion","debt","letter"]};
 const CURS=["€","$","£","₹","₦","R$","¥","₱","₺","zł","kr","CHF","AED","₩","₽","₴","KSh","ZAR"];
 
@@ -275,17 +288,17 @@ const dt=ms=>new Date(ms).toLocaleDateString(L==="el"?"el-GR":"en-GB",{day:"nume
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const field=(id,lab,val)=>`<label for="${id}">${lab}</label><input id="${id}" type="number" inputmode="decimal" min="0" value="${esc(val)}" oninput="calc()">`;
 const curSel=()=>`<label for="cur">${t("cur")}</label><select id="cur" class="cur" onchange="S.set('cur',this.value);calc()">${CURS.map(c=>`<option ${c===cur()?"selected":""}>${c}</option>`).join("")}</select>`;
-const head=id=>{const o=TOOLS.find(x=>x.id===id);return `<button class="back" onclick="history.length>1?history.back():go('home')">${t("back")}</button><h2 style="color:${o.ac}">${o.ic} ${t(id+"_t")}</h2><p class="small">${t(id+"_d")}</p>`};
+const head=id=>{const o=TOOLS.find(x=>x.id===id);return `<button class="back" onclick="history.length>1?history.back():go('home')">${t("back")}</button><div class="hd" style="background:${o.bg};border-color:${o.bd}"><span class="ic">${o.ic}</span><div><h2 style="color:${o.ac}">${t(id+"_t")}</h2><p>${t(id+"_d")}</p></div></div>`};
 const bar=(w,c)=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,w))}%;background:${c}"></i></div>`;
 
 /* ===================== ΟΘΟΝΕΣ / VIEWS ===================== */
 const V={},calcs={},AFTER={};
 
 V.home=()=>{const st=S.get("stage",null);const rec=st?REC[st]:[];
-let h=`<div class="panel"><p class="lead">${t("tag")}</p><p class="small">${t("privacy")}</p></div>`;
-h+=`<div class="panel"><h2>${t("stageQ")}</h2><div class="stages">${["a","b","c"].map(k=>`<button class="stg ${st===k?"on":""}" onclick="setStage('${k}')">${t("st_"+k)}</button>`).join("")}</div></div>`;
+let h=`<div class="panel hero"><p class="lead">${t("tag")}</p><p class="small">${t("privacy")}</p></div>`;
+h+=`<div class="panel"><h2>${t("stageQ")}</h2><div class="stages">${["a","b","c"].map(k=>`<button class="stg s${k} ${st===k?"on":""}" onclick="setStage('${k}')">${t("st_"+k)}</button>`).join("")}</div></div>`;
 const list=[...TOOLS].sort((x,y)=>rec.includes(y.id)-rec.includes(x.id));
-h+=`<div class="grid">${list.map(o=>`<button class="tool" style="background:${o.bg};border-color:${o.ac}55" onclick="go('${o.id}')">${rec.includes(o.id)?`<em class="badge" style="background:${o.ac}">⭐ ${t("forYou")}</em>`:""}<span class="ic" style="background:${o.ac}22">${o.ic}</span><b style="color:${o.ac}">${t(o.id+"_t")}</b><span>${t(o.id+"_d")}</span></button>`).join("")}</div>`;
+h+=`<div class="grid">${list.map(o=>`<button class="tool" style="background:${o.bg};border-color:${o.bd}" onclick="go('${o.id}')">${rec.includes(o.id)?`<em class="badge">⭐ ${t("forYou")}</em>`:""}<span class="ic">${o.ic}</span><b style="color:${o.ac}">${t(o.id+"_t")}</b><span>${t(o.id+"_d")}</span></button>`).join("")}</div>`;
 h+=installPanel()+`<div class="panel soft"><h3>${t("bk_t")}</h3><p class="small">${t("bk_d")}</p><button class="btn sm" onclick="backupSave()">${t("bk_save")}</button><button class="btn grey sm" onclick="$('bkf').click()">${t("bk_load")}</button><input type="file" id="bkf" accept=".json,application/json" style="display:none" onchange="backupLoad(this)"><p id="bkmsg" class="big2"></p></div>`;
 return h};
 AFTER.home=()=>{};
@@ -308,10 +321,10 @@ return head("budget")+`<div class="panel">${field("inc",t("b_inc"),d.inc)}${curS
 calcs.budget=()=>{const a={n:$("an").value,w:$("aw").value,s:$("as").value},inc=num($("inc").value);
 S.set("budget",{inc:$("inc").value,...a});
 if(!inc){$("out").innerHTML=`<p class="small">${t("b_fill")}</p>`;return}
-const rows=[["n",.5,"b_needs","#5f9e7a"],["w",.3,"b_wants","#d9a24b"],["s",.2,"b_save","#5b8fbf"]];
+const rows=[["n",.5,"b_needs","#0fa958"],["w",.3,"b_wants","#ff9500"],["s",.2,"b_save","#0a84ff"]];
 $("out").innerHTML=rows.map(([k,p,lab,c])=>{const tg=inc*p,has=a[k]!=="",act=num(a[k]);
 const good=k==="s"?act>=tg:act<=tg;const st=has?(good?t("b_ok"):(k==="s"?t("b_under"):t("b_over"))):"";
-return `<div class="row"><b>${t(lab)}</b><div class="small">${t(lab+"_d")}</div><div class="big2">${money(tg)}</div>${has?bar(act/tg*100,good?c:"#c4625f")+`<div>${money(act)} — ${st}</div>`:""}</div>`}).join("")+`<p class="tip">💡 ${t("b_note")}</p>`};
+return `<div class="row"><b>${t(lab)}</b><div class="small">${t(lab+"_d")}</div><div class="big2">${money(tg)}</div>${has?bar(act/tg*100,good?c:"#d62839")+`<div>${money(act)} — ${st}</div>`:""}</div>`}).join("")+`<p class="tip">💡 ${t("b_note")}</p>`};
 
 /* 3. Μαξιλάρι ασφαλείας */
 V.cushion=()=>{const d=S.get("cushion",{exp:"",mon:"6",have:"",add:""});
@@ -322,7 +335,7 @@ calcs.cushion=()=>{const v={exp:$("exp").value,mon:$("mon").value,have:$("have")
 const exp=num(v.exp),m=num(v.mon),have=num(v.have),add=num(v.add);
 if(!exp){$("out").innerHTML=`<p class="small">${t("c_fill")}</p>`;return}
 const tg=exp*m,left=Math.max(0,tg-have),pct=Math.min(100,have/tg*100);
-let o=`<p>${t("c_target")}</p><p class="big">${money(tg)}</p>${bar(pct,"#5b8fbf")}<p class="big2">${Math.round(pct)}%</p>`;
+let o=`<p>${t("c_target")}</p><p class="big">${money(tg)}</p>${bar(pct,"#0a84ff")}<p class="big2">${Math.round(pct)}%</p>`;
 if(left<=0)o+=`<p class="big2">${t("c_done")}</p>`;
 else{o+=`<p>${t("c_left")}: <b>${money(left)}</b></p>`;o+=add>0?`<p class="big2">${t("c_time")(Math.ceil(left/add))}</p>`:`<p class="small">${t("c_noadd")}</p>`}
 o+=`<p class="tip">💡 ${t("c_note")}</p>`;$("out").innerHTML=o};
@@ -391,7 +404,7 @@ function decAdd(){const d=decRead();d.rows.push({n:"",i:3,a:3,b:3});setDec(d);re
 function decReset(){setDec(decDefault());render()}
 calcs.decide=()=>{const d=decRead();let A=0,B=0,M=0;d.rows.forEach(r=>{A+=r.i*r.a;B+=r.i*r.b;M+=r.i*5});
 const na=d.a.trim()||t("d_a"),nb=d.b.trim()||t("d_b");
-$("out").innerHTML=`<h3>${t("d_res")}</h3><div class="row"><b>${esc(na)}</b> — ${A} / ${M}${bar(M?A/M*100:0,"#4f9a95")}</div><div class="row"><b>${esc(nb)}</b> — ${B} / ${M}${bar(M?B/M*100:0,"#8a72b8")}</div>
+$("out").innerHTML=`<h3>${t("d_res")}</h3><div class="row"><b>${esc(na)}</b> — ${A} / ${M}${bar(M?A/M*100:0,"#00a896")}</div><div class="row"><b>${esc(nb)}</b> — ${B} / ${M}${bar(M?B/M*100:0,"#8b46f0")}</div>
 <p class="big2">${A===B?t("d_tie"):t("d_win")(esc(A>B?na:nb))}</p><p class="small">${t("d_note")}</p>`};
 
 /* 8. Γράμμα στον μελλοντικό εαυτό */
@@ -525,7 +538,7 @@ $("out").innerHTML=o};
 
 /* 10-11. Λίστες ελέγχου: σπίτι και δουλειά */
 const checkView=id=>{const items=CHECK[id][L],done=S.get("chk_"+id,[]);const n=done.filter(i=>i<items.length).length;
-return head(id)+`<div class="panel"><p class="big2">${t("k_done")(n,items.length)}</p>${bar(n/items.length*100,"#4f9a72")}
+return head(id)+`<div class="panel"><p class="big2">${t("k_done")(n,items.length)}</p>${bar(n/items.length*100,"#0a8043")}
 ${items.map((x,i)=>`<label class="chk ${done.includes(i)?"done":""}"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="chkToggle('${id}',${i})"><span>${x}</span></label>`).join("")}
 <button class="btn grey sm" onclick="S.set('chk_${id}',[]);render()">${t("k_reset")}</button><p class="tip">⚠️ ${t(id+"_note")}</p></div>`};
 V.house=()=>checkView("house");V.job=()=>checkView("job");
@@ -539,7 +552,7 @@ calcs.debt=()=>{const v={amt:$("amt").value,rate:$("rate").value,n:$("dn").value
 const P=num(v.amt),R=num(v.rate),N=Math.round(num(v.n));
 if(!P||!N){$("out").innerHTML=`<p class="small">${t("db_fill")}</p>`;return}
 const r=R/100/12,pay=r?P*r/(1-Math.pow(1+r,-N)):P/N,tot=pay*N,int=tot-P;
-let o=`<p>${t("db_pay")}</p><p class="big">${money(pay)}</p><p>${t("db_int")}</p><p class="big" style="color:#b55f5d">${money(int)}</p><p>${t("db_tot")}: <b>${money(tot)}</b></p>`;
+let o=`<p>${t("db_pay")}</p><p class="big">${money(pay)}</p><p>${t("db_int")}</p><p class="big" style="color:#d62839">${money(int)}</p><p>${t("db_tot")}: <b>${money(tot)}</b></p>`;
 const hd=S.get("hours",null);if(hd&&num(hd.pay)&&num(hd.hrs)&&int>0){const rate=num(hd.pay)/(num(hd.hrs)*52/12);o+=`<p class="big2">⏳ ${t("db_hrs")(fmt(Math.round(int/rate)))}</p><p class="small">${t("db_hrs2")}</p>`}
 o+=`<p class="tip">💡 ${t("db_tip")}</p>`;$("out").innerHTML=o};
 

@@ -1,5 +1,5 @@
-// life-4all · έκδοση 2 · 3-12-2026
-const CACHE="life-4all-v2-3-12-2026";
+// life-4all · έκδοση 3 · 23-12-2026
+const CACHE="life-4all-v3-23-12-2026";
 const FILES=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
