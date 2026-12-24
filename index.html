@@ -607,7 +607,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.add
 Object.assign(T.en,{
 tag:"Practical tools for ages 15 to 40. The things school never taught you.",
 needQ:"What is on your mind today?",needGo:"These can help you:",
-stageCh:"Change",
+
 g_money:"Money",g_work:"Work",g_home:"Home and daily life",g_me:"Me and other people",
 helpT:"What is this? Explain it simply",hp_w:"What it is",hp_h:"Why it helps",hp_x:"For example",
 demo:"▶ Try it with example numbers",demoOn:"👀 These are example numbers, not yours. They are not saved.",demoOff:"✍️ Write my own",
@@ -667,7 +667,7 @@ Object.assign(T.el,{
 tag:"Πρακτικά εργαλεία για ηλικίες 15 έως 40. Όσα δεν μας έμαθε το σχολείο.",
 scam_d:"Μάθε να αναγνωρίζεις τις παγίδες του διαδικτύου.",
 needQ:"Τι σε απασχολεί σήμερα;",needGo:"Αυτά μπορούν να σε βοηθήσουν:",
-stageCh:"Αλλαγή",
+
 g_money:"Χρήματα",g_work:"Δουλειά",g_home:"Σπίτι και καθημερινότητα",g_me:"Εγώ και οι άλλοι",
 helpT:"Τι είναι αυτό; Εξήγησέ μου απλά",hp_w:"Τι είναι",hp_h:"Γιατί με βοηθά",hp_x:"Για παράδειγμα",
 demo:"▶ Δες το με έτοιμα νούμερα",demoOn:"👀 Αυτά είναι νούμερα για παράδειγμα, όχι τα δικά σου. Δεν αποθηκεύονται.",demoOff:"✍️ Θα γράψω τα δικά μου",
@@ -828,13 +828,14 @@ const COOK=[
 
 /* ----- Αρχική σελίδα ----- */
 const GROUPS=[["money","💶",["budget","cushion","hours","subs","debt","grow"]],["work","💼",["interview","job","talk","words"]],["home","🏠",["house","cook","whatif","scam"]],["me","💛",["calm","habits","fun","challenge","decide","letter"]]];
-let needSel=-1,stageOpen=false;
+let needSel=-1;
+function pickStage(k){const y=scrollY;setStage(k);scrollTo(0,y)}
 const tile=(id,rec=[])=>{const o=TOOLS.find(x=>x.id===id);return `<button class="tool" style="background:${o.bg};border-color:${o.bd}" onclick="go('${id}')"><span class="ic">${o.ic}</span><span class="tx"><b style="color:${o.ac}">${t(id+"_t")}</b><span>${t(id+"_d")}</span>${rec.includes(id)?`<em class="badge">⭐ ${t("forYou")}</em>`:""}</span></button>`};
 V.home=()=>{const st=S.get("stage",null),rec=st?REC[st]:[],li=L==="el"?1:0;
 let h=`<div class="panel hero"><p class="lead">${t("tag")}</p><p class="small">${t("privacy")}</p></div>
+<div class="panel"><h2>${t("stageQ")}</h2><div class="stages">${["a","b","c"].map(k=>`<button class="stg s${k} ${st===k?"on":""}" onclick="pickStage('${k}')">${t("st_"+k)}</button>`).join("")}</div></div>
 <div class="panel"><h2>${t("needQ")}</h2><div class="chips needs">${NEEDS.map((n,i)=>`<button class="chip ${needSel===i?"on":""}" aria-pressed="${needSel===i}" onclick="pickNeed(${i})">${n[li]}</button>`).join("")}</div>
-${needSel>=0?`<div id="needout"><p class="big2">${t("needGo")}</p><div class="grid">${NEEDS[needSel][2].map(id=>tile(id)).join("")}</div></div>`:""}</div>
-${st&&!stageOpen?`<p class="mine">${t("st_"+st)} <button class="btn grey sm" onclick="stageOpen=true;render()">${t("stageCh")}</button></p>`:`<div class="panel"><h2>${t("stageQ")}</h2><div class="stages">${["a","b","c"].map(k=>`<button class="stg s${k} ${st===k?"on":""}" onclick="stageOpen=false;setStage('${k}')">${t("st_"+k)}</button>`).join("")}</div></div>`}`;
+${needSel>=0?`<div id="needout"><p class="big2">${t("needGo")}</p><div class="grid">${NEEDS[needSel][2].map(id=>tile(id)).join("")}</div></div>`:""}</div>`;
 GROUPS.forEach(([g,ic,ids])=>{const l=[...ids].sort((x,y)=>rec.includes(y)-rec.includes(x));h+=`<h2 class="gh">${ic} ${t("g_"+g)}</h2><div class="grid">${l.map(id=>tile(id,rec)).join("")}</div>`});
 const ip=installPanel();h+=`<div class="gh"></div>`+(ip?acc(t("in_t"),ip):"")+acc(t("bk_t"),`<p>${t("bk_d")}</p><button class="btn sm" onclick="backupSave()">${t("bk_save")}</button><button class="btn grey sm" onclick="$('bkf').click()">${t("bk_load")}</button><input type="file" id="bkf" accept=".json,application/json" style="display:none" onchange="backupLoad(this)"><p id="bkmsg" class="big2"></p>`);
 return h};
