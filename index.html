@@ -330,6 +330,7 @@ return head("hours")+`<div class="panel">${field("pay",t("h_pay"),d.pay)}${field
 calcs.hours=()=>{const p=$("pay").value,h=$("hrs").value,pr=$("price").value;S.set("hours",{pay:p,hrs:h,price:pr});
 const pay=num(p),hrs=num(h),price=num(pr);
 if(!pay||!hrs){$("out").innerHTML=`<p class="small">${t("h_fill")}</p>`;return}
+if(hrs>112){$("out").innerHTML=`<p class="tip">${t("bad")}</p>`;return}
 const rate=pay/(hrs*52/12);let o=`<p>${t("h_rate")}</p><p class="big">${money(rate)}</p>`;
 if(price){const tot=Math.round(price/rate*60);o+=`<p>${t("h_cost")}</p><p class="big">${t("h_hm")(Math.floor(tot/60),tot%60)}</p><p>${t("h_days")(fmt(Math.round(tot/60/8*10)/10))}</p>`}
 o+=`<p class="tip">💡 ${t("h_tip")}</p>`;$("out").innerHTML=o};
@@ -361,7 +362,9 @@ let o=`<h3>1. ${t("c_h1")}</h3><p>${have?t("c_now")(money(have),t("c_dur")(mm,mm
 <h3>2. ${t("c_h2")}</h3><p>${t("c_need")(m,money(tg),money(exp))}</p>${bar(have/tg*100,"#0a84ff")}`;
 if(left<=0)o+=`<p class="win">${t("c_done")}</p>`;
 else{o+=`<p>${t("c_miss")(money(left))}</p><h3>3. ${t("c_h3")}</h3>`;
-if(add>0){const n=Math.ceil(left/add);o+=`<p class="win plan">${t("c_plan")(money(add),n,by(n))}</p>`;if(have<exp)o+=`<p>${t("c_first")(money(exp),Math.ceil((exp-have)/add))}</p>`}
+if(add>0){const n=Math.ceil(left/add);
+if(n>60)o+=`<p>${t("c_far")(money(add),t("c_dur")(n,0))}</p><ul class="why"><li>🌱 ${t("c_f1")(money(have+add*12))}</li><li>🎯 ${t("c_f2")(money(Math.ceil(left/24/10)*10))}</li><li>🔍 ${t("c_f3")}</li></ul><button class="btn sm" onclick="go('subs')">🔁 ${t("subs_t")}</button>`;
+else o+=`<p class="win plan">${t("c_plan")(money(add),t("c_dur")(n,0),by(n))}</p>`;if(n<=60&&have<exp&&m>1)o+=`<p>${t("c_first")(money(exp),Math.ceil((exp-have)/add))}</p>`}
 else o+=`<p>${t("c_noadd")}</p>`}
 o+=`<p class="tip">💡 ${t("c_note")}</p>`;$("out").innerHTML=o};
 
@@ -576,6 +579,7 @@ return head("debt")+`<div class="panel">${field("amt",t("db_amt"),d.amt)}${field
 calcs.debt=()=>{const v={amt:$("amt").value,rate:$("rate").value,n:$("dn").value};S.set("debt",v);
 const P=num(v.amt),R=num(v.rate),N=Math.round(num(v.n));
 if(!P||!N){$("out").innerHTML=`<p class="small">${t("db_fill")}</p>`;return}
+if(R>200||N>600){$("out").innerHTML=`<p class="tip">${t("bad")}</p>`;return}
 const r=R/100/12,pay=r?P*r/(1-Math.pow(1+r,-N)):P/N,tot=pay*N,int=tot-P;
 let o=`<p>${t("db_pay")}</p><p class="big">${money(pay)}</p><p>${t("db_int")}</p><p class="big" style="color:#d62839">${money(int)}</p><p>${t("db_tot")}: <b>${money(tot)}</b></p>`;
 const hd=S.get("hours",null);if(hd&&num(hd.pay)&&num(hd.hrs)&&int>0){const rate=num(hd.pay)/(num(hd.hrs)*52/12);o+=`<p class="big2">⏳ ${t("db_hrs")(fmt(Math.round(int/rate)))}</p><p class="small">${t("db_hrs2")}</p>`}
@@ -621,9 +625,14 @@ c_exp:"How much do you need each month to live? (rent, food, bills)",c_have:"How
 c_fill:"Write how much you need each month and you will see the answer here.",
 c_from:v=>`Use ${v} from my budget`,
 c_h1:"Today",c_now:(h,d)=>`You have <b>${h}</b> aside. If you were left without income tomorrow, you could live for <b>${d}</b> without borrowing.`,c_zero:"You have nothing aside yet. That's all right: everyone starts there.",
-c_dur:(m,d)=>m?`${m} months${d?` and ${d} ${d===1?"day":"days"}`:""}`:`${d} ${d===1?"day":"days"}`,
+c_dur:(m,d)=>{const y=m>=24?Math.floor(m/12):0,k=m-y*12,a=[];if(y)a.push(`${y} years`);if(k)a.push(`${k} ${k===1?"month":"months"}`);if(d&&!y||!a.length)a.push(`${d} ${d===1?"day":"days"}`);return a.join(" and ")},
+c_far:(a,x)=>`With <b>${a}</b> a month you would need ${x}. That is far too long, so let's make a different plan.`,
+c_f1:(v)=>`<b>Don't stop.</b> In one year you will have ${v}. It is a beginning, and you build the habit, which is the hardest part.`,
+c_f2:(v)=>`<b>For the whole target in 2 years</b> it takes about ${v} a month. If that isn't possible now, choose fewer months above.`,
+c_f3:"<b>Find a little more.</b> Often there is a monthly charge you don't need.",
+bad:"🤔 One of these numbers looks too big. Check it and write it again.",
 c_h2:"What you need",c_need:(n,tg,e)=>`To live for <b>${n} months</b> without work, you need <b>${tg}</b>, because ${n} × ${e} = ${tg}.`,c_miss:v=>`You still need <b>${v}</b>.`,
-c_h3:"How you will get there",c_plan:(a,m,d)=>`Put aside <b>${a}</b> every month. In <b>${m} ${m===1?"month":"months"}</b> you will have it all (${d}).`,
+c_h3:"How you will get there",c_plan:(a,m,d)=>`Put aside <b>${a}</b> every month. In <b>${m}</b> you will have it all (${d}).`,
 c_first:(v,m)=>`Start small: your first goal is ${v}, enough for one month. You will have it in ${m} ${m===1?"month":"months"}.`,
 c_noadd:"Write above how much you can save each month, and you will see when you get there.",c_done:"🎉 You have it! Your cushion is complete.",
 c_note:"Keep this money in a separate account and use it only in real need.",
@@ -676,9 +685,14 @@ c_exp:"Πόσα χρειάζεσαι τον μήνα για να ζήσεις; (
 c_fill:"Γράψε πόσα χρειάζεσαι τον μήνα και θα δεις εδώ την απάντηση.",
 c_from:v=>`Βάλε τα ${v} από τον προϋπολογισμό μου`,
 c_h1:"Σήμερα",c_now:(h,d)=>`Έχεις <b>${h}</b> στην άκρη. Αν αύριο έμενες χωρίς εισόδημα, θα μπορούσες να ζήσεις <b>${d}</b> χωρίς να δανειστείς.`,c_zero:"Δεν έχεις ακόμα κάτι στην άκρη. Δεν πειράζει, όλοι από εκεί ξεκινούν.",
-c_dur:(m,d)=>m?`${m} μήνες${d?` και ${d} ${d===1?"μέρα":"μέρες"}`:""}`:`${d} ${d===1?"μέρα":"μέρες"}`,
+c_dur:(m,d)=>{const y=m>=24?Math.floor(m/12):0,k=m-y*12,a=[];if(y)a.push(`${y} χρόνια`);if(k)a.push(`${k} ${k===1?"μήνα":"μήνες"}`);if(d&&!y||!a.length)a.push(`${d} ${d===1?"μέρα":"μέρες"}`);return a.join(" και ")},
+c_far:(a,x)=>`Με <b>${a}</b> τον μήνα θα χρειαζόσουν ${x}. Είναι πάρα πολύς καιρός, γι' αυτό πάμε με άλλο σχέδιο.`,
+c_f1:(v)=>`<b>Μη σταματήσεις.</b> Σε έναν χρόνο θα έχεις ${v}. Είναι μια αρχή, και αποκτάς τη συνήθεια, που είναι το πιο δύσκολο.`,
+c_f2:(v)=>`<b>Για όλο τον στόχο σε 2 χρόνια</b> χρειάζονται περίπου ${v} τον μήνα. Αν δεν γίνεται τώρα, διάλεξε πιο πάνω λιγότερους μήνες.`,
+c_f3:"<b>Βρες κάτι παραπάνω.</b> Συχνά υπάρχει μια μηνιαία χρέωση που δεν τη χρειάζεσαι.",
+bad:"🤔 Κάποιο νούμερο φαίνεται πολύ μεγάλο. Κοίταξέ το και γράψε το ξανά.",
 c_h2:"Τι χρειάζεσαι",c_need:(n,tg,e)=>`Για να ζήσεις <b>${n} μήνες</b> χωρίς δουλειά, χρειάζεσαι <b>${tg}</b>, γιατί ${n} × ${e} = ${tg}.`,c_miss:v=>`Σου λείπουν ακόμα <b>${v}</b>.`,
-c_h3:"Πώς θα τα μαζέψεις",c_plan:(a,m,d)=>`Βάζε στην άκρη <b>${a}</b> κάθε μήνα. Σε <b>${m} ${m===1?"μήνα":"μήνες"}</b> θα τα έχεις όλα (${d}).`,
+c_h3:"Πώς θα τα μαζέψεις",c_plan:(a,m,d)=>`Βάζε στην άκρη <b>${a}</b> κάθε μήνα. Σε <b>${m}</b> θα τα έχεις όλα (${d}).`,
 c_first:(v,m)=>`Ξεκίνα από κάτι μικρό: ο πρώτος σου στόχος είναι ${v}, που φτάνουν για έναν μήνα. Θα τα έχεις σε ${m} ${m===1?"μήνα":"μήνες"}.`,
 c_noadd:"Γράψε πιο πάνω πόσα μπορείς να φυλάς κάθε μήνα, για να δεις πότε θα τα μαζέψεις.",c_done:"🎉 Τα κατάφερες! Το μαξιλάρι σου είναι γεμάτο.",
 c_note:"Κράτα αυτά τα χρήματα σε χωριστό λογαριασμό και χρησιμοποίησέ τα μόνο σε αληθινή ανάγκη.",
@@ -864,7 +878,8 @@ const hourRate=()=>{const d=S.get("hours",null);return d&&num(d.pay)&&num(d.hrs)
 V.grow=()=>{const d=S.get("grow",{m:"",y:"20",r:"4"});return head("grow")+`<div class="panel">${field("gm",t("gr_m"),d.m)}${field("gy",t("gr_y"),d.y)}${field("gr",t("gr_r"),d.r)}${curSel()}</div><div class="panel" id="out"></div>`};
 const fv=(m,y,R)=>{const r=R/1200,n=Math.round(y*12);return r?m*(Math.pow(1+r,n)-1)/r:m*n};
 calcs.grow=()=>{const v={m:$("gm").value,y:$("gy").value,r:$("gr").value};S.set("grow",v);
-const m=num(v.m),y=Math.min(60,num(v.y)),R=Math.min(20,num(v.r));
+const m=num(v.m),y=num(v.y),R=num(v.r);if(y>60||R>20){$("out").innerHTML=`<p class="tip">${t("bad")}</p>`;return}
+
 if(!m||!y){$("out").innerHTML=`<p class="small">${t("gr_fill")}</p>`;return}
 const e=fv(m,y,R),p=fv(m,y,0),late=y>=10?Math.round(y/4):0;
 $("out").innerHTML=`<p>${t("gr_end")}</p><p class="big">${money(Math.round(e))}</p><div class="row"><b>${t("gr_in")}</b>: ${money(Math.round(p))}${bar(p/e*100,"#2b6cb0")}</div><div class="row"><b>${t("gr_won")}</b>: ${money(Math.round(e-p))}${bar((e-p)/e*100,"#0a8043")}</div>${late?`<p class="big2">⏰ ${t("gr_late")(late,money(Math.round(fv(m,y-late,R))))}</p>`:""}<p class="tip">⚠️ ${t("gr_tip")}</p>`};
