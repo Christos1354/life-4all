@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" href="icon-192.png">
-<!-- Ready for Life · Έτοιμος για τη Ζωή · έκδοση 4 · 24-12-2026 · © Χρίστος, all rights reserved -->
+<!-- Ready for Life · Έτοιμος για τη Ζωή · έκδοση 4.1 · 24-12-2026 · © Χρίστος, all rights reserved -->
 <style>
 :root{--bg:#e8f4ff;--ink:#14233a;--muted:#46566b;--main:#2b6cb0}
 *{box-sizing:border-box}
@@ -96,7 +96,7 @@ footer a{color:#2b6cb0;font-weight:700;text-decoration:none}
 /* έκδοση 4 · 24-12-2026 */
 .tool{display:flex;gap:14px;align-items:center;padding:14px}.tool .ic{flex:0 0 54px;height:54px;font-size:30px}.tool b{margin:0 0 2px;font-size:21px;line-height:1.25}.tx{flex:1;min-width:0}
 .badge{position:static;display:block;width:fit-content;margin-top:6px}
-.gh{margin:24px 0 10px}.needs .chip{text-align:left}
+.gh{margin:24px 0 10px}.first{margin-bottom:14px}.first .tool{position:relative;display:block;padding:18px}.first .ic{width:58px;height:58px;font-size:34px}.first .tx{display:block;margin-top:10px}.first b{font-size:24px}.first .badge{position:absolute;top:14px;right:14px;margin:0}.needs .chip{text-align:left}
 #needout{margin-top:14px}#needout .grid{margin:0}
 .help{background:#fff;border:2px solid #a9cdf2;border-radius:16px;margin:0 0 12px;padding:0 16px}
 .help summary,.acc summary{cursor:pointer;font-weight:800;padding:14px 0;color:#1f568f;list-style:none;display:flex;gap:10px;justify-content:space-between;align-items:center}
@@ -120,7 +120,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:4px solid #14
 <header><div class="top"><div class="brand" onclick="go('home')"><img src="icon-192.png" alt=""><h1 id="ttl">Ready for Life</h1></div>
 <div class="lang"><button data-l="en" onclick="setLang('en')">EN</button><button data-l="el" onclick="setLang('el')">ΕΛ</button></div></div></header>
 <main id="main"></main>
-<footer>© Χρίστος · <a href="#" id="wm" onclick="writeMe(event)"></a><br><span>v4 · 24-12-2026</span></footer>
+<footer>© Χρίστος · <a href="#" id="wm" onclick="writeMe(event)"></a><br><span>v4.1 · 24-12-2026</span></footer>
 
 <script>
 /* ===================== ΚΕΙΜΕΝΑ / TEXTS ===================== */
@@ -827,13 +827,14 @@ const COOK=[
 ["🥞",["Oats with banana","5 min","100 g oats, 400 ml milk or water, 1 banana, a little cinnamon",["Put the oats and milk in a pot on medium heat.","Stir for 4 to 5 minutes, until thick.","Add the banana in slices and the cinnamon."]],["Βρώμη με μπανάνα","5 λεπτά","100 γρ. βρώμη, 400 ml γάλα ή νερό, 1 μπανάνα, λίγη κανέλα",["Βάλε τη βρώμη και το γάλα σε κατσαρολάκι, σε μέτρια φωτιά.","Ανακάτευε 4 με 5 λεπτά, ώσπου να πήξει.","Πρόσθεσε την μπανάνα σε φέτες και την κανέλα."]]]];
 
 /* ----- Αρχική σελίδα ----- */
-const GROUPS=[["money","💶",["budget","cushion","hours","subs","debt","grow"]],["work","💼",["interview","job","talk","words"]],["home","🏠",["house","cook","whatif","scam"]],["me","💛",["calm","habits","fun","challenge","decide","letter"]]];
+const GROUPS=[["money","💶",["budget","cushion","hours","subs","debt","grow"]],["work","💼",["interview","job","talk","words"]],["home","🏠",["house","cook","whatif","scam"]],["me","💛",["calm","habits","challenge","decide","letter"]]];
 let needSel=-1;
 function pickStage(k){const y=scrollY;setStage(k);scrollTo(0,y)}
 const tile=(id,rec=[])=>{const o=TOOLS.find(x=>x.id===id);return `<button class="tool" style="background:${o.bg};border-color:${o.bd}" onclick="go('${id}')"><span class="ic">${o.ic}</span><span class="tx"><b style="color:${o.ac}">${t(id+"_t")}</b><span>${t(id+"_d")}</span>${rec.includes(id)?`<em class="badge">⭐ ${t("forYou")}</em>`:""}</span></button>`};
 V.home=()=>{const st=S.get("stage",null),rec=st?REC[st]:[],li=L==="el"?1:0;
 let h=`<div class="panel hero"><p class="lead">${t("tag")}</p><p class="small">${t("privacy")}</p></div>
 <div class="panel"><h2>${t("stageQ")}</h2><div class="stages">${["a","b","c"].map(k=>`<button class="stg s${k} ${st===k?"on":""}" onclick="pickStage('${k}')">${t("st_"+k)}</button>`).join("")}</div></div>
+<div class="first">${tile("fun",["fun"])}</div>
 <div class="panel"><h2>${t("needQ")}</h2><div class="chips needs">${NEEDS.map((n,i)=>`<button class="chip ${needSel===i?"on":""}" aria-pressed="${needSel===i}" onclick="pickNeed(${i})">${n[li]}</button>`).join("")}</div>
 ${needSel>=0?`<div id="needout"><p class="big2">${t("needGo")}</p><div class="grid">${NEEDS[needSel][2].map(id=>tile(id)).join("")}</div></div>`:""}</div>`;
 GROUPS.forEach(([g,ic,ids])=>{const l=[...ids].sort((x,y)=>rec.includes(y)-rec.includes(x));h+=`<h2 class="gh">${ic} ${t("g_"+g)}</h2><div class="grid">${l.map(id=>tile(id,rec)).join("")}</div>`});
