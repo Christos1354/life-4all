@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ready for Life</title>
+<title>Ready for Life · Έτοιμος για τη Ζωή</title>
+<meta name="description" content="Free practical tools for ages 15 to 40: budget, safety cushion, first job, first home, stress, simple cooking. Δωρεάν πρακτικά εργαλεία για νέους: χρήματα, δουλειά, σπίτι, άγχος, απλή μαγειρική.">
 <meta name="theme-color" content="#2b6cb0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -11,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" href="icon-192.png">
-<!-- Ready for Life · Έτοιμος για τη Ζωή · έκδοση 3 · 23-12-2026 · © Χρίστος, all rights reserved -->
+<!-- Ready for Life · Έτοιμος για τη Ζωή · έκδοση 4 · 24-12-2026 · © Χρίστος, all rights reserved -->
 <style>
 :root{--bg:#e8f4ff;--ink:#14233a;--muted:#46566b;--main:#2b6cb0}
 *{box-sizing:border-box}
@@ -92,7 +93,25 @@ footer a{color:#2b6cb0;font-weight:700;text-decoration:none}
 .hd{display:flex;align-items:center;gap:14px;border:2px solid;color:var(--ink);border-radius:20px;padding:16px;margin:6px 0 14px}
 .hd .ic{flex:0 0 58px;height:58px;border-radius:16px;font-size:34px;display:flex;align-items:center;justify-content:center}
 .hd h2{margin:0;line-height:1.25}.hd p{margin:4px 0 0;font-size:17px;line-height:1.4}
-button:focus-visible,a:focus-visible{outline:4px solid #14233a;outline-offset:2px}
+/* έκδοση 4 · 24-12-2026 */
+.tool{display:flex;gap:14px;align-items:center;padding:14px}.tool .ic{flex:0 0 54px;height:54px;font-size:30px}.tool b{margin:0 0 2px;font-size:21px;line-height:1.25}.tx{flex:1;min-width:0}
+.badge{position:static;display:block;width:fit-content;margin-top:6px}
+.gh{margin:24px 0 10px}.needs .chip{text-align:left}
+#needout{margin-top:14px}#needout .grid{margin:0}
+.help{background:#fff;border:2px solid #a9cdf2;border-radius:16px;margin:0 0 12px;padding:0 16px}
+.help summary,.acc summary{cursor:pointer;font-weight:800;padding:14px 0;color:#1f568f;list-style:none;display:flex;gap:10px;justify-content:space-between;align-items:center}
+.help summary::-webkit-details-marker,.acc summary::-webkit-details-marker{display:none}
+.help summary::after,.acc summary::after{content:"+";font-size:28px;line-height:1}.help[open] summary::after,.acc[open] summary::after{content:"−"}
+.help h3{font-size:19px;margin:10px 0 2px}.help p{margin:0 0 8px}.help .btn{margin-bottom:14px}
+#demob{margin-bottom:12px}
+.acc{background:#fff;border-radius:16px;padding:0 16px;margin:10px 0;box-shadow:0 3px 14px rgba(70,80,100,.07)}.acc summary{color:var(--ink);font-size:21px;line-height:1.3}.acc>div{padding:0 0 14px}.acc p{margin:0 0 10px}
+ol.star{padding-left:26px;margin:0}
+.plan{font-weight:500}.why{list-style:none;padding:0;margin:0}.why li{margin:10px 0}.mine{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;font-weight:700}.mine .btn{margin:0}.acc .panel{box-shadow:none;padding:0;margin:0}.acc .panel h3{display:none}
+.win,.lose{font-weight:800;border-radius:12px;padding:12px;background:#d3f8e0;color:#0b5c33}.lose{background:#fde0e2;color:#8f1d2b}
+.sub2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px}.sub2 label{margin:0 0 4px}.cut{display:flex;gap:10px;align-items:center;margin:10px 0 0;font-weight:600}.cut input{width:26px;height:26px;flex:none;accent-color:#0a8043}
+.breath{height:250px;display:flex;align-items:center;justify-content:center}#bub{width:240px;height:240px;border-radius:50%;background:#9ad4c5;display:flex;align-items:center;justify-content:center;transform:scale(.6);transition:transform 4s ease-in-out}#btx{font-size:30px;font-weight:800;color:#0b3f36;max-width:200px;line-height:1.2}
+.dots{display:flex;gap:8px;margin:12px 0 4px}.dots i{flex:1;height:18px;border-radius:9px;background:#d5e4f5}.dots i.y{background:#0a8043}.hab p{margin:0 0 4px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:4px solid #14233a;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- λουκέτο · 23-12-2026 --><script async src="https://cdn.jsdelivr.net/gh/Christos1354/ypografi@main/louketo.js?v=2" data-app="Έτοιμος για τη Ζωή"></script>
@@ -101,7 +120,7 @@ button:focus-visible,a:focus-visible{outline:4px solid #14233a;outline-offset:2p
 <header><div class="top"><div class="brand" onclick="go('home')"><img src="icon-192.png" alt=""><h1 id="ttl">Ready for Life</h1></div>
 <div class="lang"><button data-l="en" onclick="setLang('en')">EN</button><button data-l="el" onclick="setLang('el')">ΕΛ</button></div></div></header>
 <main id="main"></main>
-<footer>© Χρίστος · <a href="#" id="wm" onclick="writeMe(event)"></a><br><span>v3 · 23-12-2026</span></footer>
+<footer>© Χρίστος · <a href="#" id="wm" onclick="writeMe(event)"></a><br><span>v4 · 24-12-2026</span></footer>
 
 <script>
 /* ===================== ΚΕΙΜΕΝΑ / TEXTS ===================== */
@@ -266,13 +285,22 @@ const TOOLS=[
 {id:"scam",ic:"🕵️",bg:"#f5c9ce",bd:"#e88992",ac:"#9c2639"},
 {id:"challenge",ic:"🤝",bg:"#edc7e7",bd:"#d884cb",ac:"#872081"},
 {id:"decide",ic:"⚖️",bg:"#bfdeda",bd:"#73b6ae",ac:"#06605d"},
-{id:"letter",ic:"✉️",bg:"#ecd6bf",bd:"#d5a473",ac:"#834911"}];
-const REC={a:["fun","scam","interview","job","hours"],b:["fun","budget","house","debt","cushion"],c:["fun","decide","cushion","debt","letter"]};
+{id:"letter",ic:"✉️",bg:"#ecd6bf",bd:"#d5a473",ac:"#834911"},
+{id:"subs",ic:"🔁",bg:"#dccff6",bd:"#ae93ea",ac:"#5534ab"},
+{id:"grow",ic:"🌱",bg:"#cbe3c0",bd:"#8cbf77",ac:"#2a631a"},
+{id:"talk",ic:"💬",bg:"#f7cfd9",bd:"#ea8ea6",ac:"#9b1f48"},
+{id:"words",ic:"📖",bg:"#f6e0a8",bd:"#dcb24a",ac:"#7a4d00"},
+{id:"cook",ic:"🍲",bg:"#f6d2b8",bd:"#e79c68",ac:"#91400c"},
+{id:"whatif",ic:"🆘",bg:"#f5c9ce",bd:"#e88992",ac:"#9c2639"},
+{id:"calm",ic:"🌿",bg:"#c0e2da",bd:"#74bcab",ac:"#075f50"},
+{id:"habits",ic:"✅",bg:"#c5dff3",bd:"#7cb2e2",ac:"#0b5596"}];
+const REC={a:["hours","words","interview","scam","cook","calm","talk"],b:["budget","cushion","job","house","whatif","habits","talk"],c:["cushion","debt","grow","talk","decide","habits"]};
 const CURS=["€","$","£","₹","₦","R$","¥","₱","₺","zł","kr","CHF","AED","₩","₽","₴","KSh","ZAR"];
 
 /* ===================== ΒΟΗΘΗΤΙΚΑ / HELPERS ===================== */
+let DEMO=false;
 const S={get(k,d){try{const v=localStorage.getItem("rfl_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
-set(k,v){try{localStorage.setItem("rfl_"+k,JSON.stringify(v))}catch(e){}}};
+set(k,v){if(DEMO&&k!=="cur"&&k!=="lang")return;try{localStorage.setItem("rfl_"+k,JSON.stringify(v))}catch(e){}}};
 let L=S.get("lang",(navigator.language||"").toLowerCase().startsWith("el")?"el":"en");
 let view="home",timerId=null,DEC=null,lastQ="";
 let recState={rec:null,url:null};
@@ -288,19 +316,12 @@ const dt=ms=>new Date(ms).toLocaleDateString(L==="el"?"el-GR":"en-GB",{day:"nume
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const field=(id,lab,val)=>`<label for="${id}">${lab}</label><input id="${id}" type="number" inputmode="decimal" min="0" value="${esc(val)}" oninput="calc()">`;
 const curSel=()=>`<label for="cur">${t("cur")}</label><select id="cur" class="cur" onchange="S.set('cur',this.value);calc()">${CURS.map(c=>`<option ${c===cur()?"selected":""}>${c}</option>`).join("")}</select>`;
-const head=id=>{const o=TOOLS.find(x=>x.id===id);return `<button class="back" onclick="history.length>1?history.back():go('home')">${t("back")}</button><div class="hd" style="background:${o.bg};border-color:${o.bd}"><span class="ic">${o.ic}</span><div><h2 style="color:${o.ac}">${t(id+"_t")}</h2><p>${t(id+"_d")}</p></div></div>`};
+const head=id=>{const o=TOOLS.find(x=>x.id===id);return `<button class="back" onclick="history.length>1?history.back():go('home')">${t("back")}</button><div class="hd" style="background:${o.bg};border-color:${o.bd}"><span class="ic">${o.ic}</span><div><h2 style="color:${o.ac}">${t(id+"_t")}</h2><p>${t(id+"_d")}</p></div></div>${helpBox(id)}`};
 const bar=(w,c)=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,w))}%;background:${c}"></i></div>`;
 
 /* ===================== ΟΘΟΝΕΣ / VIEWS ===================== */
 const V={},calcs={},AFTER={};
 
-V.home=()=>{const st=S.get("stage",null);const rec=st?REC[st]:[];
-let h=`<div class="panel hero"><p class="lead">${t("tag")}</p><p class="small">${t("privacy")}</p></div>`;
-h+=`<div class="panel"><h2>${t("stageQ")}</h2><div class="stages">${["a","b","c"].map(k=>`<button class="stg s${k} ${st===k?"on":""}" onclick="setStage('${k}')">${t("st_"+k)}</button>`).join("")}</div></div>`;
-const list=[...TOOLS].sort((x,y)=>rec.includes(y.id)-rec.includes(x.id));
-h+=`<div class="grid">${list.map(o=>`<button class="tool" style="background:${o.bg};border-color:${o.bd}" onclick="go('${o.id}')">${rec.includes(o.id)?`<em class="badge">⭐ ${t("forYou")}</em>`:""}<span class="ic">${o.ic}</span><b style="color:${o.ac}">${t(o.id+"_t")}</b><span>${t(o.id+"_d")}</span></button>`).join("")}</div>`;
-h+=installPanel()+`<div class="panel soft"><h3>${t("bk_t")}</h3><p class="small">${t("bk_d")}</p><button class="btn sm" onclick="backupSave()">${t("bk_save")}</button><button class="btn grey sm" onclick="$('bkf').click()">${t("bk_load")}</button><input type="file" id="bkf" accept=".json,application/json" style="display:none" onchange="backupLoad(this)"><p id="bkmsg" class="big2"></p></div>`;
-return h};
 AFTER.home=()=>{};
 
 /* 1. Ώρες ζωής */
@@ -324,20 +345,24 @@ if(!inc){$("out").innerHTML=`<p class="small">${t("b_fill")}</p>`;return}
 const rows=[["n",.5,"b_needs","#0fa958"],["w",.3,"b_wants","#ff9500"],["s",.2,"b_save","#0a84ff"]];
 $("out").innerHTML=rows.map(([k,p,lab,c])=>{const tg=inc*p,has=a[k]!=="",act=num(a[k]);
 const good=k==="s"?act>=tg:act<=tg;const st=has?(good?t("b_ok"):(k==="s"?t("b_under"):t("b_over"))):"";
-return `<div class="row"><b>${t(lab)}</b><div class="small">${t(lab+"_d")}</div><div class="big2">${money(tg)}</div>${has?bar(act/tg*100,good?c:"#d62839")+`<div>${money(act)} — ${st}</div>`:""}</div>`}).join("")+`<p class="tip">💡 ${t("b_note")}</p>`};
+return `<div class="row"><b>${t(lab)}</b><div class="small">${t(lab+"_d")}</div><div class="big2">${money(tg)}</div>${has?bar(act/tg*100,good?c:"#d62839")+`<div>${money(act)} — ${st}</div>`:""}</div>`}).join("")+(()=>{if(a.n===""&&a.w===""&&a.s==="")return"";const d=inc-num(a.n)-num(a.w)-num(a.s);return `<p class="${d<0?"lose":"win"}">${d>0?t("b_left")(money(d)):d<0?t("b_miss")(money(-d)):t("b_even")}</p>`})()+`<p class="tip">💡 ${t("b_note")}</p>`};
 
 /* 3. Μαξιλάρι ασφαλείας */
 V.cushion=()=>{const d=S.get("cushion",{exp:"",mon:"6",have:"",add:""});
-return head("cushion")+`<div class="panel">${field("exp",t("c_exp"),d.exp)}
-<label for="mon">${t("c_months")}</label><select id="mon" onchange="calc()">${[3,4,5,6].map(n=>`<option value="${n}" ${String(n)===String(d.mon)?"selected":""}>${t("mon")(n)}</option>`).join("")}</select>
-${field("have",t("c_have"),d.have)}${field("add",t("c_add"),d.add)}${curSel()}</div><div class="panel" id="out"></div>`};
+return head("cushion")+`<div class="panel">${field("exp",t("c_exp"),d.exp)}${(()=>{const n=S.get("budget",{}).n;return num(n)&&String(n)!==String(d.exp)?`<button class="btn sm grey" onclick="$('exp').value=${num(n)};calc()">${t("c_from")(money(num(n)))}</button>`:""})()}
+${field("have",t("c_have"),d.have)}<label for="mon">${t("c_months")}</label><select id="mon" onchange="calc()">${[3,4,5,6].map(n=>`<option value="${n}" ${String(n)===String(d.mon)?"selected":""}>${t("mon")(n)}</option>`).join("")}</select>
+${field("add",t("c_add"),d.add)}${curSel()}</div><div class="panel" id="out"></div>`};
 calcs.cushion=()=>{const v={exp:$("exp").value,mon:$("mon").value,have:$("have").value,add:$("add").value};S.set("cushion",v);
 const exp=num(v.exp),m=num(v.mon),have=num(v.have),add=num(v.add);
 if(!exp){$("out").innerHTML=`<p class="small">${t("c_fill")}</p>`;return}
-const tg=exp*m,left=Math.max(0,tg-have),pct=Math.min(100,have/tg*100);
-let o=`<p>${t("c_target")}</p><p class="big">${money(tg)}</p>${bar(pct,"#0a84ff")}<p class="big2">${Math.round(pct)}%</p>`;
-if(left<=0)o+=`<p class="big2">${t("c_done")}</p>`;
-else{o+=`<p>${t("c_left")}: <b>${money(left)}</b></p>`;o+=add>0?`<p class="big2">${t("c_time")(Math.ceil(left/add))}</p>`:`<p class="small">${t("c_noadd")}</p>`}
+const tg=exp*m,left=Math.max(0,tg-have),d=Math.floor(have/exp*30),mm=d>=60?Math.floor(d/30):0;
+const by=n=>{const x=new Date();x.setDate(1);x.setMonth(x.getMonth()+n);return x.toLocaleDateString(L==="el"?"el-GR":"en-GB",{month:"long",year:"numeric"})};
+let o=`<h3>1. ${t("c_h1")}</h3><p>${have?t("c_now")(money(have),t("c_dur")(mm,mm?d%30:d)):t("c_zero")}</p>
+<h3>2. ${t("c_h2")}</h3><p>${t("c_need")(m,money(tg),money(exp))}</p>${bar(have/tg*100,"#0a84ff")}`;
+if(left<=0)o+=`<p class="win">${t("c_done")}</p>`;
+else{o+=`<p>${t("c_miss")(money(left))}</p><h3>3. ${t("c_h3")}</h3>`;
+if(add>0){const n=Math.ceil(left/add);o+=`<p class="win plan">${t("c_plan")(money(add),n,by(n))}</p>`;if(have<exp)o+=`<p>${t("c_first")(money(exp),Math.ceil((exp-have)/add))}</p>`}
+else o+=`<p>${t("c_noadd")}</p>`}
 o+=`<p class="tip">💡 ${t("c_note")}</p>`;$("out").innerHTML=o};
 
 /* 4. Πρόβα συνέντευξης */
@@ -346,7 +371,7 @@ V.interview=()=>head("interview")+`<div class="panel"><p class="q" id="q"></p><b
 <div class="panel"><h3>${t("i_star")}</h3><ul class="star">${t("star").map(s=>`<li>${s}</li>`).join("")}</ul><p class="tip">🎧 ${t("i_check")}</p></div>`;
 AFTER.interview=()=>{newQ();drawRec()};
 function newQ(){const st=S.get("stage","b"),D=DATA[L].iq,pool=[...D.common,...(D[st]||[])];let q;
-do{q=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&q===lastQ);lastQ=q;$("q").textContent="“"+q+"”"}
+do{q=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&q===lastQ);lastQ=q;$("q").textContent=L==="el"?"«"+q+"»":"“"+q+"”"}
 function startTimer(){clearInterval(timerId);let s=120;const tm=$("tm");tm.classList.remove("end");
 const tick=()=>{if(!$("tm"))return clearInterval(timerId);if(s<=0){clearInterval(timerId);tm.textContent=t("i_time");tm.classList.add("end");try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}return}
 tm.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");s--};tick();timerId=setInterval(tick,1000)}
@@ -563,7 +588,7 @@ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.st
 const d=new Date();a.download=`life-4all-${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}.json`;document.body.appendChild(a);a.click();a.remove()}
 function backupLoad(inp){const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();
 rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.app!=="life-4all"||!d.items)throw 0;Object.entries(d.items).forEach(([k,v])=>{if(k.startsWith("rfl_"))localStorage.setItem(k,v)});
-DEC=null;L=S.get("lang",L);render();$("bkmsg").textContent=t("bk_ok")}catch(e){$("bkmsg").textContent=t("bk_bad")}};rd.readAsText(f)}
+DEC=null;SUBS=null;L=S.get("lang",L);render();$("bkmsg").textContent=t("bk_ok")}catch(e){$("bkmsg").textContent=t("bk_bad")}};rd.readAsText(f)}
 
 /* Εγκατάσταση / Install */
 let installEvt=null;
@@ -574,9 +599,306 @@ return `<div class="panel soft"><h3>${t("in_t")}</h3><p class="small">${t("in_d"
 async function doInstall(){if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;render()}
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
+/* ===================== ΕΚΔΟΣΗ 4: ΚΕΙΜΕΝΑ / V4 TEXTS · 24-12-2026 ===================== */
+Object.assign(T.en,{
+tag:"Practical tools for ages 15 to 40. The things school never taught you.",
+needQ:"What is on your mind today?",needGo:"These can help you:",
+stageCh:"Change",
+g_money:"Money",g_work:"Work",g_home:"Home and daily life",g_me:"Me and other people",
+helpT:"What is this? Explain it simply",hp_w:"What it is",hp_h:"Why it helps",hp_x:"For example",
+demo:"▶ Try it with example numbers",demoOn:"👀 These are example numbers, not yours. They are not saved.",demoOff:"✍️ Write my own",
+say:"🔊 Read it to me",sayStop:"⏹ Stop",
+calm_t:"Calm down in 2 minutes",calm_d:"Slow breathing and a simple exercise for stress.",
+talk_t:"Difficult conversations",talk_d:"Ready words for when you don't know how to say it.",
+words_t:"Hard words made simple",words_d:"Gross pay, interest, guarantee… in plain language.",
+whatif_t:"What do I do if…?",whatif_d:"Clear steps for when something goes wrong.",
+subs_t:"My subscriptions",subs_d:"Small monthly charges, and what they add up to in a year.",
+grow_t:"Small money, long time",grow_d:"What a little saving every month can become.",
+cook_t:"I cook simply",cook_d:"Eight cheap meals that anyone can make.",
+habits_t:"My small habits",habits_d:"Up to five small things, one tick a day.",
+cushion_d:"Money kept aside for hard times, for example if you lose your job.",
+c_exp:"How much do you need each month to live? (rent, food, bills)",c_have:"How much have you already saved?",c_months:"How many months do you want to be safe for?",c_add:"How much can you save each month?",
+c_fill:"Write how much you need each month and you will see the answer here.",
+c_from:v=>`Use ${v} from my budget`,
+c_h1:"Today",c_now:(h,d)=>`You have <b>${h}</b> aside. If you were left without income tomorrow, you could live for <b>${d}</b> without borrowing.`,c_zero:"You have nothing aside yet. That's all right: everyone starts there.",
+c_dur:(m,d)=>m?`${m} months${d?` and ${d} ${d===1?"day":"days"}`:""}`:`${d} ${d===1?"day":"days"}`,
+c_h2:"What you need",c_need:(n,tg,e)=>`To live for <b>${n} months</b> without work, you need <b>${tg}</b>, because ${n} × ${e} = ${tg}.`,c_miss:v=>`You still need <b>${v}</b>.`,
+c_h3:"How you will get there",c_plan:(a,m,d)=>`Put aside <b>${a}</b> every month. In <b>${m} ${m===1?"month":"months"}</b> you will have it all (${d}).`,
+c_first:(v,m)=>`Start small: your first goal is ${v}, enough for one month. You will have it in ${m} ${m===1?"month":"months"}.`,
+c_noadd:"Write above how much you can save each month, and you will see when you get there.",c_done:"🎉 You have it! Your cushion is complete.",
+c_note:"Keep this money in a separate account and use it only in real need.",
+b_left:v=>`You have ${v} left over each month`,b_miss:v=>`You spend ${v} more than you earn each month`,b_even:"You spend exactly what you earn",
+sb_name:"Name",sb_price:"Per month",sb_ph:"e.g. films, music, gym",sb_add:"+ Add one more",sb_cut:"I can live without it",
+sb_fill:"Write what you pay every month to see the total.",sb_m:"Per month",sb_y:"In one year",sb_h:h=>`That is ${h} hours of your work every year`,
+sb_save:v=>`If you stop the ones you ticked, you keep ${v} a year`,
+sb_tip:"Look at your bank statement for the last month. Most people find at least one charge they had forgotten.",
+gr_m:"How much you put aside each month",gr_y:"For how many years",gr_r:"Yearly return (%)",
+gr_fill:"Write a monthly amount and the years.",gr_end:"In the end you could have",gr_in:"What you put in yourself",gr_won:"What time added",
+gr_late:(y,v)=>`If you started ${y} years later, you would have ${v}`,
+gr_tip:"This is arithmetic, not a promise. Real returns go up and down, you can also lose money, and rising prices reduce what your money buys. Fill your safety cushion first. Before you invest, ask a licensed adviser.",
+cm_start:"Start",cm_stop:"Stop",cm_in:"Breathe in",cm_out:"Breathe out slowly",cm_ready:"Sit comfortably",cm_end:"Well done. How do you feel now?",
+cm_note:"Breathe in through the nose for 4 seconds and out through the mouth for 6, gently, without forcing. If you feel dizzy, stop and breathe normally.",
+cm_w:"Why slow breathing helps us",cm_wt:"Stress makes us breathe fast, and the body thinks there is danger. When we breathe slowly, about 6 times a minute, it gets the opposite message: “you are safe, you can rest”.",
+cm_wl:["🫀 <b>It calms the heart.</b> The heartbeat slows down a little.","😌 <b>It lowers stress.</b> Tension eases and we feel steadier.","🧠 <b>It gives us time.</b> We think before we speak or act in anger.","😴 <b>It prepares us for sleep.</b> Body and mind slow down together."],
+cm_when:"<b>When:</b> before an exam or an interview, after an argument, or in bed at night. It helps more if you do it often.",
+cm_g:"When your mind is racing: 5-4-3-2-1",
+cm_gl:["Name 5 things you can see","4 things you can touch","3 sounds you can hear","2 things you can smell","1 thing you can taste"],
+cm_h:"When to ask for help",cm_ht:"If the heaviness lasts more than two weeks, or stops you from sleeping, studying or working, talk to a doctor or someone you trust. If you have thoughts of hurting yourself, do not stay alone with them: call your country's emergency number or a helpline now.",cm_hb:"Find a helpline in my country",
+tk_tip:"Read it aloud twice before you say it. Change the words so they sound like you.",tk_copy:"📋 Copy",tk_ok:"✓ Copied",tk_before:"Before you speak:",
+wi_num:"Save your country's emergency number in your phone today. 112 works across the European Union and in many other countries; in the USA and Canada it is 911, in the UK 999 or 112.",
+wo_tip:"Rules and tax rates differ from country to country. The meaning of the words is the same.",
+ck_for:"For 2 people",ck_need:"You need",ck_do:"What you do",
+ck_safe:"Wash your hands, keep raw meat away from other food, cook chicken until no pink is left, put leftovers in the fridge within two hours (rice within one), and never leave a hot pan alone.",
+hb_new:"A small habit",hb_add:"Add",hb_ph:"e.g. 10 minutes of walking",hb_idea:"Ideas",hb_empty:"Choose one or two. Small ones last longer than big ones.",
+hb_today:"Today",hb_week:n=>`${n} of the last 7 days`,hb_max:"Five are enough. Remove one to add another.",hb_del:"Remove",
+hb_tip:"Missed a day? It does not matter. Just don't miss two in a row.",
+hb_ideas:["A glass of water when I wake up","10 minutes of walking","Read 5 pages","Write what I spent today","Phone away 30 minutes before sleep","Say one thank you"]
+});
+Object.assign(T.el,{
+tag:"Πρακτικά εργαλεία για ηλικίες 15 έως 40. Όσα δεν μας έμαθε το σχολείο.",
+scam_d:"Μάθε να αναγνωρίζεις τις παγίδες του διαδικτύου.",
+needQ:"Τι σε απασχολεί σήμερα;",needGo:"Αυτά μπορούν να σε βοηθήσουν:",
+stageCh:"Αλλαγή",
+g_money:"Χρήματα",g_work:"Δουλειά",g_home:"Σπίτι και καθημερινότητα",g_me:"Εγώ και οι άλλοι",
+helpT:"Τι είναι αυτό; Εξήγησέ μου απλά",hp_w:"Τι είναι",hp_h:"Γιατί με βοηθά",hp_x:"Για παράδειγμα",
+demo:"▶ Δες το με έτοιμα νούμερα",demoOn:"👀 Αυτά είναι νούμερα για παράδειγμα, όχι τα δικά σου. Δεν αποθηκεύονται.",demoOff:"✍️ Θα γράψω τα δικά μου",
+say:"🔊 Διάβασέ μου το",sayStop:"⏹ Σταμάτα",
+calm_t:"Ηρέμησε σε 2 λεπτά",calm_d:"Αργή αναπνοή και μια απλή άσκηση για το άγχος.",
+talk_t:"Δύσκολες κουβέντες",talk_d:"Έτοιμα λόγια για όταν δεν ξέρεις πώς να το πεις.",
+words_t:"Δύσκολες λέξεις με απλά λόγια",words_d:"Μικτός μισθός, τόκος, εγγύηση… όπως θα τα έλεγε ένας φίλος.",
+whatif_t:"Τι κάνω αν…;",whatif_d:"Καθαρά βήματα για όταν κάτι πάει στραβά.",
+subs_t:"Οι συνδρομές μου",subs_d:"Μικρές μηνιαίες χρεώσεις, και πόσο γίνονται τον χρόνο.",
+grow_t:"Λίγα χρήματα, πολύς χρόνος",grow_d:"Τι μπορεί να γίνει μια μικρή αποταμίευση κάθε μήνα.",
+cook_t:"Μαγειρεύω απλά",cook_d:"Οκτώ φτηνά φαγητά που τα κάνει ο καθένας.",
+habits_t:"Οι μικρές μου συνήθειες",habits_d:"Μέχρι πέντε μικρά πράγματα, ένα σημάδι τη μέρα.",
+cushion_d:"Χρήματα στην άκρη για την ώρα της ανάγκης, π.χ. αν χάσεις τη δουλειά σου.",
+c_exp:"Πόσα χρειάζεσαι τον μήνα για να ζήσεις; (ενοίκιο, φαγητό, λογαριασμοί)",c_have:"Πόσα έχεις ήδη στην άκρη;",c_months:"Για πόσους μήνες θέλεις να είσαι ασφαλής;",c_add:"Πόσα μπορείς να φυλάς κάθε μήνα;",
+c_fill:"Γράψε πόσα χρειάζεσαι τον μήνα και θα δεις εδώ την απάντηση.",
+c_from:v=>`Βάλε τα ${v} από τον προϋπολογισμό μου`,
+c_h1:"Σήμερα",c_now:(h,d)=>`Έχεις <b>${h}</b> στην άκρη. Αν αύριο έμενες χωρίς εισόδημα, θα μπορούσες να ζήσεις <b>${d}</b> χωρίς να δανειστείς.`,c_zero:"Δεν έχεις ακόμα κάτι στην άκρη. Δεν πειράζει, όλοι από εκεί ξεκινούν.",
+c_dur:(m,d)=>m?`${m} μήνες${d?` και ${d} ${d===1?"μέρα":"μέρες"}`:""}`:`${d} ${d===1?"μέρα":"μέρες"}`,
+c_h2:"Τι χρειάζεσαι",c_need:(n,tg,e)=>`Για να ζήσεις <b>${n} μήνες</b> χωρίς δουλειά, χρειάζεσαι <b>${tg}</b>, γιατί ${n} × ${e} = ${tg}.`,c_miss:v=>`Σου λείπουν ακόμα <b>${v}</b>.`,
+c_h3:"Πώς θα τα μαζέψεις",c_plan:(a,m,d)=>`Βάζε στην άκρη <b>${a}</b> κάθε μήνα. Σε <b>${m} ${m===1?"μήνα":"μήνες"}</b> θα τα έχεις όλα (${d}).`,
+c_first:(v,m)=>`Ξεκίνα από κάτι μικρό: ο πρώτος σου στόχος είναι ${v}, που φτάνουν για έναν μήνα. Θα τα έχεις σε ${m} ${m===1?"μήνα":"μήνες"}.`,
+c_noadd:"Γράψε πιο πάνω πόσα μπορείς να φυλάς κάθε μήνα, για να δεις πότε θα τα μαζέψεις.",c_done:"🎉 Τα κατάφερες! Το μαξιλάρι σου είναι γεμάτο.",
+c_note:"Κράτα αυτά τα χρήματα σε χωριστό λογαριασμό και χρησιμοποίησέ τα μόνο σε αληθινή ανάγκη.",
+b_left:v=>`Σου περισσεύουν ${v} τον μήνα`,b_miss:v=>`Ξοδεύεις ${v} περισσότερα από όσα κερδίζεις τον μήνα`,b_even:"Ξοδεύεις ακριβώς όσα κερδίζεις",
+sb_name:"Όνομα",sb_price:"Τον μήνα",sb_ph:"π.χ. ταινίες, μουσική",sb_add:"+ Πρόσθεσε άλλη μία",sb_cut:"Μπορώ και χωρίς αυτή",
+sb_fill:"Γράψε τι πληρώνεις κάθε μήνα για να δεις το σύνολο.",sb_m:"Τον μήνα",sb_y:"Σε έναν χρόνο",sb_h:h=>`Είναι ${h} ώρες της δουλειάς σου κάθε χρόνο`,
+sb_save:v=>`Αν σταματήσεις όσες σημείωσες, σου μένουν ${v} τον χρόνο`,
+sb_tip:"Κοίτα τις κινήσεις του λογαριασμού σου τον τελευταίο μήνα. Συχνά υπάρχει μια χρέωση που την είχες ξεχάσει.",
+gr_m:"Πόσα βάζεις στην άκρη κάθε μήνα",gr_y:"Για πόσα χρόνια",gr_r:"Ετήσια απόδοση (%)",
+gr_fill:"Γράψε ένα μηνιαίο ποσό και τα χρόνια.",gr_end:"Στο τέλος μπορεί να έχεις",gr_in:"Όσα έβαλες εσύ",gr_won:"Όσα πρόσθεσε ο χρόνος",
+gr_late:(y,v)=>`Αν ξεκινούσες ${y} χρόνια αργότερα, θα είχες ${v}`,
+gr_tip:"Αυτό είναι αριθμητική, όχι υπόσχεση. Οι πραγματικές αποδόσεις ανεβαίνουν και κατεβαίνουν, μπορεί και να χάσεις χρήματα, και η ακρίβεια μειώνει όσα αγοράζεις με αυτά. Γέμισε πρώτα το μαξιλάρι ασφαλείας. Πριν επενδύσεις, ρώτα έναν αδειοδοτημένο σύμβουλο.",
+cm_start:"Ξεκίνα",cm_stop:"Σταμάτα",cm_in:"Πάρε ανάσα",cm_out:"Βγάλε την αργά",cm_ready:"Κάθισε άνετα",cm_end:"Μπράβο. Πώς νιώθεις τώρα;",
+cm_note:"Πάρε ανάσα από τη μύτη για 4 δευτερόλεπτα και βγάλε την από το στόμα για 6, απαλά, χωρίς πίεση. Αν ζαλιστείς, σταμάτα και ανάπνεε κανονικά.",
+cm_w:"Γιατί μας βοηθά η αργή αναπνοή",cm_wt:"Με το άγχος αναπνέουμε γρήγορα και το σώμα νομίζει ότι υπάρχει κίνδυνος. Όταν αναπνέουμε αργά, περίπου 6 φορές το λεπτό, παίρνει το αντίθετο μήνυμα: «είσαι ασφαλής, μπορείς να ξεκουραστείς».",
+cm_wl:["🫀 <b>Ηρεμεί την καρδιά.</b> Οι χτύποι γίνονται λίγο πιο αργοί.","😌 <b>Μειώνει το άγχος.</b> Η ένταση υποχωρεί και νιώθουμε πιο σταθεροί.","🧠 <b>Μας δίνει χρόνο.</b> Σκεφτόμαστε πριν μιλήσουμε ή πράξουμε με θυμό.","😴 <b>Μας ετοιμάζει για ύπνο.</b> Σώμα και μυαλό χαλαρώνουν μαζί."],
+cm_when:"<b>Πότε:</b> πριν από μια εξέταση ή μια συνέντευξη, μετά από έναν καβγά ή το βράδυ στο κρεβάτι. Βοηθά περισσότερο όταν την κάνεις συχνά.",
+cm_g:"Όταν το μυαλό σου τρέχει: 5-4-3-2-1",
+cm_gl:["Πες 5 πράγματα που βλέπεις","4 πράγματα που μπορείς να αγγίξεις","3 ήχους που ακούς","2 πράγματα που μυρίζεις","1 πράγμα που γεύεσαι"],
+cm_h:"Πότε να ζητήσεις βοήθεια",cm_ht:"Αν το βάρος κρατά πάνω από δύο εβδομάδες, ή δεν σε αφήνει να κοιμηθείς, να διαβάσεις ή να δουλέψεις, μίλησε σε γιατρό ή σε άνθρωπο που εμπιστεύεσαι. Αν σκέφτεσαι να κάνεις κακό στον εαυτό σου, μη μείνεις μόνος με αυτή τη σκέψη: πάρε τώρα τον αριθμό έκτακτης ανάγκης της χώρας σου ή μια γραμμή βοήθειας.",cm_hb:"Βρες γραμμή βοήθειας στη χώρα μου",
+tk_tip:"Διάβασέ το φωναχτά δύο φορές πριν το πεις. Άλλαξε τα λόγια ώστε να μοιάζουν δικά σου.",tk_copy:"📋 Αντιγραφή",tk_ok:"✓ Αντιγράφηκε",tk_before:"Πριν μιλήσεις:",
+wi_num:"Γράψε σήμερα στο κινητό σου τον αριθμό έκτακτης ανάγκης της χώρας σου. Το 112 ισχύει σε όλη την Ευρωπαϊκή Ένωση και σε πολλές άλλες χώρες. Στις ΗΠΑ και στον Καναδά είναι το 911, στη Βρετανία το 999 ή το 112.",
+wo_tip:"Οι κανόνες και οι φόροι αλλάζουν από χώρα σε χώρα. Η σημασία των λέξεων μένει ίδια.",
+ck_for:"Για 2 άτομα",ck_need:"Χρειάζεσαι",ck_do:"Τι κάνεις",
+ck_safe:"Πλένε τα χέρια σου, κράτα το ωμό κρέας μακριά από τα άλλα τρόφιμα, ψήνε το κοτόπουλο ώσπου να μη μένει ροζ, βάζε ό,τι περισσέψει στο ψυγείο μέσα σε δύο ώρες (το ρύζι μέσα σε μία) και μην αφήνεις ποτέ μόνο του ένα καυτό τηγάνι.",
+hb_new:"Μια μικρή συνήθεια",hb_add:"Πρόσθεσε",hb_ph:"π.χ. 10 λεπτά περπάτημα",hb_idea:"Ιδέες",hb_empty:"Διάλεξε μία ή δύο. Οι μικρές κρατούν περισσότερο από τις μεγάλες.",
+hb_today:"Σήμερα",hb_week:n=>`${n} από τις τελευταίες 7 μέρες`,hb_max:"Πέντε αρκούν. Βγάλε μία για να βάλεις άλλη.",hb_del:"Βγάλε την",
+hb_tip:"Έχασες μια μέρα; Δεν πειράζει. Φτάνει να μη χάσεις δύο στη σειρά.",
+hb_ideas:["Ένα ποτήρι νερό μόλις ξυπνήσω","10 λεπτά περπάτημα","Διαβάζω 5 σελίδες","Γράφω τι ξόδεψα σήμερα","Κινητό μακριά 30 λεπτά πριν τον ύπνο","Λέω ένα ευχαριστώ"]
+});
+
+/* Απλές εξηγήσεις: [τι είναι, πώς, παράδειγμα]. Το #100# γίνεται ποσό στο νόμισμα του χρήστη. */
+const HELP={
+hours:{en:["It turns a price into hours of your work, so you see what a thing really costs you.","You buy with a clear head, and you keep your money for what you really want.","You earn #1200# a month for 40 hours a week. A phone at #600# costs you about 87 hours: almost 11 full days of work."],
+el:["Μετατρέπει μια τιμή σε ώρες της δουλειάς σου, για να δεις τι σου κοστίζει στ' αλήθεια κάτι.","Αγοράζεις με καθαρό μυαλό και κρατάς τα χρήματά σου για όσα θέλεις πραγματικά.","Παίρνεις #1200# τον μήνα για 40 ώρες την εβδομάδα. Ένα κινητό #600# σού κοστίζει περίπου 87 ώρες: σχεδόν 11 ολόκληρες μέρες δουλειάς."]},
+budget:{en:["A plan that tells your money where to go, before it disappears.","You know where your money goes and the end of the month doesn't frighten you.","From #1200#: #600# for rent, food and bills, #360# for going out and clothes, #240# for savings."],
+el:["Ένα σχέδιο που λέει στα χρήματά σου πού θα πάνε, πριν χαθούν.","Ξέρεις πού πάνε τα χρήματά σου και δεν σε τρομάζει το τέλος του μήνα.","Από #1200#: #600# για ενοίκιο, φαγητό και λογαριασμούς, #360# για εξόδους και ρούχα, #240# για οικονομίες."]},
+cushion:{en:["Money you keep aside only for hard times: if you lose your job, get ill, or the car breaks down. Like a real cushion, it does not stop the fall, but it softens it.","You sleep more calmly. If something happens, you don't have to borrow or take the first job you find.","Your basics cost #800# a month. For 3 months you need #2400#. You have #400#, so today you could manage 15 days. With #100# a month you get there in 20 months."],
+el:["Χρήματα που κρατάς στην άκρη μόνο για τις δύσκολες ώρες: αν χάσεις τη δουλειά σου, αν αρρωστήσεις ή αν χαλάσει το αυτοκίνητο. Όπως ένα αληθινό μαξιλάρι, δεν εμποδίζει την πτώση, αλλά την κάνει πιο μαλακή.","Κοιμάσαι πιο ήσυχα. Αν συμβεί κάτι, δεν χρειάζεται να δανειστείς ούτε να πάρεις βιαστικά την πρώτη δουλειά που θα βρεις.","Τα βασικά σου κοστίζουν #800# τον μήνα. Για 3 μήνες χρειάζεσαι #2400#. Έχεις #400#, άρα σήμερα θα άντεχες 15 μέρες. Με #100# τον μήνα φτάνεις σε 20 μήνες."]},
+debt:{en:["It shows what you really pay back when you borrow. The bank lends you money, and interest is the price of the loan.","You see the whole price before you sign, not only the small instalment.","You borrow #2000# at 18% for 36 months. You pay about #72# a month and give back about #2600#. So you paid #600# just for borrowing."],
+el:["Δείχνει πόσα επιστρέφεις στ' αλήθεια όταν δανείζεσαι. Η τράπεζα σού δίνει χρήματα, και ο τόκος είναι η τιμή του δανείου.","Βλέπεις όλη την τιμή πριν υπογράψεις, όχι μόνο τη μικρή δόση.","Δανείζεσαι #2000# με 18% για 36 μήνες. Πληρώνεις περίπου #72# τον μήνα και επιστρέφεις περίπου #2600#. Δηλαδή έδωσες #600# μόνο και μόνο για να δανειστείς."]},
+subs:{en:["Small charges that leave your account every month without you noticing.","You stop paying for things you don't use, without missing anything.","Films #10#, music #8# and a gym you never visit #30#. Together they are #576# a year."],
+el:["Μικρές χρεώσεις που φεύγουν κάθε μήνα από τον λογαριασμό σου χωρίς να το καταλαβαίνεις.","Σταματάς να πληρώνεις για πράγματα που δεν χρησιμοποιείς, χωρίς να σου λείψει τίποτα.","Ταινίες #10#, μουσική #8# και ένα γυμναστήριο που δεν πατάς #30#. Όλα μαζί είναι #576# τον χρόνο."]},
+grow:{en:["When savings earn something, next year you earn on that too. It is like a snowball: small at first, bigger as it rolls.","You see that starting early matters more than putting in a lot.","#50# a month for 20 years is #12000# from your pocket. With a 4% return it would be about #18300#."],
+el:["Όταν οι οικονομίες σου αποδίδουν κάτι, τον επόμενο χρόνο αποδίδει κι αυτό. Είναι σαν τη χιονόμπαλα: μικρή στην αρχή, μεγαλώνει όσο κυλάει.","Βλέπεις ότι μετράει πολύ να αρχίσεις νωρίς, ακόμα και με λίγα.","#50# τον μήνα για 20 χρόνια είναι #12000# από την τσέπη σου. Με απόδοση 4% θα γίνονταν περίπου #18300#."]},
+interview:{en:["A rehearsal for a job interview, with nobody watching.","What you have already said aloud comes more easily, and you feel less nervous on the day.","“Tell me about a mistake.” Say what happened, what you did, and what you learned."],
+el:["Μια πρόβα για συνέντευξη δουλειάς, χωρίς να σε βλέπει κανείς.","Ό,τι έχεις ήδη πει φωναχτά βγαίνει πιο εύκολα, και εκείνη τη μέρα έχεις λιγότερο άγχος.","«Πες μου για ένα λάθος.» Λες τι έγινε, τι έκανες εσύ και τι έμαθες."]},
+job:{en:["A list of what to check before you start a new job.","You know your rights from the first day and avoid unpleasant surprises.","If nobody tells you how overtime is paid, ask before you sign, not after."],
+el:["Μια λίστα με όσα ελέγχεις πριν ξεκινήσεις νέα δουλειά.","Ξέρεις τα δικαιώματά σου από την πρώτη μέρα και αποφεύγεις δυσάρεστες εκπλήξεις.","Αν κανείς δεν σου λέει πώς πληρώνονται οι υπερωρίες, ρώτα πριν υπογράψεις, όχι μετά."]},
+house:{en:["A list of what to look at before you rent a home.","You find the problems before you pay, not after.","Open the taps and look behind the furniture: damp often hides there."],
+el:["Μια λίστα με όσα κοιτάς πριν νοικιάσεις σπίτι.","Βρίσκεις τα προβλήματα πριν πληρώσεις, όχι μετά.","Άνοιξε τις βρύσες και κοίτα πίσω από τα έπιπλα: εκεί κρύβεται συχνά η υγρασία."]},
+cook:{en:["Eight simple meals with few ingredients.","You eat better, spend less and can look after yourself anywhere.","Lentils, an onion and a tomato make a filling meal for two."],
+el:["Οκτώ απλά φαγητά με λίγα υλικά.","Τρως καλύτερα, ξοδεύεις λιγότερα και μπορείς να φροντίσεις τον εαυτό σου όπου κι αν ζεις.","Φακές, ένα κρεμμύδι και μια ντομάτα χορταίνουν δύο ανθρώπους."]},
+whatif:{en:["Steps for difficult moments, so you don't have to think in a panic.","In a panic we forget even simple things. If you have read the steps once, they come back to you.","You lost your card: first lock it in the bank's app, then call the bank."],
+el:["Βήματα για δύσκολες στιγμές, για να μη χρειάζεται να σκεφτείς μέσα στον πανικό.","Στον πανικό ξεχνάμε ακόμα και τα απλά. Αν έχεις διαβάσει μία φορά τα βήματα, τα θυμάσαι πιο εύκολα.","Έχασες την κάρτα σου: πρώτα την κλειδώνεις στην εφαρμογή της τράπεζας, μετά παίρνεις την τράπεζα τηλέφωνο."]},
+words:{en:["The words that banks, employers and contracts use, in plain language.","You understand what you sign, and nobody can confuse you with difficult words.","Gross pay is what they write. Net pay is what reaches your pocket."],
+el:["Οι λέξεις που χρησιμοποιούν οι τράπεζες, οι εργοδότες και τα συμβόλαια, με απλά λόγια.","Καταλαβαίνεις τι υπογράφεις και δεν σε μπερδεύει κανείς με δύσκολα λόγια.","Μικτός μισθός είναι αυτός που γράφουν. Καθαρός είναι αυτός που φτάνει στην τσέπη σου."]},
+scam:{en:["A game that trains you to spot fraud.","You learn from the mistake here, where it costs nothing.","Hurry, fear and a strange link in the same message almost always mean a scam."],
+el:["Ένα παιχνίδι που σε μαθαίνει να καταλαβαίνεις την απάτη.","Κάνεις το λάθος εδώ, όπου δεν κοστίζει τίποτα, και μαθαίνεις.","Βιασύνη, φόβος και άγνωστος σύνδεσμος στο ίδιο μήνυμα σημαίνουν σχεδόν πάντα απάτη."]},
+fun:{en:["Ideas for your free time that suit your place, your company and your money.","Joy and good company give you strength for everything else.","Village, with friends, free: a night of stargazing far from the lights."],
+el:["Ιδέες για τον ελεύθερο χρόνο σου, ανάλογα με τον τόπο, την παρέα και τα χρήματά σου.","Η χαρά και η καλή παρέα σού δίνουν δύναμη για όλα τα άλλα.","Χωριό, με φίλους, δωρεάν: μια νύχτα κάτω από τα αστέρια, μακριά από τα φώτα."]},
+challenge:{en:["One small thing each week that brings you closer to people.","Good relationships need small, regular steps. This gives you a reason to take one.","Call a friend instead of sending a message."],
+el:["Κάτι μικρό κάθε εβδομάδα που σε φέρνει πιο κοντά στους ανθρώπους.","Οι καλές σχέσεις θέλουν μικρά και συχνά βήματα. Εδώ βρίσκεις μια αφορμή για ένα.","Τηλεφώνησε σε έναν φίλο αντί να του στείλεις μήνυμα."]},
+decide:{en:["A scale that helps you compare two choices.","When you see your thoughts written down, the fog clears.","Job A pays more, job B is near home. If free time matters most to you, B may weigh more."],
+el:["Μια ζυγαριά που σε βοηθά να συγκρίνεις δύο επιλογές.","Όταν βλέπεις γραμμένα όσα σκέφτεσαι, ξεκαθαρίζει το μυαλό σου.","Η δουλειά Α πληρώνει καλύτερα, η Β είναι κοντά στο σπίτι. Αν μετράει πιο πολύ ο ελεύθερος χρόνος, μπορεί να βαραίνει η Β."]},
+letter:{en:["A letter you write today and read months later.","You see how much you have changed, and that many fears passed.","“Today I am afraid of the exams.” In six months you will see how far you have come."],
+el:["Ένα γράμμα που το γράφεις σήμερα και το διαβάζεις μετά από μήνες.","Βλέπεις πόσο άλλαξες, και ότι πολλοί φόβοι πέρασαν.","«Σήμερα φοβάμαι τις εξετάσεις.» Σε έξι μήνες θα δεις πόσο δρόμο έκανες."]},
+talk:{en:["Words for moments when it is hard to begin.","With the first sentence ready, you speak calmly and don't say things in anger.","To say no you don't need an excuse: “Thank you for asking me, but I can't.”"],
+el:["Λόγια για στιγμές που είναι δύσκολο να ξεκινήσεις.","Με έτοιμη την πρώτη φράση, μιλάς ήρεμα και δεν λες πράγματα πάνω στον θυμό σου.","Για να πεις όχι δεν χρειάζεσαι δικαιολογία: «Σε ευχαριστώ που με ρώτησες, αλλά δεν μπορώ.»"]},
+habits:{en:["Small things that change your life when you do them often.","Something small gets done even on a hard day, and it gives you confidence.","Ten minutes of walking a day is about 60 hours a year."],
+el:["Μικρά πράγματα που αλλάζουν τη ζωή σου όταν τα κάνεις συχνά.","Το μικρό γίνεται ακόμα και σε μια δύσκολη μέρα, και σου δίνει αυτοπεποίθηση.","Δέκα λεπτά περπάτημα τη μέρα είναι περίπου 60 ώρες τον χρόνο."]}};
+/* Νούμερα παραδείγματος ανά εργαλείο */
+const DEMOS={hours:{pay:1200,hrs:40,price:600},budget:{inc:1200,an:700,aw:300,as:100},cushion:{exp:800,mon:3,have:400,add:100},debt:{amt:2000,rate:18,dn:36},grow:{gm:50,gy:20,gr:4}};
+
+/* Τι σε απασχολεί: [αγγλικά, ελληνικά, εργαλεία] */
+const NEEDS=[
+["💶 My money runs out","💶 Δεν μου φτάνουν τα χρήματα",["budget","subs","cushion"]],
+["💼 I'm looking for work","💼 Ψάχνω δουλειά",["interview","job","talk"]],
+["😟 I feel stressed","😟 Έχω άγχος",["calm","habits","talk"]],
+["🫂 I feel lonely","🫂 Νιώθω μοναξιά",["challenge","fun","talk"]],
+["🏠 I'm moving out","🏠 Φεύγω από το πατρικό",["house","cook","whatif"]],
+["🤔 I can't decide","🤔 Δεν ξέρω τι να διαλέξω",["decide","letter","calm"]],
+["🛍 I want something expensive","🛍 Θέλω κάτι ακριβό",["hours","debt","grow"]],
+["🆘 Something happened to me","🆘 Μου έτυχε κάτι κακό",["whatif","scam","calm"]]];
+
+const TALK=[
+["💶",["Asking for a raise","Write down two or three things you achieved, with numbers. Choose a calm moment.","I'd like to talk about my pay. Over the past year I have taken on [what you did] and the result was [result]. I believe my pay should reflect that. Could we look at an increase?"],["Ζητώ αύξηση","Γράψε δύο ή τρία πράγματα που πέτυχες, με αριθμούς. Διάλεξε μια ήρεμη στιγμή.","Θα ήθελα να μιλήσουμε για τον μισθό μου. Τον τελευταίο χρόνο ανέλαβα [τι έκανες] και το αποτέλεσμα ήταν [αποτέλεσμα]. Πιστεύω ότι ο μισθός μου πρέπει να το δείχνει. Μπορούμε να δούμε μια αύξηση;"]],
+["🙅",["Saying no to extra work","You don't have to refuse everything. Offer what you can do.","I want to do this well, and right now I'm working on [task]. If this is more urgent, which of the two should I leave for later?"],["Λέω όχι σε επιπλέον δουλειά","Δεν χρειάζεται να τα αρνηθείς όλα. Πρότεινε αυτό που μπορείς.","Θέλω να το κάνω σωστά, και τώρα δουλεύω πάνω σε [εργασία]. Αν αυτό είναι πιο επείγον, ποιο από τα δύο να αφήσω για αργότερα;"]],
+["🤝",["A friend asks to borrow money","Lend only what you could afford never to get back.","I care about you, and that's why I'll be honest: I can't lend money. But I can help you in another way. Shall we look at it together?"],["Ένας φίλος ζητά δανεικά","Δάνεισε μόνο όσα αντέχεις να μην τα ξαναδείς.","Σε νοιάζομαι, γι' αυτό θα σου μιλήσω ειλικρινά: δεν μπορώ να δανείσω χρήματα. Μπορώ όμως να βοηθήσω αλλιώς. Θέλεις να το δούμε μαζί;"]],
+["💸",["Asking for my money back","Say the amount and a date. No irony.","I wanted to remind you of the [amount] I lent you in [month]. Can you give it back by [date]? If it's difficult, tell me and we'll split it up."],["Ζητώ πίσω τα χρήματά μου","Πες το ποσό και μια ημερομηνία. Χωρίς ειρωνεία.","Ήθελα να σου θυμίσω τα [ποσό] που σου δάνεισα τον [μήνα]. Μπορείς να μου τα δώσεις μέχρι [ημερομηνία]; Αν σου είναι δύσκολο, πες μου να το σπάσουμε σε δόσεις."]],
+["🙏",["Saying sorry","A real apology has no “but” in it.","I'm sorry that I [what you did]. I understand that it hurt you. It was my mistake. What can I do to put it right?"],["Ζητώ συγγνώμη","Η αληθινή συγγνώμη δεν έχει μέσα της «αλλά».","Συγγνώμη που [τι έκανες]. Καταλαβαίνω ότι σε πλήγωσε. Ήταν δικό μου λάθος. Τι μπορώ να κάνω για να το διορθώσω;"]],
+["🫂",["Telling someone I'm not well","Choose one person you trust. A message is enough to begin.","I haven't been well lately and it's hard for me to say so. I don't need you to fix it. Can we just talk for a while?"],["Λέω ότι δεν είμαι καλά","Διάλεξε έναν άνθρωπο που εμπιστεύεσαι. Αρκεί ένα μήνυμα για αρχή.","Τελευταία δεν είμαι καλά και μου είναι δύσκολο να το πω. Δεν χρειάζεται να μου το λύσεις. Μπορούμε απλώς να μιλήσουμε λίγο;"]],
+["🧹",["My flatmate doesn't clean","Talk about the problem, not the person.","I'd like us both to feel good at home. Lately I've been doing most of the cleaning and I'm tired. Shall we split it: one week you, one week me?"],["Ο συγκάτοικός μου δεν καθαρίζει","Μίλα για το πρόβλημα, όχι για τον άνθρωπο.","Θέλω να νιώθουμε και οι δύο όμορφα στο σπίτι. Τελευταία καθαρίζω σχεδόν πάντα εγώ και έχω κουραστεί. Να το μοιράσουμε: μία εβδομάδα εσύ, μία εγώ;"]],
+["📱",["Setting a limit in a relationship","Trust does not need passwords. If you are afraid of the answer, talk to someone you trust.","I love you, and I want to keep my phone private. It's not that I'm hiding something. I need us to trust each other."],["Βάζω ένα όριο στη σχέση μου","Η εμπιστοσύνη δεν χρειάζεται κωδικούς. Αν φοβάσαι την αντίδραση, μίλησε σε κάποιον που εμπιστεύεσαι.","Σ' αγαπώ, και θέλω το κινητό μου να μένει προσωπικό. Δεν είναι ότι κρύβω κάτι. Χρειάζομαι να έχουμε εμπιστοσύνη ο ένας στον άλλον."]],
+["👨‍👩‍👧",["Telling my parents I'm choosing another path","Show that you have thought about it: bring a plan.","I know you worry because you love me. I've thought about it a lot and I want to try [choice]. This is my plan, and in [time] we'll sit down and see how it's going."],["Λέω στους γονείς μου ότι διαλέγω άλλο δρόμο","Δείξε ότι το έχεις σκεφτεί: πήγαινε με ένα σχέδιο.","Ξέρω ότι ανησυχείτε επειδή με αγαπάτε. Το σκέφτηκα πολύ και θέλω να δοκιμάσω [επιλογή]. Αυτό είναι το σχέδιό μου, και σε [χρόνος] θα καθίσουμε να δούμε πώς πάει."]],
+["🛒",["Returning a faulty product","Take the receipt and photos of the fault.","I bought this on [date] and it has this fault: [fault]. Here is the receipt. I'd like a repair, a replacement or my money back. What can you do?"],["Επιστρέφω ελαττωματικό προϊόν","Πάρε μαζί την απόδειξη και φωτογραφίες από το πρόβλημα.","Το αγόρασα στις [ημερομηνία] και έχει αυτό το ελάττωμα: [ελάττωμα]. Ορίστε η απόδειξη. Θα ήθελα επισκευή, αντικατάσταση ή τα χρήματά μου. Τι μπορείτε να κάνετε;"]]];
+
+const WHATIF=[
+["💳",["I lost my card, or I see a charge that isn't mine",["Lock the card right away in your bank's app.","Call the bank, on the number shown on its official website.","Say which charges are not yours and ask for a refund.","If it was stolen, report it to the police and keep the document."]],["Έχασα την κάρτα μου ή βλέπω χρέωση που δεν έκανα",["Κλείδωσε αμέσως την κάρτα από την εφαρμογή της τράπεζας.","Πάρε την τράπεζα, στον αριθμό που γράφει η επίσημη ιστοσελίδα της.","Πες ποιες χρεώσεις δεν είναι δικές σου και ζήτα επιστροφή.","Αν σου την έκλεψαν, κάνε καταγγελία στην αστυνομία και κράτα το χαρτί."]]],
+["📱",["I lost my phone",["From another device, lock it: “Find My” for iPhone, “Find My Device” for Android.","Ask your phone company to block the SIM card.","Change the password of your email first, then of the rest.","Tell your bank if the phone had its app."]],["Έχασα το κινητό μου",["Από άλλη συσκευή κλείδωσέ το: «Εύρεση» στο iPhone, «Εύρεση συσκευής» στο Android.","Ζήτα από την εταιρεία τηλεφωνίας να μπλοκάρει την κάρτα SIM.","Άλλαξε πρώτα τον κωδικό του ηλεκτρονικού σου ταχυδρομείου και μετά τους άλλους.","Ενημέρωσε την τράπεζα, αν είχες μέσα την εφαρμογή της."]]],
+["🔓",["Someone got into my account",["Change the password from a safe device.","Choose “log out of all devices” in the settings.","Turn on two-step verification.","Tell your friends not to trust messages from you, and report it to the platform."]],["Μπήκε κάποιος στον λογαριασμό μου",["Άλλαξε τον κωδικό από μια ασφαλή συσκευή.","Στις ρυθμίσεις διάλεξε «αποσύνδεση από όλες τις συσκευές».","Βάλε επαλήθευση σε δύο βήματα.","Πες στους φίλους σου να μην πιστεύουν μηνύματα από εσένα και ανάφερέ το στην πλατφόρμα."]]],
+["🚨",["Someone threatens to publish private photos of me",["It is not your fault. The one who threatens you is breaking the law.","Do not pay and do not send anything more. The threats usually continue.","Do not delete anything: keep the messages and take pictures of the screen.","Block them, tell someone you trust and report it to the police.","If you were under 18 in the photos, the free “Take It Down” service helps remove them."]],["Με απειλούν ότι θα δημοσιεύσουν προσωπικές μου φωτογραφίες",["Δεν φταις εσύ. Παρανομεί αυτός που σε απειλεί.","Μην πληρώσεις και μη στείλεις τίποτα άλλο. Συνήθως οι απειλές συνεχίζονται.","Μη σβήσεις τίποτα: κράτα τα μηνύματα και φωτογράφισε την οθόνη.","Μπλόκαρέ τον, πες το σε άνθρωπο που εμπιστεύεσαι και κάνε καταγγελία στην αστυνομία.","Αν στις φωτογραφίες ήσουν κάτω από 18, η δωρεάν υπηρεσία «Take It Down» βοηθά να αφαιρεθούν."]]],
+["🚗",["I had a car accident",["Stop, turn on the hazard lights and take care not to get hit by other cars.","See if anyone is hurt and call the emergency number. Do not move an injured person unless there is danger, such as fire.","Take photos of the cars, the number plates and the road.","Exchange names, phone numbers and insurance details.","Call your insurance company. Do not sign anything you don't understand."]],["Είχα τροχαίο ατύχημα",["Σταμάτα, άναψε τα φώτα έκτακτης ανάγκης και πρόσεξε να μη σε χτυπήσει άλλο αυτοκίνητο.","Δες αν χτύπησε κανείς και πάρε τον αριθμό έκτακτης ανάγκης. Μη μετακινήσεις τραυματία, εκτός αν υπάρχει κίνδυνος, όπως φωτιά.","Βγάλε φωτογραφίες τα αυτοκίνητα, τις πινακίδες και τον δρόμο.","Ανταλλάξτε ονόματα, τηλέφωνα και στοιχεία ασφάλειας.","Πάρε την ασφαλιστική σου. Μην υπογράψεις κάτι που δεν καταλαβαίνεις."]]],
+["🚑",["Someone collapses next to me",["Call the emergency number at once.","Put the phone on loudspeaker and say where you are.","Do exactly what the person on the phone tells you. They will guide you step by step.","Afterwards, think about a first aid course. It takes a few hours and saves lives."]],["Κάποιος καταρρέει δίπλα μου",["Πάρε αμέσως τον αριθμό έκτακτης ανάγκης.","Βάλε το τηλέφωνο σε ανοιχτή ακρόαση και πες πού βρίσκεσαι.","Κάνε ακριβώς ό,τι σου λένε από το τηλέφωνο. Θα σε καθοδηγήσουν βήμα βήμα.","Αργότερα σκέψου ένα μάθημα πρώτων βοηθειών. Κρατά λίγες ώρες και σώζει ζωές."]]],
+["🔥",["The oil in the pan caught fire",["Never throw water on it. The fire explodes.","If it is small and you can do it safely, turn off the heat and slide a lid over the pan. Don't lift it until it cools.","If it grows, leave, close the door behind you and call the fire service from outside."]],["Πήρε φωτιά το λάδι στο τηγάνι",["Ποτέ μη ρίξεις νερό. Η φωτιά φουντώνει απότομα.","Αν είναι μικρή και μπορείς με ασφάλεια, κλείσε το μάτι και σύρε ένα καπάκι πάνω στο τηγάνι. Μην το σηκώσεις ώσπου να κρυώσει.","Αν μεγαλώνει, φύγε, κλείσε πίσω σου την πόρτα και πάρε την πυροσβεστική από έξω."]]],
+["👃",["I smell gas at home",["Do not touch light switches or plugs and do not light any flame.","Open windows and close the gas tap, if it is easy to reach.","Get everyone out.","Call the gas company or the emergency number from outside."]],["Μυρίζει γκάζι στο σπίτι",["Μην αγγίξεις διακόπτες ή πρίζες και μην ανάψεις φλόγα.","Άνοιξε τα παράθυρα και κλείσε τη στρόφιγγα του γκαζιού, αν τη φτάνεις εύκολα.","Βγείτε όλοι έξω.","Πάρε από έξω την εταιρεία αερίου ή τον αριθμό έκτακτης ανάγκης."]]],
+["💡",["The power went off only in my home",["Look at the electrical panel: one switch will be down.","Unplug the last device you used and push the switch up, with dry hands.","If it falls again, leave it down and call an electrician.","If there is a burning smell or water near the panel, don't touch it."]],["Κόπηκε το ρεύμα μόνο στο σπίτι μου",["Κοίτα τον ηλεκτρικό πίνακα: ένας διακόπτης θα είναι κατεβασμένος.","Βγάλε από την πρίζα την τελευταία συσκευή που άναψες και ανέβασε τον διακόπτη, με στεγνά χέρια.","Αν ξαναπέσει, άφησέ τον κάτω και κάλεσε ηλεκτρολόγο.","Αν μυρίζει καμένο ή υπάρχει νερό κοντά στον πίνακα, μην τον αγγίξεις."]]],
+["📦",["I lost my job",["Ask for the reason and your final pay in writing. Don't sign anything on the spot.","Register for unemployment benefit right away: there are often deadlines.","Cut the expenses that can wait and use your safety cushion.","Tell people you know. Many jobs are found that way."]],["Έχασα τη δουλειά μου",["Ζήτα γραπτά τον λόγο και όσα σου χρωστούν. Μην υπογράψεις τίποτα επιτόπου.","Κάνε αμέσως αίτηση για επίδομα ανεργίας: συχνά υπάρχουν προθεσμίες.","Κόψε όσα έξοδα μπορούν να περιμένουν και χρησιμοποίησε το μαξιλάρι ασφαλείας.","Πες το σε γνωστούς. Πολλές δουλειές βρίσκονται έτσι."]]]];
+
+const WORDS=[
+["Gross and net pay","Gross is your pay on paper. Net is what reaches you after tax and insurance. Always ask which one they mean.","They promise #1500# gross. After deductions you may receive, say, #1200#.","Μικτός και καθαρός μισθός","Μικτός είναι ο μισθός στα χαρτιά. Καθαρός είναι όσα παίρνεις αφού αφαιρεθούν φόροι και ασφάλιση. Ρώτα πάντα ποιον εννοούν.","Σου υπόσχονται #1500# μικτά. Μετά τις κρατήσεις μπορεί να πάρεις, ας πούμε, #1200#."],
+["Social insurance","Part of your pay goes into a common fund. That is where help comes from when you are ill, unemployed or retired.","If you work “off the books”, you may lose these rights.","Κοινωνική ασφάλιση","Ένα μέρος του μισθού σου πάει σε κοινό ταμείο. Από εκεί έρχεται βοήθεια όταν αρρωστήσεις, μείνεις χωρίς δουλειά ή βγεις στη σύνταξη.","Αν δουλεύεις «μαύρα», μπορεί να χάσεις αυτά τα δικαιώματα."],
+["Income tax","A part of what you earn that goes to the state, for schools, hospitals and roads. In most countries, those who earn more pay a bigger share.","If you paid too much during the year, you may get some back with your tax return.","Φόρος εισοδήματος","Ένα μέρος από όσα κερδίζεις πάει στο κράτος, για σχολεία, νοσοκομεία και δρόμους. Στις περισσότερες χώρες, όποιος κερδίζει περισσότερα δίνει μεγαλύτερο μερίδιο.","Αν πλήρωσες παραπάνω μέσα στον χρόνο, μπορεί με τη δήλωσή σου να πάρεις κάτι πίσω."],
+["VAT or sales tax","A tax already hidden in the price of most things you buy, or added at the till.","If VAT is 20%, something that costs #100# without it costs #120# with it.","ΦΠΑ","Φόρος που κρύβεται μέσα στην τιμή στα περισσότερα πράγματα που αγοράζεις.","Αν ο ΦΠΑ είναι 20%, κάτι που κάνει #100# χωρίς αυτόν κάνει #120# μαζί του."],
+["Interest and interest rate","Interest is the price of borrowed money. The rate says how big it is, in per cent per year.","You borrow #1000# for one year at 10%. You give back #1100#.","Τόκος και επιτόκιο","Τόκος είναι η τιμή που πληρώνεις για τα δανεικά. Το επιτόκιο λέει πόσο μεγάλος είναι, στα εκατό τον χρόνο.","Δανείζεσαι #1000# για έναν χρόνο με 10%. Επιστρέφεις #1100#."],
+["APR","The full yearly cost of a loan: interest plus charges. Use this to compare two loans, not the monthly instalment.","A “small instalment” may simply mean more years of paying.","ΣΕΠΕ (Συνολικό Ετήσιο Πραγματικό Επιτόκιο)","Όλο το κόστος ενός δανείου τον χρόνο: τόκοι και έξοδα μαζί. Με αυτό συγκρίνεις δύο δάνεια, όχι με τη δόση.","Μια «μικρή δόση» μπορεί απλώς να σημαίνει περισσότερα χρόνια πληρωμής."],
+["Inflation","Prices go up over time, so the same money buys less.","Something that cost #100# costs #103# next year, if inflation is 3%.","Πληθωρισμός","Οι τιμές ανεβαίνουν με τον καιρό, και με τα ίδια χρήματα αγοράζεις λιγότερα.","Κάτι που έκανε #100# κάνει του χρόνου #103#, αν ο πληθωρισμός είναι 3%."],
+["Deposit (for a rental)","Money you give the owner when you move in. You get it back when you leave, if you haven't caused damage.","That's why you take photos on the first day.","Εγγύηση (στο ενοίκιο)","Χρήματα που δίνεις στον ιδιοκτήτη όταν μπαίνεις. Τα παίρνεις πίσω όταν φεύγεις, αν δεν έκανες ζημιές.","Γι' αυτό βγάζεις φωτογραφίες την πρώτη μέρα."],
+["Guarantor","The person who promises to pay your loan if you don't. It is a serious promise.","If a friend asks you to be a guarantor, imagine that you will pay the whole loan yourself.","Εγγυητής","Αυτός που υπόσχεται να πληρώσει το δάνειο αν δεν το πληρώσεις εσύ. Είναι σοβαρή υπόσχεση.","Αν ένας φίλος σου ζητήσει να μπεις εγγυητής, σκέψου ότι ίσως πληρώσεις εσύ όλο το δάνειο."],
+["Excess (deductible) in insurance","The part of the damage you pay yourself before the insurance pays the rest.","Damage #1000#, excess #200#: the insurance pays #800#.","Απαλλαγή στην ασφάλεια","Το μέρος της ζημιάς που το πληρώνεις εσύ, πριν πληρώσει τα υπόλοιπα η ασφάλεια.","Ζημιά #1000#, απαλλαγή #200#: η ασφάλεια δίνει #800#."],
+["Notice period","How long before you must say that you are leaving a job or a home, and how long before they must tell you.","With one month's notice, you say it today and leave in a month.","Προειδοποίηση","Πόσο καιρό πριν πρέπει να πεις ότι φεύγεις από μια δουλειά ή ένα σπίτι, και πόσο πριν πρέπει να σου το πουν εκείνοι.","Με προειδοποίηση ενός μήνα, το λες σήμερα και φεύγεις σε έναν μήνα."],
+["Automatic renewal","The contract starts again by itself, unless you cancel in time.","The “free month” becomes a paid one if you forget. Put a reminder in your phone.","Αυτόματη ανανέωση","Η σύμβαση ξεκινά ξανά μόνη της, αν δεν την ακυρώσεις έγκαιρα.","Ο «δωρεάν μήνας» γίνεται πληρωμένος αν ξεχαστείς. Βάλε υπενθύμιση στο κινητό σου."]];
+
+const COOK=[
+["🍝",["Spaghetti with tomato","20 min","200 g spaghetti, 1 tin of chopped tomatoes, 1 clove of garlic, olive oil, salt",["Boil plenty of water with salt and cook the pasta for as long as the packet says.","Meanwhile warm the oil with the garlic for one minute, on low heat.","Add the tomatoes and salt and let them boil gently for 12 minutes.","Mix with the drained pasta."]],["Μακαρόνια με ντομάτα","20 λεπτά","200 γρ. μακαρόνια, 1 κονσέρβα ντοματάκια, 1 σκελίδα σκόρδο, ελαιόλαδο, αλάτι",["Βράσε μπόλικο νερό με αλάτι και ρίξε τα μακαρόνια για όσο γράφει το πακέτο.","Στο μεταξύ ζέστανε το λάδι με το σκόρδο για ένα λεπτό, σε χαμηλή φωτιά.","Ρίξε τα ντοματάκια και αλάτι και άφησέ τα να σιγοβράσουν 12 λεπτά.","Ανακάτεψε με τα στραγγισμένα μακαρόνια."]]],
+["🥣",["Lentil soup","45 min","200 g brown lentils, 1 onion, 1 clove of garlic, 1 grated tomato, 1 bay leaf, olive oil, vinegar",["Rinse the lentils.","Put everything except the oil and vinegar in a pot with about 1 litre of water.","Simmer for 30 to 40 minutes, until soft. Add water if needed.","Finish with salt, olive oil and a little vinegar."]],["Φακές","45 λεπτά","200 γρ. φακές, 1 κρεμμύδι, 1 σκελίδα σκόρδο, 1 τριμμένη ντομάτα, 1 φύλλο δάφνης, ελαιόλαδο, ξίδι",["Ξέπλυνε τις φακές.","Βάλε όλα εκτός από το λάδι και το ξίδι σε κατσαρόλα με περίπου 1 λίτρο νερό.","Σιγόβρασέ τες 30 με 40 λεπτά, ώσπου να μαλακώσουν. Αν χρειαστεί, πρόσθεσε νερό.","Στο τέλος βάλε αλάτι, ελαιόλαδο και λίγο ξίδι."]]],
+["🍳",["Vegetable omelette","10 min","4 eggs, 1 pepper or tomato, a little cheese, olive oil",["Cut the vegetable small and fry it for 3 minutes.","Beat the eggs with a pinch of salt and pour them in.","Cook on medium heat until they set, add the cheese and fold."]],["Ομελέτα με λαχανικά","10 λεπτά","4 αυγά, 1 πιπεριά ή ντομάτα, λίγο τυρί, ελαιόλαδο",["Κόψε μικρό το λαχανικό και τηγάνισέ το 3 λεπτά.","Χτύπα τα αυγά με λίγο αλάτι και ρίξε τα μέσα.","Ψήσε σε μέτρια φωτιά ώσπου να πήξουν, βάλε το τυρί και δίπλωσε."]]],
+["🍗",["Chicken and potatoes in the oven","75 min","4 chicken thighs, 3 potatoes, 1 lemon, olive oil, oregano, salt",["Heat the oven to 200 °C.","Cut the potatoes into wedges and mix with oil, lemon, oregano, salt and half a glass of water.","Put the chicken on top and bake for about an hour.","Cut into the thickest piece: the juices must run clear and nothing should be pink."]],["Κοτόπουλο με πατάτες στον φούρνο","75 λεπτά","4 μπούτια κοτόπουλο, 3 πατάτες, 1 λεμόνι, ελαιόλαδο, ρίγανη, αλάτι",["Ζέστανε τον φούρνο στους 200 °C.","Κόψε τις πατάτες κυδωνάτες και ανακάτεψέ τες με λάδι, λεμόνι, ρίγανη, αλάτι και μισό ποτήρι νερό.","Βάλε πάνω το κοτόπουλο και ψήσε περίπου μία ώρα.","Κόψε το πιο χοντρό κομμάτι: τα υγρά πρέπει να είναι διάφανα και να μην υπάρχει ροζ."]]],
+["🍚",["Rice with chickpeas","25 min","150 g rice, 1 tin of chickpeas, 1 onion, 1 carrot, a little cumin, olive oil",["Fry the chopped onion and carrot for 5 minutes.","Add the rice, the cumin and the drained chickpeas and stir.","Add twice as much water as rice, and salt.","Cover and cook on low heat for about 15 minutes, until the water is gone."]],["Ρύζι με ρεβίθια","25 λεπτά","150 γρ. ρύζι, 1 κονσέρβα ρεβίθια, 1 κρεμμύδι, 1 καρότο, λίγο κύμινο, ελαιόλαδο",["Τσιγάρισε το ψιλοκομμένο κρεμμύδι και το καρότο 5 λεπτά.","Πρόσθεσε το ρύζι, το κύμινο και τα στραγγισμένα ρεβίθια και ανακάτεψε.","Βάλε διπλάσιο νερό από το ρύζι, και αλάτι.","Σκέπασε και μαγείρεψε σε χαμηλή φωτιά περίπου 15 λεπτά, ώσπου να πιει το νερό."]]],
+["🥗",["Tuna and bean salad","10 min","1 tin of tuna, 1 tin of white beans, 1 tomato, half an onion, lemon, olive oil",["Drain the tuna and the beans.","Cut the tomato and the onion.","Mix everything with lemon, oil and salt. No cooking needed."]],["Σαλάτα με τόνο και φασόλια","10 λεπτά","1 κονσέρβα τόνο, 1 κονσέρβα άσπρα φασόλια, 1 ντομάτα, μισό κρεμμύδι, λεμόνι, ελαιόλαδο",["Στράγγισε τον τόνο και τα φασόλια.","Κόψε την ντομάτα και το κρεμμύδι.","Ανακάτεψέ τα όλα με λεμόνι, λάδι και αλάτι. Δεν χρειάζεται μαγείρεμα."]]],
+["🍲",["Vegetable soup from what is left","35 min","2 potatoes, 2 carrots, 1 onion, any vegetable you have, olive oil",["Cut everything into small pieces.","Fry the onion for 3 minutes and add the rest.","Cover with water, add salt and simmer for 25 minutes.","Mash it with a fork or leave it in pieces."]],["Σούπα με ό,τι λαχανικά έχεις","35 λεπτά","2 πατάτες, 2 καρότα, 1 κρεμμύδι, όποιο λαχανικό έχεις, ελαιόλαδο",["Κόψε τα όλα σε μικρά κομμάτια.","Τσιγάρισε το κρεμμύδι 3 λεπτά και πρόσθεσε τα υπόλοιπα.","Σκέπασέ τα με νερό, βάλε αλάτι και σιγόβρασε 25 λεπτά.","Λιώσ' την με ένα πιρούνι ή άφησέ την με κομμάτια."]]],
+["🥞",["Oats with banana","5 min","100 g oats, 400 ml milk or water, 1 banana, a little cinnamon",["Put the oats and milk in a pot on medium heat.","Stir for 4 to 5 minutes, until thick.","Add the banana in slices and the cinnamon."]],["Βρώμη με μπανάνα","5 λεπτά","100 γρ. βρώμη, 400 ml γάλα ή νερό, 1 μπανάνα, λίγη κανέλα",["Βάλε τη βρώμη και το γάλα σε κατσαρολάκι, σε μέτρια φωτιά.","Ανακάτευε 4 με 5 λεπτά, ώσπου να πήξει.","Πρόσθεσε την μπανάνα σε φέτες και την κανέλα."]]]];
+
+/* ----- Αρχική σελίδα ----- */
+const GROUPS=[["money","💶",["budget","cushion","hours","subs","debt","grow"]],["work","💼",["interview","job","talk","words"]],["home","🏠",["house","cook","whatif","scam"]],["me","💛",["calm","habits","fun","challenge","decide","letter"]]];
+let needSel=-1,stageOpen=false;
+const tile=(id,rec=[])=>{const o=TOOLS.find(x=>x.id===id);return `<button class="tool" style="background:${o.bg};border-color:${o.bd}" onclick="go('${id}')"><span class="ic">${o.ic}</span><span class="tx"><b style="color:${o.ac}">${t(id+"_t")}</b><span>${t(id+"_d")}</span>${rec.includes(id)?`<em class="badge">⭐ ${t("forYou")}</em>`:""}</span></button>`};
+V.home=()=>{const st=S.get("stage",null),rec=st?REC[st]:[],li=L==="el"?1:0;
+let h=`<div class="panel hero"><p class="lead">${t("tag")}</p><p class="small">${t("privacy")}</p></div>
+<div class="panel"><h2>${t("needQ")}</h2><div class="chips needs">${NEEDS.map((n,i)=>`<button class="chip ${needSel===i?"on":""}" aria-pressed="${needSel===i}" onclick="pickNeed(${i})">${n[li]}</button>`).join("")}</div>
+${needSel>=0?`<div id="needout"><p class="big2">${t("needGo")}</p><div class="grid">${NEEDS[needSel][2].map(id=>tile(id)).join("")}</div></div>`:""}</div>
+${st&&!stageOpen?`<p class="mine">${t("st_"+st)} <button class="btn grey sm" onclick="stageOpen=true;render()">${t("stageCh")}</button></p>`:`<div class="panel"><h2>${t("stageQ")}</h2><div class="stages">${["a","b","c"].map(k=>`<button class="stg s${k} ${st===k?"on":""}" onclick="stageOpen=false;setStage('${k}')">${t("st_"+k)}</button>`).join("")}</div></div>`}`;
+GROUPS.forEach(([g,ic,ids])=>{const l=[...ids].sort((x,y)=>rec.includes(y)-rec.includes(x));h+=`<h2 class="gh">${ic} ${t("g_"+g)}</h2><div class="grid">${l.map(id=>tile(id,rec)).join("")}</div>`});
+const ip=installPanel();h+=`<div class="gh"></div>`+(ip?acc(t("in_t"),ip):"")+acc(t("bk_t"),`<p>${t("bk_d")}</p><button class="btn sm" onclick="backupSave()">${t("bk_save")}</button><button class="btn grey sm" onclick="$('bkf').click()">${t("bk_load")}</button><input type="file" id="bkf" accept=".json,application/json" style="display:none" onchange="backupLoad(this)"><p id="bkmsg" class="big2"></p>`);
+return h};
+function pickNeed(i){needSel=needSel===i?-1:i;const y=window.scrollY;render();window.scrollTo(0,y);const o=$("needout");if(o){const r=o.getBoundingClientRect();if(r.bottom>innerHeight)window.scrollBy(0,Math.min(r.bottom-innerHeight+12,r.top-70))}}
+
+/* ----- Απλή εξήγηση, παράδειγμα και ανάγνωση ----- */
+const amt=s=>s.replace(/#(\d+)#/g,(m,n)=>money(+n));
+const helpBox=id=>{if(!HELP[id])return"";const h=HELP[id][L];return `<details class="help"><summary>❓ ${t("helpT")}</summary><div id="helptx"><h3>${t("hp_w")}</h3><p>${amt(h[0])}</p><h3>${t("hp_h")}</h3><p>${amt(h[1])}</p><h3>${t("hp_x")}</h3><p class="tip">${amt(h[2])}</p></div>${"speechSynthesis" in window?`<button class="btn grey sm" id="sayb" onclick="sayHelp()">${t("say")}</button>`:""}</details>${DEMOS[id]?`<div id="demob"><button class="btn sm gold" onclick="demoStart()">${t("demo")}</button></div>`:""}`};
+function hush(){try{speechSynthesis.cancel()}catch(e){}const b=$("sayb");if(b)b.textContent=t("say")}
+function sayHelp(){if(speechSynthesis.speaking){hush();return}
+const u=new SpeechSynthesisUtterance([...$("helptx").children].map(x=>x.textContent.replace(/[.:;]?$/,".")).join(" "));u.lang=L==="el"?"el-GR":"en-US";u.rate=.92;
+const v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith(L));if(v)u.voice=v;u.onend=u.onerror=()=>{const b=$("sayb");if(b)b.textContent=t("say")};speechSynthesis.speak(u);$("sayb").textContent=t("sayStop")}
+function demoStart(){DEMO=true;Object.entries(DEMOS[view]).forEach(([k,v])=>{$(k).value=v});calc();$("demob").innerHTML=`<p class="tip">${t("demoOn")}<br><button class="btn sm" onclick="render()">${t("demoOff")}</button></p>`;$("out").scrollIntoView({block:"nearest"})}
+
+/* ----- Λίστες που ανοίγουν ----- */
+const acc=(ti,body)=>`<details class="acc"><summary>${ti}</summary><div>${body}</div></details>`;
+const steps=a=>`<ol class="star">${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+const lx=x=>L==="el"?x[2]:x[1];
+V.talk=()=>head("talk")+`<p class="tip">💡 ${t("tk_tip")}</p>`+TALK.map((x,i)=>{const[a,b,c]=lx(x);return acc(x[0]+" "+a,`<p><b>${t("tk_before")}</b> ${b}</p><p class="msg">${c}</p><button class="btn sm" onclick="copyTalk(${i},this)">${t("tk_copy")}</button>`)}).join("");
+function copyTalk(i,b){const s=lx(TALK[i])[2],ok=()=>{b.textContent=t("tk_ok")};
+const old=()=>{const a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();try{if(document.execCommand("copy"))ok()}catch(e){}a.remove()};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,old);else old()}
+V.whatif=()=>head("whatif")+`<p class="tip">☎️ ${t("wi_num")}</p>`+WHATIF.map(x=>{const[a,b]=lx(x);return acc(x[0]+" "+a,steps(b))}).join("");
+V.words=()=>head("words")+WORDS.map(w=>{const o=L==="el"?3:0;return acc(w[o],`<p>${amt(w[o+1])}</p><p class="tip"><b>${t("hp_x")}:</b> ${amt(w[o+2])}</p>`)}).join("")+`<p class="small">${t("wo_tip")}</p>`;
+V.cook=()=>head("cook")+COOK.map(x=>{const[a,m,n,d]=lx(x);return acc(`${x[0]} ${a} <span class="small">· ${m}</span>`,`<p><b>${t("ck_need")}</b> (${t("ck_for").toLowerCase()}): ${n}</p><p><b>${t("ck_do")}</b></p>${steps(d)}`)}).join("")+`<p class="tip">⚠️ ${t("ck_safe")}</p>`;
+
+/* ----- Συνδρομές ----- */
+let SUBS=null;
+const subsGet=()=>SUBS||(SUBS=S.get("subs",null)||[{n:"",p:"",x:false},{n:"",p:"",x:false},{n:"",p:"",x:false}]);
+V.subs=()=>head("subs")+`<div class="panel">${subsGet().map((r,i)=>`<div class="crit"><div class="sub2"><div><label for="sn${i}">${t("sb_name")}</label><input id="sn${i}" value="${esc(r.n)}" placeholder="${t("sb_ph")}" oninput="calc()"></div><div><label for="sp${i}">${t("sb_price")}</label><input id="sp${i}" type="number" inputmode="decimal" min="0" value="${esc(r.p)}" oninput="calc()"></div></div><label class="cut"><input type="checkbox" id="sx${i}" ${r.x?"checked":""} onchange="calc()"> ${t("sb_cut")}</label></div>`).join("")}
+${subsGet().length<15?`<button class="btn sm" onclick="subsAdd()">${t("sb_add")}</button>`:""}${curSel()}</div><div class="panel" id="out"></div>`;
+function subsAdd(){subsGet().push({n:"",p:"",x:false});S.set("subs",SUBS);const y=scrollY;render();scrollTo(0,y);$("sn"+(SUBS.length-1)).focus()}
+calcs.subs=()=>{SUBS=subsGet().map((r,i)=>({n:$("sn"+i).value,p:$("sp"+i).value,x:$("sx"+i).checked}));S.set("subs",SUBS);
+const m=SUBS.reduce((a,r)=>a+num(r.p),0),c=SUBS.reduce((a,r)=>a+(r.x?num(r.p):0),0);
+if(!m){$("out").innerHTML=`<p class="small">${t("sb_fill")}</p><p class="tip">💡 ${t("sb_tip")}</p>`;return}
+const hr=hourRate();
+$("out").innerHTML=`<p>${t("sb_m")}: <b>${money(m)}</b></p><p>${t("sb_y")}</p><p class="big">${money(m*12)}</p>${hr?`<p class="big2">⏳ ${t("sb_h")(fmt(Math.round(m*12/hr)))}</p>`:""}${c?`<p class="win">${t("sb_save")(money(c*12))}</p>`:""}<p class="tip">💡 ${t("sb_tip")}</p>`};
+const hourRate=()=>{const d=S.get("hours",null);return d&&num(d.pay)&&num(d.hrs)?num(d.pay)/(num(d.hrs)*52/12):0};
+
+/* ----- Λίγα χρήματα, πολύς χρόνος ----- */
+V.grow=()=>{const d=S.get("grow",{m:"",y:"20",r:"4"});return head("grow")+`<div class="panel">${field("gm",t("gr_m"),d.m)}${field("gy",t("gr_y"),d.y)}${field("gr",t("gr_r"),d.r)}${curSel()}</div><div class="panel" id="out"></div>`};
+const fv=(m,y,R)=>{const r=R/1200,n=Math.round(y*12);return r?m*(Math.pow(1+r,n)-1)/r:m*n};
+calcs.grow=()=>{const v={m:$("gm").value,y:$("gy").value,r:$("gr").value};S.set("grow",v);
+const m=num(v.m),y=Math.min(60,num(v.y)),R=Math.min(20,num(v.r));
+if(!m||!y){$("out").innerHTML=`<p class="small">${t("gr_fill")}</p>`;return}
+const e=fv(m,y,R),p=fv(m,y,0),late=y>=10?Math.round(y/4):0;
+$("out").innerHTML=`<p>${t("gr_end")}</p><p class="big">${money(Math.round(e))}</p><div class="row"><b>${t("gr_in")}</b>: ${money(Math.round(p))}${bar(p/e*100,"#2b6cb0")}</div><div class="row"><b>${t("gr_won")}</b>: ${money(Math.round(e-p))}${bar((e-p)/e*100,"#0a8043")}</div>${late?`<p class="big2">⏰ ${t("gr_late")(late,money(Math.round(fv(m,y-late,R))))}</p>`:""}<p class="tip">⚠️ ${t("gr_tip")}</p>`};
+
+/* ----- Ηρέμησε ----- */
+V.calm=()=>head("calm")+`<div class="panel center"><div class="breath"><div id="bub"><span id="btx" aria-live="polite">${t("cm_ready")}</span></div></div><p class="big2" id="bleft">2:00</p><button class="btn sky" id="bbt" onclick="breathe()">${t("cm_start")}</button><p class="small">${t("cm_note")}</p></div>
+<div class="panel"><h3>💚 ${t("cm_w")}</h3><p>${t("cm_wt")}</p><ul class="why">${t("cm_wl").map(x=>`<li>${x}</li>`).join("")}</ul><p class="tip">💡 ${t("cm_when")}</p></div>
+${acc(t("cm_g"),`<ul class="star">${t("cm_gl").map(x=>`<li>${x}</li>`).join("")}</ul>`)}
+<div class="panel"><h3>${t("cm_h")}</h3><p>${t("cm_ht")}</p><a class="btn sm" href="https://findahelpline.com" target="_blank" rel="noopener">${t("cm_hb")}</a></div>`;
+let breathing=false;
+function breathe(){clearInterval(timerId);const b=$("bub"),x=$("btx");
+if(breathing){render();return}
+breathing=true;$("bbt").textContent=t("cm_stop");let s=0;
+const tick=()=>{if(!$("bub")){clearInterval(timerId);return}
+if(s>=120){clearInterval(timerId);breathing=false;b.style.transform="scale(.6)";x.textContent="🌿";$("bleft").textContent=t("cm_end");$("bbt").textContent=t("cm_start");return}
+const p=s%10;if(p===0){b.style.transitionDuration="4s";b.style.transform="scale(1)";x.textContent=t("cm_in")}if(p===4){b.style.transitionDuration="6s";b.style.transform="scale(.6)";x.textContent=t("cm_out")}
+const l=120-s;$("bleft").textContent=Math.floor(l/60)+":"+String(l%60).padStart(2,"0");s++};tick();timerId=setInterval(tick,1000)}
+
+/* ----- Συνήθειες ----- */
+const dkey=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const habGet=()=>S.get("habits",[]);
+V.habits=()=>{const hs=habGet(),names=hs.map(x=>x.n);
+let h=head("habits");
+h+=hs.length?hs.map(x=>{const on=x.d.includes(dkey());let n=0,dots="";for(let i=6;i>=0;i--){const y=x.d.includes(dkey(i));n+=y;dots+=`<i class="${y?"y":""}"></i>`}
+return `<div class="panel hab"><label class="chk ${on?"done":""}"><input type="checkbox" ${on?"checked":""} onchange="habTick(${x.id})"><span><b>${esc(x.n)}</b><br>${t("hb_today")}</span></label><div class="dots">${dots}</div><p class="small">${t("hb_week")(n)}</p><button class="btn grey sm" onclick="habDel(${x.id})">${t("hb_del")}</button></div>`}).join(""):`<div class="panel"><p class="big2">${t("hb_empty")}</p></div>`;
+h+=hs.length<5?`<div class="panel"><label for="hn">${t("hb_new")}</label><input id="hn" maxlength="60" placeholder="${t("hb_ph")}"><button class="btn green" onclick="habAdd($('hn').value)">${t("hb_add")}</button><h3>${t("hb_idea")}</h3><div class="chips">${t("hb_ideas").map((x,i)=>names.includes(x)?"":`<button class="chip" onclick="habAdd(t('hb_ideas')[${i}])">+ ${x}</button>`).join("")}</div></div>`:`<p class="small">${t("hb_max")}</p>`;
+return h+`<p class="tip">💡 ${t("hb_tip")}</p>`};
+function habAdd(n){n=n.trim();if(!n){$("hn").focus();return}const h=habGet();if(h.length>=5)return;h.push({id:Date.now(),n,d:[]});S.set("habits",h);render()}
+function habTick(id){const h=habGet(),x=h.find(y=>y.id===id),k=dkey();x.d=x.d.includes(k)?x.d.filter(y=>y!==k):[...x.d,k].slice(-400);S.set("habits",h);const y=scrollY;render();scrollTo(0,y)}
+function habDel(id){S.set("habits",habGet().filter(x=>x.id!==id));render()}
+
 /* ===================== ΠΛΟΗΓΗΣΗ / NAVIGATION ===================== */
 function calc(){if(calcs[view])calcs[view]()}
-function render(){clearInterval(timerId);stopRec();
+function render(){clearInterval(timerId);stopRec();hush();DEMO=false;breathing=false;
 document.documentElement.lang=L;document.title=t("title");$("ttl").textContent=t("title");$("wm").textContent=t("write");
 document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
 $("main").innerHTML=V[view]();(AFTER[view]||calc)()}
