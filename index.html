@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" href="icon-192.png">
-<!-- Ready for Life · Έτοιμος για τη Ζωή · έκδοση 4.1 · 24-12-2026 · © Χρίστος, all rights reserved -->
+<!-- Ready for Life · Έτοιμος για τη Ζωή · έκδοση 5 · 24-12-2026 · © Χρίστος, all rights reserved -->
 <style>
 :root{--bg:#e8f4ff;--ink:#14233a;--muted:#46566b;--main:#2b6cb0}
 *{box-sizing:border-box}
@@ -96,7 +96,10 @@ footer a{color:#2b6cb0;font-weight:700;text-decoration:none}
 /* έκδοση 4 · 24-12-2026 */
 .tool{display:flex;gap:14px;align-items:center;padding:14px}.tool .ic{flex:0 0 54px;height:54px;font-size:30px}.tool b{margin:0 0 2px;font-size:21px;line-height:1.25}.tx{flex:1;min-width:0}
 .badge{position:static;display:block;width:fit-content;margin-top:6px}
-.gh{margin:24px 0 10px}.first{margin-bottom:14px}.first .tool{position:relative;display:block;padding:18px}.first .ic{width:58px;height:58px;font-size:34px}.first .tx{display:block;margin-top:10px}.first b{font-size:24px}.first .badge{position:absolute;top:14px;right:14px;margin:0}.needs .chip{text-align:left}
+.gh{margin:24px 0 10px}.old .tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;padding:16px}.old .ic{flex:none;width:58px;height:58px;font-size:34px}.old .tx{display:block;margin-top:8px}.old b{font-size:22px}.old .badge{position:absolute;top:14px;right:14px;margin:0}
+.tw{display:flex;gap:10px}.tw .btn{margin:0;white-space:nowrap}.wx{background:#dcefff}.wx p{margin:0 0 6px}a.chip{text-decoration:none}.chip small{font-weight:500}.dd p{margin:2px 0}.dd.soon{background:#fff0b8}.dd.past{background:#fde0e2}.dd b{font-size:22px}
+#cvp h2{font-size:30px;margin:0}#cvp h3{border-bottom:2px solid #2b6cb0;color:#1f568f;font-size:20px;margin:16px 0 6px}#cvp p,#cvp ul{margin:0}.cvr{font-weight:700}.cvc{color:var(--muted);overflow-wrap:anywhere}
+@media print{header,footer,.back,.hd,.help,.noprint{display:none!important}body{background:#fff;font-size:12pt}main{padding:0;max-width:none}.panel{box-shadow:none;padding:0;border-radius:0}#cvp h2{font-size:22pt}#cvp h3{font-size:14pt}@page{margin:18mm}}.needs .chip{text-align:left}
 #needout{margin-top:14px}#needout .grid{margin:0}
 .help{background:#fff;border:2px solid #a9cdf2;border-radius:16px;margin:0 0 12px;padding:0 16px}
 .help summary,.acc summary{cursor:pointer;font-weight:800;padding:14px 0;color:#1f568f;list-style:none;display:flex;gap:10px;justify-content:space-between;align-items:center}
@@ -120,7 +123,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:4px solid #14
 <header><div class="top"><div class="brand" onclick="go('home')"><img src="icon-192.png" alt=""><h1 id="ttl">Ready for Life</h1></div>
 <div class="lang"><button data-l="en" onclick="setLang('en')">EN</button><button data-l="el" onclick="setLang('el')">ΕΛ</button></div></div></header>
 <main id="main"></main>
-<footer>© Χρίστος · <a href="#" id="wm" onclick="writeMe(event)"></a><br><span>v4.1 · 24-12-2026</span></footer>
+<footer>© Χρίστος · <a href="#" id="wm" onclick="writeMe(event)"></a><br><span>v5 · 24-12-2026</span></footer>
 
 <script>
 /* ===================== ΚΕΙΜΕΝΑ / TEXTS ===================== */
@@ -293,8 +296,13 @@ const TOOLS=[
 {id:"cook",ic:"🍲",bg:"#f6d2b8",bd:"#e79c68",ac:"#91400c"},
 {id:"whatif",ic:"🆘",bg:"#f5c9ce",bd:"#e88992",ac:"#9c2639"},
 {id:"calm",ic:"🌿",bg:"#c0e2da",bd:"#74bcab",ac:"#075f50"},
-{id:"habits",ic:"✅",bg:"#c5dff3",bd:"#7cb2e2",ac:"#0b5596"}];
-const REC={a:["hours","words","interview","scam","cook","calm","talk"],b:["budget","cushion","job","house","whatif","habits","talk"],c:["cushion","debt","grow","talk","decide","habits"]};
+{id:"habits",ic:"✅",bg:"#c5dff3",bd:"#7cb2e2",ac:"#0b5596"},
+{id:"cv",ic:"📄",bg:"#bfd9f5",bd:"#73abe8",ac:"#0653a7"},
+{id:"dates",ic:"📅",bg:"#f5c6d7",bd:"#ea82a8",ac:"#9d1d55"},
+{id:"split",ic:"🧮",bg:"#c2dfd0",bd:"#78b998",ac:"#0d6440"},
+{id:"study",ic:"📚",bg:"#f6e0a8",bd:"#dcb24a",ac:"#7a4d00"}];
+const REC={a:["fun","scam","interview","job","hours","study","cv","words","cook"],b:["fun","budget","house","debt","cushion","cv","split","dates","whatif"],c:["fun","decide","cushion","debt","letter","dates","grow","talk"]};
+const OLD=["fun","hours","budget","cushion","debt","interview","job","house","scam","challenge","decide","letter"];
 const CURS=["€","$","£","₹","₦","R$","¥","₱","₺","zł","kr","CHF","AED","₩","₽","₴","KSh","ZAR"];
 
 /* ===================== ΒΟΗΘΗΤΙΚΑ / HELPERS ===================== */
@@ -548,22 +556,8 @@ el:["Πάρε γραπτό συμβόλαιο πριν την πρώτη μέρ�
 let funSeed=0;
 const funGet=()=>S.get("fun",{pl:"c",sea:false,w:"f",c:"1"});
 const chip=(grp,val,lab,on)=>`<button class="chip ${on?"on":""}" onclick="funSet('${grp}','${val}')">${lab}</button>`;
-V.fun=()=>{const f=funGet();
-return head("fun")+`<div class="panel"><label>${t("f_where")}</label><div class="chips">${["c","t","v"].map(k=>chip("pl",k,t("f_"+k),f.pl===k)).join("")}${chip("sea","x",t("f_sea"),f.sea)}</div>
-<label>${t("f_with")}</label><div class="chips">${["a","f","p","k"].map(k=>chip("w",k,t("f_"+k),f.w===k)).join("")}</div>
-<label>${t("f_cost")}</label><div class="chips">${["0","1","2"].map(k=>chip("c",k,t("f_"+k),f.c===k)).join("")}</div>
-<p class="small">${t("f_stage")}</p></div><div class="panel" id="out"></div>`};
 function funSet(g,v){const f=funGet();if(g==="sea")f.sea=!f.sea;else f[g]=v;S.set("fun",f);render()}
 const mapUrl=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
-calcs.fun=()=>{const f=funGet(),st=S.get("stage","b"),el=L==="el";
-let list=FUN.filter(x=>x[4].includes(f.pl)&&(!x[5]||f.sea)&&x[6].includes(f.w)&&x[7]<=+f.c&&x[8].includes(st));
-if(f.sea)list.sort((a,b)=>b[5]-a[5]);
-const sea=list.filter(x=>x[5]),rest=shuffle(list.filter(x=>!x[5]));
-const pick=[...shuffle(sea).slice(0,2),...rest].slice(0,6);
-let o=pick.length?pick.map(x=>{const q=el?x[3]:x[2];return `<div class="idea"><p>${el?x[1]:x[0]}</p>${q?`<a class="btn gold sm" href="${mapUrl(q+" "+t("f_nearq"))}" target="_blank" rel="noopener">${t("f_near")}</a>`:""}</div>`}).join(""):`<p>${t("f_none")}</p>`;
-o+=`<button class="btn gold" onclick="calc();window.scrollTo(0,$('out').offsetTop-10)">${t("f_more")}</button><a class="btn sky" href="https://www.google.com/search?q=${encodeURIComponent(t("f_evq"))}" target="_blank" rel="noopener">${t("f_events")}</a><p class="tip">💡 ${t("f_tip")}</p>`;
-$("out").innerHTML=o};
-
 /* 10-11. Λίστες ελέγχου: σπίτι και δουλειά */
 const checkView=id=>{const items=CHECK[id][L],done=S.get("chk_"+id,[]);const n=done.filter(i=>i<items.length).length;
 return head(id)+`<div class="panel"><p class="big2">${t("k_done")(n,items.length)}</p>${bar(n/items.length*100,"#0a8043")}
@@ -592,7 +586,7 @@ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.st
 const d=new Date();a.download=`life-4all-${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}.json`;document.body.appendChild(a);a.click();a.remove()}
 function backupLoad(inp){const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();
 rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.app!=="life-4all"||!d.items)throw 0;Object.entries(d.items).forEach(([k,v])=>{if(k.startsWith("rfl_"))localStorage.setItem(k,v)});
-DEC=null;SUBS=null;L=S.get("lang",L);render();$("bkmsg").textContent=t("bk_ok")}catch(e){$("bkmsg").textContent=t("bk_bad")}};rd.readAsText(f)}
+DEC=null;SUBS=null;SPL=null;L=S.get("lang",L);render();$("bkmsg").textContent=t("bk_ok")}catch(e){$("bkmsg").textContent=t("bk_bad")}};rd.readAsText(f)}
 
 /* Εγκατάσταση / Install */
 let installEvt=null;
@@ -770,10 +764,11 @@ const DEMOS={hours:{pay:1200,hrs:40,price:600},budget:{inc:1200,an:700,aw:300,as
 /* Τι σε απασχολεί: [αγγλικά, ελληνικά, εργαλεία] */
 const NEEDS=[
 ["💶 My money runs out","💶 Δεν μου φτάνουν τα χρήματα",["budget","subs","cushion"]],
-["💼 I'm looking for work","💼 Ψάχνω δουλειά",["interview","job","talk"]],
+["💼 I'm looking for work","💼 Ψάχνω δουλειά",["cv","interview","job"]],
+["📚 I have exams","📚 Έχω εξετάσεις",["study","calm","habits"]],
 ["😟 I feel stressed","😟 Έχω άγχος",["calm","habits","talk"]],
 ["🫂 I feel lonely","🫂 Νιώθω μοναξιά",["challenge","fun","talk"]],
-["🏠 I'm moving out","🏠 Φεύγω από το πατρικό",["house","cook","whatif"]],
+["🏠 I'm moving out","🏠 Φεύγω από το πατρικό",["house","cook","split"]],
 ["🤔 I can't decide","🤔 Δεν ξέρω τι να διαλέξω",["decide","letter","calm"]],
 ["🛍 I want something expensive","🛍 Θέλω κάτι ακριβό",["hours","debt","grow"]],
 ["🆘 Something happened to me","🆘 Μου έτυχε κάτι κακό",["whatif","scam","calm"]]];
@@ -827,17 +822,17 @@ const COOK=[
 ["🥞",["Oats with banana","5 min","100 g oats, 400 ml milk or water, 1 banana, a little cinnamon",["Put the oats and milk in a pot on medium heat.","Stir for 4 to 5 minutes, until thick.","Add the banana in slices and the cinnamon."]],["Βρώμη με μπανάνα","5 λεπτά","100 γρ. βρώμη, 400 ml γάλα ή νερό, 1 μπανάνα, λίγη κανέλα",["Βάλε τη βρώμη και το γάλα σε κατσαρολάκι, σε μέτρια φωτιά.","Ανακάτευε 4 με 5 λεπτά, ώσπου να πήξει.","Πρόσθεσε την μπανάνα σε φέτες και την κανέλα."]]]];
 
 /* ----- Αρχική σελίδα ----- */
-const GROUPS=[["money","💶",["budget","cushion","hours","subs","debt","grow"]],["work","💼",["interview","job","talk","words"]],["home","🏠",["house","cook","whatif","scam"]],["me","💛",["calm","habits","challenge","decide","letter"]]];
+const NEWT=["study","cv","talk","calm","split","dates","cook","whatif","subs","habits","words","grow"];
 let needSel=-1;
 function pickStage(k){const y=scrollY;setStage(k);scrollTo(0,y)}
 const tile=(id,rec=[])=>{const o=TOOLS.find(x=>x.id===id);return `<button class="tool" style="background:${o.bg};border-color:${o.bd}" onclick="go('${id}')"><span class="ic">${o.ic}</span><span class="tx"><b style="color:${o.ac}">${t(id+"_t")}</b><span>${t(id+"_d")}</span>${rec.includes(id)?`<em class="badge">⭐ ${t("forYou")}</em>`:""}</span></button>`};
-V.home=()=>{const st=S.get("stage",null),rec=st?REC[st]:[],li=L==="el"?1:0;
+V.home=()=>{const byRec=a=>[...a].sort((x,y)=>rec.includes(y)-rec.includes(x)||0);const st=S.get("stage",null),rec=st?REC[st]:[],li=L==="el"?1:0;
 let h=`<div class="panel hero"><p class="lead">${t("tag")}</p><p class="small">${t("privacy")}</p></div>
 <div class="panel"><h2>${t("stageQ")}</h2><div class="stages">${["a","b","c"].map(k=>`<button class="stg s${k} ${st===k?"on":""}" onclick="pickStage('${k}')">${t("st_"+k)}</button>`).join("")}</div></div>
-<div class="first">${tile("fun",["fun"])}</div>
+<div class="grid old">${byRec(OLD).map(id=>tile(id,rec)).join("")}</div>
 <div class="panel"><h2>${t("needQ")}</h2><div class="chips needs">${NEEDS.map((n,i)=>`<button class="chip ${needSel===i?"on":""}" aria-pressed="${needSel===i}" onclick="pickNeed(${i})">${n[li]}</button>`).join("")}</div>
 ${needSel>=0?`<div id="needout"><p class="big2">${t("needGo")}</p><div class="grid">${NEEDS[needSel][2].map(id=>tile(id)).join("")}</div></div>`:""}</div>`;
-GROUPS.forEach(([g,ic,ids])=>{const l=[...ids].sort((x,y)=>rec.includes(y)-rec.includes(x));h+=`<h2 class="gh">${ic} ${t("g_"+g)}</h2><div class="grid">${l.map(id=>tile(id,rec)).join("")}</div>`});
+h+=`<h2 class="gh">${t("moreT")}</h2><div class="grid old">${byRec(NEWT).map(id=>tile(id,rec)).join("")}</div>`;
 const ip=installPanel();h+=`<div class="gh"></div>`+(ip?acc(t("in_t"),ip):"")+acc(t("bk_t"),`<p>${t("bk_d")}</p><button class="btn sm" onclick="backupSave()">${t("bk_save")}</button><button class="btn grey sm" onclick="$('bkf').click()">${t("bk_load")}</button><input type="file" id="bkf" accept=".json,application/json" style="display:none" onchange="backupLoad(this)"><p id="bkmsg" class="big2"></p>`);
 return h};
 function pickNeed(i){needSel=needSel===i?-1:i;const y=window.scrollY;render();window.scrollTo(0,y);const o=$("needout");if(o){const r=o.getBoundingClientRect();if(r.bottom>innerHeight)window.scrollBy(0,Math.min(r.bottom-innerHeight+12,r.top-70))}}
@@ -912,6 +907,196 @@ return h+`<p class="tip">💡 ${t("hb_tip")}</p>`};
 function habAdd(n){n=n.trim();if(!n){$("hn").focus();return}const h=habGet();if(h.length>=5)return;h.push({id:Date.now(),n,d:[]});S.set("habits",h);render()}
 function habTick(id){const h=habGet(),x=h.find(y=>y.id===id),k=dkey();x.d=x.d.includes(k)?x.d.filter(y=>y!==k):[...x.d,k].slice(-400);S.set("habits",h);const y=scrollY;render();scrollTo(0,y)}
 function habDel(id){S.set("habits",habGet().filter(x=>x.id!==id));render()}
+
+/* ===================== ΕΚΔΟΣΗ 5 · 24-12-2026: ΕΠΟΧΗ, ΚΑΙΡΟΣ, ΤΟΠΟΣ ΚΑΙ 4 ΝΕΑ ΕΡΓΑΛΕΙΑ ===================== */
+Object.assign(T.en,{
+moreT:"✨ More useful tools",
+fun_d:"What is worth doing now, for the season, the weather, your age and your company.",
+w_town:"Your town",w_ph:"e.g. Limassol",w_find:"Find it",w_change:"Change",w_load:"Looking…",w_none:"I didn't find this town. Write it another way.",w_err:"The weather did not load. The ideas follow the season.",
+w_pick:"Which one do you mean?",w_when:"When?",w_0:"Today",w_1:"Tomorrow",w_2:"At the weekend",
+w_note:"Only the name and position of the town are sent, to find the weather. Nothing else.",w_src:"Weather: MET Norway. Towns: Open-Meteo, GeoNames.",
+w_noTown:"Write your town and the ideas will follow its real weather.",
+s_w:"Winter",s_p:"Spring",s_u:"Summer",s_a:"Autumn",s_t:"Warm all year",
+w_up:n=>`up to ${n}°`,w_rain:"rain",w_dry:"no rain",w_wind:"strong wind",
+n_rain:"It will probably rain, so I chose things to do indoors.",n_cold:"The sea is cold at this time of year, so I don't suggest swimming.",n_rough:"The wind is strong: not a day to go in the sea.",n_heat:"It will be very hot. Stay out of the sun from 11 to 5 and carry water.",n_ok:"A good day to go out.",n_chill:"Take a warm jacket with you.",
+a_t:"What there is near you",a_d:"The map opens with photos, opening hours and reviews. On public holidays, check first that they are open.",f_tip:"Before you set off, check the hours on the map.",
+cv_t:"My CV",cv_d:"Fill in a few fields and get a clean CV, ready to send.",
+cv_name:"Full name",cv_role:"The job I want",cv_phone:"Phone",cv_mail:"Email",cv_city:"Town",cv_about:"Two lines about me",cv_aboutph:"e.g. I like working with people. I am reliable and I learn fast.",
+cv_jobs:"Work and volunteering",cv_jobsph:"One on each line, the newest first\n2026: Café, serving customers",cv_edu:"Studies",cv_eduph:"One on each line, the newest first",cv_skills:"What I do well",cv_skph:"e.g. computers, driving licence, cooking",cv_lang:"Languages",cv_langph:"e.g. Greek, English (good)",
+cv_hd:{about:"Profile",jobs:"Experience",edu:"Education",skills:"Skills",lang:"Languages"},cv_print:"🖨 Save as PDF or print",cv_copy:"📋 Copy the text",cv_how:"On the screen that opens, choose “Save as PDF”. On iPhone, tap Share ⬆ and then “Save to Files”.",cv_tip:"One page is enough. Write only what is true. Ask someone to read it before you send it.",cv_empty:"Write your name to see your CV here.",
+dates_t:"Don't forget",dates_d:"Passport, car insurance, contracts: how many days are left.",
+dt_n:"What expires or is coming up?",dt_d:"Date",dt_add:"Add",dt_ideas:["Passport or ID card","Driving licence","Car insurance","Vehicle inspection","Rental contract","End of a free trial"],
+dt_left:n=>n===0?"today!":n===1?"tomorrow":n>0?`in ${n} days`:`${-n} ${n===-1?"day":"days"} ago`,dt_cal:"📅 Put it in my calendar",dt_empty:"Nothing here yet. Start with your passport or ID card.",dt_tip:"The app cannot ring by itself. Tap “Put it in my calendar” and your phone will remind you two weeks before.",
+split_t:"We split the bill",split_d:"Who owes whom after a trip, a meal or shared shopping.",
+sp_n:"Name",sp_p:"Paid",sp_add:"+ One more person",sp_fill:"Write at least two names and what each one paid. If someone paid nothing, leave it empty.",sp_tot:"All together",sp_each:"Each one's share",sp_go:"To settle up",sp_ok:"🎉 You are even. Nobody owes anything.",sp_give:(a,b,v)=>`<b>${a}</b> gives <b>${v}</b> to <b>${b}</b>`,sp_copy:"📋 Copy for the group",sp_reset:"New bill",
+study_t:"I study smart",study_d:"A 25-minute timer and four ways to remember more.",
+st_go:"▶ Start 25 minutes",st_break:"☕ Break for 5 minutes",st_stop:"⏹ Stop",st_done:"Well done! Now take a 5-minute break.",st_back:"The break is over. Ready for the next one?",st_n:n=>`Rounds today: ${n}`,
+st_h:"How to remember it",st_l:["<b>Close the book and say it.</b> Trying to remember teaches you more than reading again.","<b>A little every day.</b> Five short days are better than one long night.","<b>Explain it to someone,</b> as if they were ten years old. Where you get stuck, study again.","<b>Phone in another room</b> until the timer ends."],
+st_rev:"What you study today, look at it again:",st_sleep:"Sleep is part of studying: that is when the brain keeps what you learned."
+});
+Object.assign(T.el,{
+moreT:"✨ Κι άλλα χρήσιμα εργαλεία",
+fun_d:"Τι αξίζει να κάνεις τώρα, ανάλογα με την εποχή, τον καιρό, την ηλικία και την παρέα σου.",
+w_town:"Η πόλη σου",w_ph:"π.χ. Λεμεσός",w_find:"Βρες τη",w_change:"Αλλαγή",w_load:"Ψάχνω…",w_none:"Δεν βρήκα αυτή την πόλη. Γράψε τη με άλλον τρόπο.",w_err:"Ο καιρός δεν φόρτωσε. Οι ιδέες ακολουθούν την εποχή.",
+w_pick:"Ποια εννοείς;",w_when:"Πότε;",w_0:"Σήμερα",w_1:"Αύριο",w_2:"Σαββατοκύριακο",
+w_note:"Στέλνεται μόνο το όνομα και η θέση της πόλης, για να βρεθεί ο καιρός. Τίποτα άλλο.",w_src:"Καιρός: MET Norway. Πόλεις: Open-Meteo, GeoNames.",
+w_noTown:"Γράψε την πόλη σου και οι ιδέες θα ακολουθούν τον πραγματικό της καιρό.",
+s_w:"Χειμώνας",s_p:"Άνοιξη",s_u:"Καλοκαίρι",s_a:"Φθινόπωρο",s_t:"Ζέστη όλο τον χρόνο",
+w_up:n=>`έως ${n}°`,w_rain:"βροχή",w_dry:"χωρίς βροχή",w_wind:"δυνατός άνεμος",
+n_rain:"Μάλλον θα βρέξει, γι' αυτό διάλεξα πράγματα που γίνονται μέσα.",n_cold:"Η θάλασσα είναι κρύα αυτή την εποχή, γι' αυτό δεν προτείνω κολύμπι.",n_rough:"Ο άνεμος είναι δυνατός: δεν είναι μέρα για μπάνιο στη θάλασσα.",n_heat:"Θα κάνει πολλή ζέστη. Απόφυγε τον ήλιο από τις 11 ως τις 5 και έχε μαζί σου νερό.",n_ok:"Καλή μέρα για έξω.",n_chill:"Πάρε μαζί σου ένα ζεστό μπουφάν.",
+a_t:"Τι υπάρχει κοντά σου",a_d:"Ανοίγει ο χάρτης με φωτογραφίες, ώρες και κριτικές. Στις αργίες, δες πρώτα αν είναι ανοιχτά.",f_tip:"Πριν ξεκινήσεις, δες τις ώρες λειτουργίας στον χάρτη.",
+cv_t:"Το βιογραφικό μου",cv_d:"Συμπληρώνεις λίγα πεδία και έχεις ένα καθαρό βιογραφικό, έτοιμο να το στείλεις.",
+cv_name:"Ονοματεπώνυμο",cv_role:"Η δουλειά που θέλω",cv_phone:"Τηλέφωνο",cv_mail:"Ηλεκτρονική διεύθυνση (email)",cv_city:"Πόλη",cv_about:"Δύο γραμμές για μένα",cv_aboutph:"π.χ. Μου αρέσει να δουλεύω με ανθρώπους. Είμαι συνεπής και μαθαίνω γρήγορα.",
+cv_jobs:"Δουλειές και εθελοντισμός",cv_jobsph:"Μία σε κάθε γραμμή, πρώτα η πιο πρόσφατη\n2026: Καφετέρια, εξυπηρέτηση πελατών",cv_edu:"Σπουδές",cv_eduph:"Μία σε κάθε γραμμή, πρώτα η πιο πρόσφατη",cv_skills:"Τι κάνω καλά",cv_skph:"π.χ. υπολογιστές, δίπλωμα οδήγησης, μαγειρική",cv_lang:"Γλώσσες",cv_langph:"π.χ. Ελληνικά, Αγγλικά (καλά)",
+cv_hd:{about:"Προφίλ",jobs:"Εμπειρία",edu:"Σπουδές",skills:"Δεξιότητες",lang:"Γλώσσες"},cv_print:"🖨 Αποθήκευση σε PDF ή εκτύπωση",cv_copy:"📋 Αντιγραφή κειμένου",cv_how:"Στην οθόνη που ανοίγει, διάλεξε «Αποθήκευση ως PDF». Στο iPhone πάτα Κοινοποίηση ⬆ και μετά «Αποθήκευση στα Αρχεία».",cv_tip:"Μία σελίδα αρκεί. Γράψε μόνο αλήθειες. Δώσ' το σε κάποιον να το διαβάσει πριν το στείλεις.",cv_empty:"Γράψε το όνομά σου για να δεις εδώ το βιογραφικό σου.",
+dates_t:"Μην το ξεχάσω",dates_d:"Διαβατήριο, ασφάλεια αυτοκινήτου, συμβόλαια: πόσες μέρες μένουν.",
+dt_n:"Τι λήγει ή πλησιάζει;",dt_d:"Ημερομηνία",dt_add:"Πρόσθεσε",dt_ideas:["Διαβατήριο ή ταυτότητα","Δίπλωμα οδήγησης","Ασφάλεια αυτοκινήτου","Τεχνικός έλεγχος","Συμβόλαιο ενοικίου","Τέλος δωρεάν δοκιμής"],
+dt_left:n=>n===0?"σήμερα!":n===1?"αύριο":n>0?`σε ${n} μέρες`:`πριν από ${-n} ${n===-1?"μέρα":"μέρες"}`,dt_cal:"📅 Βάλ' το στο ημερολόγιό μου",dt_empty:"Δεν έχεις γράψει κάτι ακόμα. Ξεκίνα από το διαβατήριο ή την ταυτότητά σου.",dt_tip:"Η εφαρμογή δεν μπορεί να χτυπήσει μόνη της. Πάτα «Βάλ' το στο ημερολόγιό μου» και θα σου το θυμίσει το κινητό σου δύο εβδομάδες πριν.",
+split_t:"Μοιράζουμε τον λογαριασμό",split_d:"Ποιος χρωστά σε ποιον μετά από εκδρομή, φαγητό ή κοινά ψώνια.",
+sp_n:"Όνομα",sp_p:"Πλήρωσε",sp_add:"+ Ένα άτομο ακόμα",sp_fill:"Γράψε τουλάχιστον δύο ονόματα και πόσα πλήρωσε ο καθένας. Όποιος δεν πλήρωσε, άφησέ το κενό.",sp_tot:"Όλα μαζί",sp_each:"Αναλογούν στον καθένα",sp_go:"Για να είστε πάτσι",sp_ok:"🎉 Είστε πάτσι. Κανείς δεν χρωστά τίποτα.",sp_give:(a,b,v)=>`<b>${a}</b> δίνει <b>${v}</b> → <b>${b}</b>`,sp_copy:"📋 Αντιγραφή για την παρέα",sp_reset:"Νέος λογαριασμός",
+study_t:"Διαβάζω έξυπνα",study_d:"Χρονόμετρο 25 λεπτών και τέσσερις τρόποι για να θυμάσαι περισσότερα.",
+st_go:"▶ Ξεκίνα 25 λεπτά",st_break:"☕ Διάλειμμα 5 λεπτά",st_stop:"⏹ Σταμάτα",st_done:"Μπράβο! Κάνε τώρα διάλειμμα 5 λεπτά.",st_back:"Τέλος το διάλειμμα. Πάμε για το επόμενο;",st_n:n=>`Γύροι σήμερα: ${n}`,
+st_h:"Πώς να το θυμάσαι",st_l:["<b>Κλείσε το βιβλίο και πες το.</b> Η προσπάθεια να θυμηθείς σε μαθαίνει περισσότερα από το να το ξαναδιαβάζεις.","<b>Λίγο κάθε μέρα.</b> Πέντε μικρές μέρες αξίζουν πιο πολύ από μία νύχτα ξενύχτι.","<b>Εξήγησέ το σε κάποιον</b> σαν να είναι δέκα χρονών. Όπου κολλάς, εκεί ξαναδιάβασε.","<b>Το κινητό σε άλλο δωμάτιο</b> ώσπου να τελειώσει ο χρόνος."],
+st_rev:"Ό,τι διαβάσεις σήμερα, ξαναδές το:",st_sleep:"Ο ύπνος είναι μέρος του διαβάσματος: τότε το μυαλό κρατά όσα έμαθες."
+});
+Object.assign(HELP,{
+cv:{en:["A page that shows an employer who you are and what you can do.","You don't start from an empty page, and nothing important is forgotten.","No experience yet? Write that you helped in a family shop, coached children or volunteered."],
+el:["Μια σελίδα που δείχνει στον εργοδότη ποιος είσαι και τι μπορείς να κάνεις.","Δεν ξεκινάς από άσπρο χαρτί και δεν ξεχνάς κάτι σημαντικό.","Δεν έχεις προϋπηρεσία; Γράψε ότι βοήθησες στο μαγαζί της οικογένειας, ότι προπόνησες παιδιά ή ότι ήσουν εθελοντής."]},
+dates:{en:["A list of dates that cost you dearly if you forget them.","You avoid fines, lost trips and charges you didn't want.","Many countries ask for a passport valid for six more months. See it in time, not at the airport."],
+el:["Μια λίστα με ημερομηνίες που σου κοστίζουν ακριβά αν τις ξεχάσεις.","Γλιτώνεις πρόστιμα, χαμένα ταξίδια και χρεώσεις που δεν ήθελες.","Πολλές χώρες ζητούν το διαβατήριο να ισχύει για άλλους έξι μήνες. Δες το έγκαιρα, όχι στο αεροδρόμιο."]},
+split:{en:["It works out who gives money to whom, so that everyone pays the same.","No sums on paper and no misunderstandings between friends.","Three friends: Anna paid #60#, Nick #30#, Maria nothing. Each one's share is #30#. Maria gives #30# to Anna, and it's settled."],
+el:["Υπολογίζει ποιος δίνει χρήματα σε ποιον, ώστε να πληρώσουν όλοι τα ίδια.","Τέρμα οι πράξεις στο χαρτί και οι παρεξηγήσεις ανάμεσα σε φίλους.","Τρεις φίλοι: η Άννα πλήρωσε #60#, ο Νίκος #30#, η Μαρία τίποτα. Αναλογούν #30# στον καθένα. Η Μαρία δίνει #30# στην Άννα και τελείωσε."]},
+study:{en:["Short rounds of study with small breaks.","The mind tires after a while. With breaks you study more and remember it better.","Two rounds before lunch and two in the afternoon are 100 minutes of real study."],
+el:["Μικροί γύροι διαβάσματος με μικρά διαλείμματα.","Το μυαλό κουράζεται μετά από λίγη ώρα. Με διαλείμματα διαβάζεις περισσότερο και το θυμάσαι καλύτερα.","Δύο γύροι πριν το μεσημέρι και δύο το απόγευμα είναι 100 λεπτά αληθινό διάβασμα."]}});
+
+/* ----- Ιδέες: πότε ταιριάζει η καθεμία -----
+ lo/hi: θερμοκρασία, dry: θέλει στεγνό καιρό, t: m πρωί / d μέρα / n βράδυ, s: εποχές w p u a, swim: μπάνιο, wl/wh: άνεμος (χλμ/ώρα), sky: καθαρός ουρανός */
+const WHEN=[{lo:8,dry:1,t:"d",wh:45},{swim:1,t:"m"},{swim:1,t:"d"},{lo:10,dry:1,t:"m",wh:30},{lo:5,hi:30,dry:1,t:"d",wh:50},{lo:16,hi:32,dry:1,t:"d",wh:35},{lo:5,dry:1,t:"m",wh:40},{lo:10,dry:1,t:"n",sky:1},{lo:8,hi:31,dry:1,t:"d",wh:35},{lo:10,dry:1},{lo:3,dry:1,t:"m"},{},{t:"d"},{t:"d"},{},{},{lo:22,dry:1,t:"n",s:"u"},{},{},{},{},{},{},{},{t:"d"},{lo:8,hi:31,dry:1,t:"d"},{lo:15,dry:1,t:"d"},{lo:10,hi:32,dry:1,t:"d"},{lo:5,hi:32,dry:1,t:"d"},{},{},{},{},{lo:8,hi:33,dry:1}];
+const addF=(w,...x)=>{FUN.push(x);WHEN.push(w)};
+addF({lo:5,hi:20,dry:1,t:"d",s:"wa",wh:40,x:1},"Winter walk by the sea, and a hot drink afterwards","Χειμωνιάτικη βόλτα δίπλα στη θάλασσα, και μετά ένα ζεστό ρόφημα","beach cafe","καφέ στην παραλία","ctv",1,"afpk",0,"abc");
+addF({dry:1,t:"n",xmas:1,x:1},"See the festive lights in the centre","Δες τα γιορτινά φώτα στο κέντρο","christmas lights","χριστουγεννιάτικα φώτα","ct",0,"afpk",0,"abc");
+addF({hi:17,x:1},"Soup night: everyone brings one ingredient","Βραδιά σούπας: ο καθένας φέρνει ένα υλικό","","","ctv",0,"fpk",0,"abc");
+addF({hi:18,t:"n",x:1},"Film night at home, with a blanket and popcorn","Βραδιά ταινίας στο σπίτι, με κουβέρτα και ποπκόρν","","","ctv",0,"afpk",0,"abc");
+addF({hi:3,t:"d",x:1},"Out in the snow: a snowman, a walk and hot chocolate","Έξω στο χιόνι: χιονάνθρωπος, βόλτα και ζεστή σοκολάτα","park","πάρκο","ctv",0,"fpk",0,"abc");
+addF({lo:12,hi:28,dry:1,t:"d",s:"p",x:1},"Find and photograph five wild flowers (without picking them)","Βρες και φωτογράφισε πέντε αγριολούλουδα (χωρίς να τα κόψεις)","nature trail","μονοπάτι φύσης","ctv",0,"afpk",0,"abc");
+addF({lo:8,hi:28,dry:1,t:"d",wl:12,wh:35,s:"pa",x:1},"Fly a kite in an open field, far from cables","Πέταξε χαρταετό σε ανοιχτό χώρο, μακριά από καλώδια","park","πάρκο","ctv",0,"fpk",0,"abc");
+addF({lo:6,hi:26,dry:1,t:"d",s:"a",x:1},"Autumn walk among the coloured leaves","Φθινοπωρινή βόλτα ανάμεσα στα χρωματιστά φύλλα","forest park","δάσος","ctv",0,"afpk",0,"abc");
+addF({lo:8,dry:1,t:"d",s:"a",x:1},"Ask who needs help picking olives or another local harvest","Ρώτα ποιος θέλει βοήθεια στο μάζεμα της ελιάς ή άλλης σοδειάς","","","tv",0,"afp",0,"abc");
+addF({lo:28,dry:1,t:"n",x:1},"Walk when the sun goes down, with an ice cream","Βόλτα μόλις πέσει ο ήλιος, με ένα παγωτό","ice cream","παγωτό","ctv",0,"afpk",1,"abc");
+addF({hi:22,x:1},"Swim in an indoor pool","Κολύμπι σε κλειστό κολυμβητήριο","indoor swimming pool","κλειστό κολυμβητήριο","ct",0,"afpk",1,"abc");
+addF({},"Bowling or billiards","Μπόουλινγκ ή μπιλιάρδο","bowling billiards","μπόουλινγκ μπιλιάρδο","ct",0,"fpk",1,"abc");
+addF({},"Visit a relative or neighbour who lives alone, and take something sweet","Επισκέψου έναν συγγενή ή γείτονα που ζει μόνος, με κάτι γλυκό","","","ctv",0,"afpk",0,"abc");
+addF({lo:8,hi:31,dry:1,t:"d"},"See a monument, a castle or an ancient site near you","Δες ένα μνημείο, ένα κάστρο ή έναν αρχαίο χώρο κοντά σου","historic site","αρχαιολογικός χώρος κάστρο","ctv",0,"afpk",1,"abc");
+addF({lo:3,hi:27,dry:1,t:"d"},"Walk fast or run for 20 minutes","Περπάτα γρήγορα ή τρέξε 20 λεπτά","park","πάρκο","ctv",0,"af",0,"abc");
+addF({},"Book a first aid course","Κλείσε ένα μάθημα πρώτων βοηθειών","first aid course","μαθήματα πρώτων βοηθειών","ctv",0,"af",1,"abc");
+addF({},"Read the first 20 pages of a new book in a quiet café","Διάβασε τις πρώτες 20 σελίδες ενός νέου βιβλίου σε ένα ήσυχο καφέ","quiet cafe","ήσυχο καφέ","ctv",0,"a",1,"abc");
+
+/* Εποχή. Χωρίς πόλη, το ημισφαίριο βγαίνει από τη ζώνη ώρας του κινητού */
+const MONTHT=[10,11,14,18,23,28,31,31,28,23,17,12];
+const zone=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){return""}};
+function climate(town,date){const z=zone();let south=/^(Australia|Antarctica)\//.test(z)||/(Sao_Paulo|Argentina|Buenos_Aires|Santiago|Montevideo|Asuncion|Johannesburg|Maputo|Harare|Windhoek|Gaborone|Maseru|Mbabane|Auckland|Chatham)/.test(z);
+let trop=/(Lagos|Accra|Abidjan|Nairobi|Kampala|Dar_es_Salaam|Kinshasa|Luanda|Manila|Jakarta|Makassar|Singapore|Kuala_Lumpur|Bangkok|Ho_Chi_Minh|Saigon|Colombo|Panama|Bogota|Caracas|Guayaquil|Jamaica|Santo_Domingo|Puerto_Rico|Costa_Rica|Managua|Guatemala|El_Salvador|Darwin|Bahia|Recife|Fortaleza|Manaus|Belem|Port_Moresby|Fiji|Honolulu)/.test(z);
+if(town){south=town.la<0;trop=Math.abs(town.la)<18}
+const m=(date.getMonth()+(south?6:0))%12;return{trop,m,season:trop?"t":m===11||m<2?"w":m<5?"p":m<8?"u":"a",T:trop?29:MONTHT[m]}}
+
+let townHits=null,townMsg="",wxBusy=false;
+const funTown=()=>S.get("town",null),wxGet=()=>{const c=S.get("wx",null),w=funTown();return c&&w&&c.id===w.id&&Date.now()-c.at<108e5?c:null};
+const funDay=()=>{const k=funGet().day||"0",d=new Date();if(k==="1")d.setDate(d.getDate()+1);if(k==="2"){const g=d.getDay();if(g!==0&&g!==6)d.setDate(d.getDate()+6-g)}return d};
+const ymd=(d,tz)=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(d)}catch(e){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}};
+async function getJ(u){const c=new AbortController(),k=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(k)}}
+async function townFind(){const q=$("tw").value.trim();if(!q){$("tw").focus();return}townHits=null;$("twm").textContent=t("w_load");
+try{const j=await getJ("https://geocoding-api.open-meteo.com/v1/search?count=5&language="+L+"&name="+encodeURIComponent(q));const r=(j.results||[]).map(x=>({id:x.id,n:x.name,r:[x.admin1,x.country].filter(Boolean).join(", "),la:+x.latitude.toFixed(2),lo:+x.longitude.toFixed(2),tz:x.timezone}));
+if(!r.length)townMsg=t("w_none");else if(r.length===1){townSet(r[0]);return}else{townHits=r;townMsg=""}}catch(e){townMsg=t("w_err")}
+if(view==="fun"){const v=q;render();if($("tw"))$("tw").value=v}}
+function townSet(x){S.set("town",x);townHits=null;townMsg="";render()}
+function townClear(){S.set("town",null);S.set("wx",null);townMsg="";render()}
+async function wxLoad(){const w=funTown();if(!w||wxBusy||wxGet())return;wxBusy=true;
+try{const j=await getJ(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${w.la}&lon=${w.lo}`);const days={};
+for(const s of j.properties.timeseries){const d=new Date(s.time),k=ymd(d,w.tz),h=+new Intl.DateTimeFormat("en-GB",{timeZone:w.tz,hour:"2-digit",hourCycle:"h23"}).format(d),i=s.data.instant.details,one=s.data.next_1_hours,six=s.data.next_6_hours;
+(days[k]=days[k]||[]).push([h,i.air_temperature,i.wind_speed*3.6,i.cloud_area_fraction,one?one.details.precipitation_amount:six?six.details.precipitation_amount:0])}
+const out={};Object.entries(days).forEach(([k,a])=>{let u=a.filter(x=>x[0]>=8&&x[0]<=20);if(!u.length)u=a;const mx=n=>Math.max(...u.map(x=>x[n]));out[k]={T:Math.round(mx(1)),w:Math.round(mx(2)),c:Math.round(u.reduce((p,x)=>p+x[3],0)/u.length),r:Math.round(u.reduce((p,x)=>p+x[4],0)*10)/10}});
+S.set("wx",{id:w.id,at:Date.now(),days:out});townMsg=""}catch(e){townMsg=t("w_err")}
+wxBusy=false;if(view==="fun"){const y=scrollY;render();scrollTo(0,y)}}
+
+/* Οι συνθήκες της μέρας που διάλεξε */
+function funNow(){const f=funGet(),town=funTown(),d=funDay(),cl=climate(town,d),c=wxGet(),wx=c?c.days[ymd(d,town.tz)]||null:null;
+const now=new Date(),isToday=ymd(d)===ymd(now),h=now.getHours();
+return{f,town,d,cl,wx,T:wx?wx.T:cl.T,rain:wx?wx.r>=1:false,wind:wx?wx.w:null,cloud:wx?wx.c:null,late:isToday&&h>=(cl.season==="u"||cl.trop?18:15),noMorn:isToday&&h>=10}}
+const seaWarm=n=>n.cl.trop||(MONTHT[n.cl.m]>=27&&n.T>=24);
+function fits(w,n){if(w.swim)return seaWarm(n)&&!n.rain&&!(n.wind>30)&&!(w.t==="m"&&n.noMorn)&&!n.late;
+if(w.xmas){const m=n.d.getMonth(),a=n.d.getDate();if(!(m===11||(m===0&&a<=6)))return false}
+if(w.s&&!w.s.includes(n.cl.season))return false;
+if(w.lo!==undefined&&n.T<w.lo||w.hi!==undefined&&n.T>w.hi)return false;
+if(w.dry&&n.rain||w.wh&&n.wind>w.wh||w.wl&&n.wind!==null&&n.wind<w.wl||w.sky&&n.cloud>60)return false;
+return !(w.t==="m"&&n.noMorn||w.t==="d"&&n.late)}
+
+V.fun=()=>{const f=funGet(),w=funTown(),n=funNow();
+if(w&&!wxGet()&&!townMsg)setTimeout(wxLoad,0);
+return head("fun")+`<div class="panel">${w?`<p class="mine"><span>📍 ${esc(w.n)}</span><button class="btn grey sm" onclick="townClear()">${t("w_change")}</button></p>`:`<label for="tw">${t("w_town")}</label><div class="tw"><input id="tw" placeholder="${t("w_ph")}" autocomplete="address-level2" onkeydown="if(event.key==='Enter')townFind()"><button class="btn" onclick="townFind()">${t("w_find")}</button></div><p class="small" id="twm" role="status">${townMsg||t("w_noTown")}</p>${townHits?`<b>${t("w_pick")}</b><div class="chips">${townHits.map((x,i)=>`<button class="chip" onclick="townSet(townHits[${i}])">${esc(x.n)}<br><small>${esc(x.r)}</small></button>`).join("")}</div>`:""}`}
+<label>${t("w_when")}</label><div class="chips">${["0","1","2"].map(k=>chip("day",k,t("w_"+k),(f.day||"0")===k)).join("")}</div>
+<label>${t("f_with")}</label><div class="chips">${["a","f","p","k"].map(k=>chip("w",k,t("f_"+k),f.w===k)).join("")}</div>
+<label>${t("f_where")}</label><div class="chips">${["c","t","v"].map(k=>chip("pl",k,t("f_"+k),f.pl===k)).join("")}${chip("sea","x",t("f_sea"),f.sea)}</div>
+<label>${t("f_cost")}</label><div class="chips">${["0","1","2"].map(k=>chip("c",k,t("f_"+k),f.c===k)).join("")}</div></div>
+<div class="panel wx">${wxLine(n)}</div><div class="panel" id="out"></div>${areaBox(n)}<p class="small">${t("w_note")}<br><a href="https://www.met.no/en" target="_blank" rel="noopener">${t("w_src")}</a></p>`};
+function wxLine(n){const x=n.wx,ic=x?(x.r>=1?"🌧":x.T<=3?"❄️":x.c>65?"☁️":x.c>30?"⛅️":"☀️"):{w:"❄️",p:"🌼",u:"☀️",a:"🍂",t:"🌴"}[n.cl.season];
+const day=n.d.toLocaleDateString(L==="el"?"el-GR":"en-GB",{weekday:"long",day:"numeric",month:"long"});
+const notes=[];if(n.rain)notes.push(t("n_rain"));if(n.f.sea&&!seaWarm(n))notes.push(t("n_cold"));else if(n.f.sea&&n.wind>30)notes.push(t("n_rough"));if(x&&x.T>=33)notes.push(t("n_heat"));if(x&&!n.rain&&x.T<13)notes.push(t("n_chill"));if(x&&!notes.length&&!(n.wind>40))notes.push(t("n_ok"));
+return `<p class="big2">${ic} ${x?[t("w_up")(x.T),x.r>=1?t("w_rain"):t("w_dry"),x.w>30?t("w_wind"):""].filter(Boolean).join(", "):t("s_"+n.cl.season)}</p><p class="small">${day}${n.town&&!x&&wxBusy?" · "+t("w_load"):""}${townMsg&&n.town?"<br>"+townMsg:""}</p>${notes.map(z=>`<p>${z}</p>`).join("")}`}
+const AREA=[["🏛","museum","μουσείο",0,"abc","afpk"],["🎬","cinema","κινηματογράφος",0,"abc","afpk"],["🎭","theatre","θέατρο",0,"abc","afp"],["🎲","board game cafe","καφέ με επιτραπέζια",0,"abc","fp"],["📚","library","βιβλιοθήκη",0,"abc","ak"],["🌳","park","πάρκο",1,"abc","afpk"],["🥾","hiking trail","μονοπάτι πεζοπορίας",1,"abc","afpk"],["🏰","tourist attractions","αξιοθέατα",1,"abc","afpk"],["🛝","playground","παιδική χαρά",1,"abc","k"],["🏖","beach","παραλία",2,"abc","afpk"],["🏀","sports centre","αθλητικό κέντρο",0,"abc","afk"]];
+const nearQ=q=>q+" "+(funTown()?funTown().n+" "+funTown().r.split(", ").pop():t("f_nearq"));
+function areaBox(n){const el=L==="el",li=AREA.filter(a=>a[5].includes(n.f.w)&&(a[3]===0||a[3]===1&&!n.rain&&n.T>=6||a[3]===2&&n.f.sea&&!n.rain&&n.T>=15));
+return `<div class="panel"><h3>${t("a_t")}${n.town?": "+esc(n.town.n):""}</h3><div class="chips">${li.map(a=>`<a class="chip" href="${mapUrl(nearQ(el?a[2]:a[1]))}" target="_blank" rel="noopener">${a[0]} ${el?a[2][0].toUpperCase()+a[2].slice(1):a[1][0].toUpperCase()+a[1].slice(1)}</a>`).join("")}</div>
+<a class="btn sky" href="https://www.google.com/search?q=${encodeURIComponent(n.town?(el?"εκδηλώσεις "+n.town.n+" αυτό το Σαββατοκύριακο":"events "+n.town.n+" this weekend"):t("f_evq"))}" target="_blank" rel="noopener">${t("f_events")}</a><p class="small">${t("a_d")}</p></div>`}
+calcs.fun=()=>{const n=funNow(),f=n.f,st=S.get("stage","b"),el=L==="el";
+const li=FUN.map((x,i)=>({x,w:WHEN[i]})).filter(({x,w})=>x[4].includes(f.pl)&&(!x[5]||f.sea)&&x[6].includes(f.w)&&x[7]<=+f.c&&x[8].includes(st)&&fits(w,n));
+const sp=shuffle(li.filter(o=>o.w.x||o.w.swim)),rest=shuffle(li.filter(o=>!o.w.x&&!o.w.swim)),pick=[...sp.slice(0,3),...rest,...sp.slice(3)].slice(0,6);
+$("out").innerHTML=(pick.length?pick.map(({x})=>{const q=el?x[3]:x[2];return `<div class="idea"><p>${el?x[1]:x[0]}</p>${q?`<a class="btn gold sm" href="${mapUrl(nearQ(q))}" target="_blank" rel="noopener">${t("f_near")}</a>`:""}</div>`}).join(""):`<p>${t("f_none")}</p>`)+`<button class="btn gold" onclick="calc();$('out').scrollIntoView()">${t("f_more")}</button><p class="tip">💡 ${t("f_tip")}</p>`};
+
+/* ----- Βιογραφικό ----- */
+const CVF=["name","role","phone","mail","city","about","jobs","edu","skills","lang"];
+V.cv=()=>{const d=S.get("cv",{}),i=(k,ty="text",ac="")=>`<label for="cv_${k}">${t("cv_"+k)}</label><input id="cv_${k}" type="${ty}" autocomplete="${ac||"off"}" value="${esc(d[k]||"")}" oninput="calc()">`,a=(k,ph,r)=>`<label for="cv_${k}">${t("cv_"+k)}</label><textarea id="cv_${k}" rows="${r}" placeholder="${t(ph)}" oninput="calc()">${esc(d[k]||"")}</textarea>`;
+return head("cv")+`<div class="panel noprint">${i("name","text","name")}${i("role")}${i("phone","tel","tel")}${i("mail","email","email")}${i("city")}${a("about","cv_aboutph",3)}${a("jobs","cv_jobsph",4)}${a("edu","cv_eduph",3)}${a("skills","cv_skph",2)}${a("lang","cv_langph",2)}</div><div class="panel" id="out"></div><p class="tip noprint">💡 ${t("cv_tip")}</p>`};
+calcs.cv=()=>{const d={};CVF.forEach(k=>d[k]=$("cv_"+k).value);S.set("cv",d);if(!d.name.trim()){$("out").innerHTML=`<p class="small">${t("cv_empty")}</p>`;return}
+const ln=s=>s.split("\n").map(x=>x.trim()).filter(Boolean),sec=(k,li)=>ln(d[k]).length?`<h3>${t("cv_hd")[k]}</h3>${li?`<ul>${ln(d[k]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>${ln(d[k]).map(esc).join("<br>")}</p>`}`:"";
+$("out").innerHTML=`<div id="cvp"><h2>${esc(d.name)}</h2>${d.role.trim()?`<p class="cvr">${esc(d.role)}</p>`:""}<p class="cvc">${[d.city,d.phone,d.mail].filter(x=>x.trim()).map(esc).join(" · ")}</p>${sec("about")}${sec("jobs",1)}${sec("edu",1)}${sec("skills")}${sec("lang")}</div><div class="noprint"><button class="btn" onclick="cvPrint()">${t("cv_print")}</button><button class="btn grey sm" onclick="copyText($('cvp').innerText,this)">${t("cv_copy")}</button><p class="small">${t("cv_how")}</p></div>`};
+function cvPrint(){const o=document.title;document.title=$("cv_name").value.trim()+" CV";window.print();setTimeout(()=>document.title=o,1500)}
+function copyText(s,b){const ok=()=>{b.textContent=t("tk_ok")},old=()=>{const a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();try{if(document.execCommand("copy"))ok()}catch(e){}a.remove()};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,old);else old()}
+
+/* ----- Ημερομηνίες ----- */
+const dLocal=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const dLeft=s=>{const n=new Date();return Math.round((dLocal(s)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+V.dates=()=>{const li=S.get("dates",[]).slice().sort((a,b)=>a.d<b.d?-1:1);
+return head("dates")+(li.length?li.map(x=>{const n=dLeft(x.d);return `<div class="panel dd ${n<0?"past":n<=30?"soon":""}"><b>${esc(x.n)}</b><p>${dt(dLocal(x.d).getTime())}</p><p class="big2">${t("dt_left")(n)}</p>${n>0?`<button class="btn sm" onclick="dateCal(${x.id})">${t("dt_cal")}</button>`:""}<button class="btn grey sm" onclick="dateDel(${x.id})">${t("hb_del")}</button></div>`}).join(""):`<div class="panel"><p>${t("dt_empty")}</p></div>`)
++`<div class="panel"><label for="dn1">${t("dt_n")}</label><input id="dn1" maxlength="60"><div class="chips" style="margin-top:10px">${t("dt_ideas").map((x,i)=>`<button class="chip" onclick="$('dn1').value=t('dt_ideas')[${i}];$('dd1').focus()">${x}</button>`).join("")}</div><label for="dd1">${t("dt_d")}</label><input id="dd1" type="date"><button class="btn green" onclick="dateAdd()">${t("dt_add")}</button></div><p class="tip">💡 ${t("dt_tip")}</p>`};
+function dateAdd(){const n=$("dn1").value.trim(),d=$("dd1").value;if(!n){$("dn1").focus();return}if(!d){$("dd1").focus();return}S.set("dates",[...S.get("dates",[]),{id:Date.now(),n,d}]);render();scrollTo(0,0)}
+function dateDel(id){S.set("dates",S.get("dates",[]).filter(x=>x.id!==id));render()}
+function dateCal(id){const x=S.get("dates",[]).find(y=>y.id===id),e=dLocal(x.d);e.setDate(e.getDate()+1);const f=ymd(e).replace(/-/g,""),n=x.n.replace(/([\\;,])/g,"\\$1");
+const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//life-4all//EL","BEGIN:VEVENT","UID:"+x.id+"@life-4all","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),"DTSTART;VALUE=DATE:"+x.d.replace(/-/g,""),"DTEND;VALUE=DATE:"+f,"SUMMARY:"+n,...["-P14D","-P1D"].flatMap(z=>["BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+n,"TRIGGER:"+z,"END:VALARM"]),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="life-4all-"+x.d+".ics";document.body.appendChild(a);a.click();a.remove()}
+
+/* ----- Μοιράζουμε τον λογαριασμό ----- */
+let SPL=null;const splGet=()=>SPL||(SPL=S.get("split",null)||[{n:"",p:""},{n:"",p:""},{n:"",p:""}]);
+const cents=c=>{const v=new Intl.NumberFormat(L==="el"?"el-GR":"en-US",{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2}).format(c/100);return L==="el"?v+" "+cur():cur()+" "+v};
+V.split=()=>head("split")+`<div class="panel">${splGet().map((r,i)=>`<div class="crit"><div class="sub2"><div><label for="pn${i}">${t("sp_n")}</label><input id="pn${i}" value="${esc(r.n)}" oninput="calc()"></div><div><label for="pp${i}">${t("sp_p")}</label><input id="pp${i}" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(r.p)}" oninput="calc()"></div></div></div>`).join("")}
+${splGet().length<12?`<button class="btn sm" onclick="splAdd()">${t("sp_add")}</button>`:""}<button class="btn grey sm" onclick="SPL=null;S.set('split',null);render()">${t("sp_reset")}</button>${curSel()}</div><div class="panel" id="out"></div>`;
+function splAdd(){splGet().push({n:"",p:""});S.set("split",SPL);const y=scrollY;render();scrollTo(0,y);$("pn"+(SPL.length-1)).focus()}
+function settle(list){const tot=list.reduce((a,x)=>a+x.c,0),k=list.length,base=Math.floor(tot/k);let ex=tot-base*k;const by=[...list].sort((a,b)=>b.c-a.c).map(x=>({n:x.n,b:x.c-base-(ex-->0?1:0)}));
+const o=[],P=by.filter(x=>x.b>0),N=by.filter(x=>x.b<0).sort((a,b)=>a.b-b.b);let i=0,j=0;while(i<P.length&&j<N.length){const v=Math.min(P[i].b,-N[j].b);o.push([N[j].n,P[i].n,v]);P[i].b-=v;N[j].b+=v;if(!P[i].b)i++;if(!N[j].b)j++}return{tot,each:tot/k,o}}
+calcs.split=()=>{SPL=splGet().map((r,i)=>({n:$("pn"+i).value,p:$("pp"+i).value}));S.set("split",SPL);
+const li=SPL.filter(r=>r.n.trim()).map(r=>({n:r.n.trim(),c:Math.round(num(r.p)*100)}));
+if(li.length<2||!li.some(x=>x.c)){$("out").innerHTML=`<p class="small">${t("sp_fill")}</p>`;return}
+const r=settle(li);$("out").innerHTML=`<div id="spt"><p>${t("sp_tot")}: <b>${cents(r.tot)}</b></p><p>${t("sp_each")}: <b>${cents(Math.round(r.each))}</b></p>${r.o.length?`<h3>${t("sp_go")}</h3>${r.o.map(x=>`<p class="win plan">${t("sp_give")(esc(x[0]),esc(x[1]),cents(x[2]))}</p>`).join("")}`:`<p class="win">${t("sp_ok")}</p>`}</div><button class="btn sm" onclick="copyText($('spt').innerText,this)">${t("sp_copy")}</button>`};
+
+/* ----- Διαβάζω έξυπνα ----- */
+const stN=()=>{const d=S.get("study",{});return d.d===dkey()?d.n:0};let beepC=null;
+V.study=()=>{const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString(L==="el"?"el-GR":"en-GB",{weekday:"long",day:"numeric",month:"long"})};
+return head("study")+`<div class="panel center"><p class="timer" id="tm">25:00</p><p class="big2" id="stm" role="status"></p><div id="stb"><button class="btn green" onclick="stRun(25)">${t("st_go")}</button><button class="btn grey sm" onclick="stRun(5)">${t("st_break")}</button></div><p class="small" id="stn">${t("st_n")(stN())}</p></div>
+<div class="panel"><h3>${t("st_h")}</h3><ul class="star">${t("st_l").map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="panel"><h3>${t("st_rev")}</h3><ul class="star">${[1,3,7,21].map(n=>`<li>${day(n)}</li>`).join("")}</ul><p class="tip">💡 ${t("st_sleep")}</p></div>`};
+function beep(){try{[0,.35,.7].forEach(s=>{const o=beepC.createOscillator(),g=beepC.createGain(),a=beepC.currentTime+s;o.frequency.value=740;g.gain.setValueAtTime(.2,a);g.gain.exponentialRampToValueAtTime(.001,a+.3);o.connect(g).connect(beepC.destination);o.start(a);o.stop(a+.3)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function stRun(min){try{beepC=beepC||new(window.AudioContext||window.webkitAudioContext)();beepC.resume()}catch(e){}clearInterval(timerId);const end=Date.now()+min*6e4;$("stm").textContent="";$("stb").innerHTML=`<button class="btn red" onclick="render()">${t("st_stop")}</button>`;
+const tick=()=>{if(!$("tm")||!$("stb")){clearInterval(timerId);return}const l=Math.max(0,Math.round((end-Date.now())/1000));$("tm").textContent=Math.floor(l/60)+":"+String(l%60).padStart(2,"0");
+if(!l){clearInterval(timerId);beep();if(min===25)S.set("study",{d:dkey(),n:stN()+1});render();$("stm").textContent=min===25?t("st_done"):t("st_back");if(min===25)$("tm").textContent="5:00"}};tick();timerId=setInterval(tick,500)}
 
 /* ===================== ΠΛΟΗΓΗΣΗ / NAVIGATION ===================== */
 function calc(){if(calcs[view])calcs[view]()}
