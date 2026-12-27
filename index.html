@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
 <meta charset="UTF-8">
+<script>/* 27-12-2026: ανοίγει στα ελληνικά. Κύπρος, Ελλάδα ή συσκευή στα ελληνικά: σε κάθε νέο άνοιγμα. Αλλού: κρατά τη γλώσσα που διάλεξε ο ίδιος ο επισκέπτης */(function(){try{var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}var home=/Nicosia|Famagusta|Athens/.test(z)||/^el/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''),K={'rfl_lang':'"el"'};for(var k in K){if(sessionStorage.getItem('anoigma-'+k))continue;sessionStorage.setItem('anoigma-'+k,'1');if(home||localStorage.getItem(k)===null)localStorage.setItem(k,K[k])}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ready for Life · Έτοιμος για τη Ζωή</title>
 <meta name="description" content="Free practical tools for ages 15 to 40: budget, safety cushion, first job, first home, stress, simple cooking. Δωρεάν πρακτικά εργαλεία για νέους: χρήματα, δουλειά, σπίτι, άγχος, απλή μαγειρική.">
@@ -301,7 +302,7 @@ const CURS=["€","$","£","₹","₦","R$","¥","₱","₺","zł","kr","CHF","A
 let DEMO=false;
 const S={get(k,d){try{const v=localStorage.getItem("rfl_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
 set(k,v){if(DEMO&&k!=="cur"&&k!=="lang")return;try{localStorage.setItem("rfl_"+k,JSON.stringify(v))}catch(e){}}};
-let L=S.get("lang",(navigator.language||"").toLowerCase().startsWith("el")?"el":"en");
+let L=S.get("lang","el");
 let view="home",timerId=null,DEC=null,lastQ="";
 let recState={rec:null,url:null};
 let scamState={order:[],i:0,score:0,ans:null};
