@@ -121,7 +121,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:4px solid #14
 <header><div class="top"><div class="brand" onclick="go('home')"><img src="icon-192.png" alt=""><h1 id="ttl">Ready for Life</h1></div>
 <div class="lang"><button data-l="en" onclick="setLang('en')">EN</button><button data-l="el" onclick="setLang('el')">ΕΛ</button></div></div></header>
 <main id="main"></main>
-<footer>© Χρίστος · <a href="#" id="wm" onclick="writeMe(event)"></a><br><span>v4.1 · 24-12-2026</span></footer>
+<footer>© Χρίστος · <a href="#" id="wm" onclick="writeMe(event)"></a><br><span>v4.2 · 29-12-2026</span></footer>
 
 <script>
 /* ===================== ΚΕΙΜΕΝΑ / TEXTS ===================== */
@@ -653,7 +653,7 @@ cm_wl:["🫀 <b>It calms the heart.</b> The heartbeat slows down a little.","�
 cm_when:"<b>When:</b> before an exam or an interview, after an argument, or in bed at night. It helps more if you do it often.",
 cm_g:"When your mind is racing: 5-4-3-2-1",
 cm_gl:["Name 5 things you can see","4 things you can touch","3 sounds you can hear","2 things you can smell","1 thing you can taste"],
-cm_h:"When to ask for help",cm_ht:"If the heaviness lasts more than two weeks, or stops you from sleeping, studying or working, talk to a doctor or someone you trust. If you have thoughts of hurting yourself, do not stay alone with them: call your country's emergency number or a helpline now.",cm_hb:"Find a helpline in my country",
+cm_doc:"We are not doctors, and we do not replace your doctor or psychologist.",cm_h:"When to ask for help",cm_ht:"If the heaviness lasts more than two weeks, or stops you from sleeping, studying or working, talk to a doctor or someone you trust. If you have thoughts of hurting yourself, do not stay alone with them: call your country's emergency number or a helpline now.",cm_hb:"Find a helpline in my country",
 tk_tip:"Read it aloud twice before you say it. Change the words so they sound like you.",tk_copy:"📋 Copy",tk_ok:"✓ Copied",tk_before:"Before you speak:",
 wi_num:"Save your country's emergency number in your phone today. 112 works across the European Union and in many other countries; in the USA and Canada it is 911, in the UK 999 or 112.",
 wo_tip:"Rules and tax rates differ from country to country. The meaning of the words is the same.",
@@ -713,7 +713,7 @@ cm_wl:["🫀 <b>Ηρεμεί την καρδιά.</b> Οι χτύποι γίνο
 cm_when:"<b>Πότε:</b> πριν από μια εξέταση ή μια συνέντευξη, μετά από έναν καβγά ή το βράδυ στο κρεβάτι. Βοηθά περισσότερο όταν την κάνεις συχνά.",
 cm_g:"Όταν το μυαλό σου τρέχει: 5-4-3-2-1",
 cm_gl:["Πες 5 πράγματα που βλέπεις","4 πράγματα που μπορείς να αγγίξεις","3 ήχους που ακούς","2 πράγματα που μυρίζεις","1 πράγμα που γεύεσαι"],
-cm_h:"Πότε να ζητήσεις βοήθεια",cm_ht:"Αν το βάρος κρατά πάνω από δύο εβδομάδες, ή δεν σε αφήνει να κοιμηθείς, να διαβάσεις ή να δουλέψεις, μίλησε σε γιατρό ή σε άνθρωπο που εμπιστεύεσαι. Αν σκέφτεσαι να κάνεις κακό στον εαυτό σου, μη μείνεις μόνος με αυτή τη σκέψη: πάρε τώρα τον αριθμό έκτακτης ανάγκης της χώρας σου ή μια γραμμή βοήθειας.",cm_hb:"Βρες γραμμή βοήθειας στη χώρα μου",
+cm_doc:"Δεν είμαστε γιατροί και δεν αντικαθιστούμε τον γιατρό ή τον ψυχολόγο.",cm_h:"Πότε να ζητήσεις βοήθεια",cm_ht:"Αν το βάρος κρατά πάνω από δύο εβδομάδες, ή δεν σε αφήνει να κοιμηθείς, να διαβάσεις ή να δουλέψεις, μίλησε σε γιατρό ή σε άνθρωπο που εμπιστεύεσαι. Αν σκέφτεσαι να κάνεις κακό στον εαυτό σου, μη μείνεις μόνος με αυτή τη σκέψη: πάρε τώρα τον αριθμό έκτακτης ανάγκης της χώρας σου ή μια γραμμή βοήθειας.",cm_hb:"Βρες γραμμή βοήθειας στη χώρα μου",
 tk_tip:"Διάβασέ το φωναχτά δύο φορές πριν το πεις. Άλλαξε τα λόγια ώστε να μοιάζουν δικά σου.",tk_copy:"📋 Αντιγραφή",tk_ok:"✓ Αντιγράφηκε",tk_before:"Πριν μιλήσεις:",
 wi_num:"Γράψε σήμερα στο κινητό σου τον αριθμό έκτακτης ανάγκης της χώρας σου. Το 112 ισχύει σε όλη την Ευρωπαϊκή Ένωση και σε πολλές άλλες χώρες. Στις ΗΠΑ και στον Καναδά είναι το 911, στη Βρετανία το 999 ή το 112.",
 wo_tip:"Οι κανόνες και οι φόροι αλλάζουν από χώρα σε χώρα. Η σημασία των λέξεων μένει ίδια.",
@@ -891,7 +891,7 @@ $("out").innerHTML=`<p>${t("gr_end")}</p><p class="big">${money(Math.round(e))}<
 V.calm=()=>head("calm")+`<div class="panel center"><div class="breath"><div id="bub"><span id="btx" aria-live="polite">${t("cm_ready")}</span></div></div><p class="big2" id="bleft">2:00</p><button class="btn sky" id="bbt" onclick="breathe()">${t("cm_start")}</button><p class="small">${t("cm_note")}</p></div>
 <div class="panel"><h3>💚 ${t("cm_w")}</h3><p>${t("cm_wt")}</p><ul class="why">${t("cm_wl").map(x=>`<li>${x}</li>`).join("")}</ul><p class="tip">💡 ${t("cm_when")}</p></div>
 ${acc(t("cm_g"),`<ul class="star">${t("cm_gl").map(x=>`<li>${x}</li>`).join("")}</ul>`)}
-<div class="panel"><h3>${t("cm_h")}</h3><p>${t("cm_ht")}</p><a class="btn sm" href="https://findahelpline.com" target="_blank" rel="noopener">${t("cm_hb")}</a></div>`;
+<div class="panel"><h3>${t("cm_h")}</h3><p>${t("cm_ht")}</p><a class="btn sm" href="https://findahelpline.com" target="_blank" rel="noopener">${t("cm_hb")}</a><p class="small">${t("cm_doc")}</p></div>`;
 let breathing=false;
 function breathe(){clearInterval(timerId);const b=$("bub"),x=$("btx");
 if(breathing){render();return}
